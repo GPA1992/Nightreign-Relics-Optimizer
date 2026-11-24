@@ -1,0 +1,587 @@
+{
+ "20006": {
+  "file": "icons/20006.png",
+  "effectCount": 72,
+  "examples": [
+   "Improved Attack Power at Low HP",
+   "Improved Attack Power at Full HP",
+   "Improved Chain Attack Finishers",
+   "Improved Charge Attacks",
+   "Improved Jump Attacks",
+   "Blood Loss in Vicinity Increases Attack Power"
+  ]
+ },
+ "20007": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Power of Full Moon"
+  ]
+ },
+ "20008": {
+  "file": null,
+  "effectCount": 12,
+  "examples": [
+   "Improved Damage Negation at Low HP",
+   "Improved Damage Negation at Full HP",
+   "Dmg Negation Up while Charging Attacks",
+   "Dmg Negation Up While Casting Spells",
+   "Successive Attacks Negate Damage",
+   "Taking Damage Boosts Damage Negation"
+  ]
+ },
+ "20013": {
+  "file": "icons/20013.png",
+  "effectCount": 34,
+  "examples": [
+   "Defeating Enemies Restores HP",
+   "Power of the Blasphemous",
+   "Successive Attack HP Restoration",
+   "Critical Hit HP Restoration",
+   "HP Restoration upon Thrusting Counterattack +1",
+   "HP Recovery from Successful Guarding"
+  ]
+ },
+ "20014": {
+  "file": "icons/20014.png",
+  "effectCount": 30,
+  "examples": [
+   "FP Restoration upon Successive Attacks",
+   "Critical Hit FP Restoration",
+   "FP Restoration upon Dagger Attacks",
+   "FP Restoration upon Straight Sword Attacks",
+   "FP Restoration upon Greatsword Attacks",
+   "FP Restoration upon Colossal Sword Attacks"
+  ]
+ },
+ "20015": {
+  "file": "icons/20015.png",
+  "effectCount": 2,
+  "examples": [
+   "Critical Hit Boosts Stamina Recovery Speed +1",
+   "Critical Hit Boosts Stamina Recovery Speed"
+  ]
+ },
+ "20022": {
+  "file": "icons/20022.png",
+  "effectCount": 5,
+  "examples": [
+   "Nearby Frostbite Conceals Self",
+   "Magma Surge Sprint",
+   "Savage Flames Roar While Walking",
+   "Wraiths While Walking",
+   "Storm of Red Lightning While Walking"
+  ]
+ },
+ "20060": {
+  "file": "icons/20060.png",
+  "effectCount": 2,
+  "examples": [
+   "Near Death Reduces Max HP"
+  ]
+ },
+ "20068": {
+  "file": "icons/20068.png",
+  "effectCount": 3,
+  "examples": [
+   "Lower Attack When Below Max HP",
+   "Attacks Impaired on Occasion"
+  ]
+ },
+ "20069": {
+  "file": "icons/20069.png",
+  "effectCount": 8,
+  "examples": [
+   "More Damage Taken After Evasion",
+   "Repeated Evasions Lower Damage Negation",
+   "Reduced Damage Negation for Flask Usages",
+   "Lower Stamina Impairs Dmg Negation",
+   "Power of Dark Moon"
+  ]
+ },
+ "20115": {
+  "file": null,
+  "effectCount": 2,
+  "examples": [
+   "Slower Art Gauge When Below Max HP",
+   "Near Death Reduces Art Gauge"
+  ]
+ },
+ "20206": {
+  "file": "icons/20206.png",
+  "effectCount": 206,
+  "examples": [
+   "Improved Critical Hits",
+   "Improved Guard Counters",
+   "Improved Guard Breaking",
+   "Taking attacks improves attack power",
+   "Successive Attacks Boost Attack Power",
+   "Improved Magic Attack Power"
+  ]
+ },
+ "20207": {
+  "file": "icons/20207.png",
+  "effectCount": 66,
+  "examples": [
+   "Reduced Spell FP Cost",
+   "Improved Sorceries",
+   "Improved Incantations",
+   "Improved Spell Casting Speed",
+   "Improved Charged Sorceries",
+   "Improved Charged Incantation"
+  ]
+ },
+ "20208": {
+  "file": "icons/20208.png",
+  "effectCount": 79,
+  "examples": [
+   "Improved Magic Damage Negation",
+   "Improved Fire Damage Negation",
+   "Improved Lightning Damage Negation",
+   "Improved Holy Damage Negation",
+   "Improved Blood Loss Resistance",
+   "Improved Frost Resistance"
+  ]
+ },
+ "20222": {
+  "file": "icons/20222.png",
+  "effectCount": 4,
+  "examples": [
+   "Improved Dodging",
+   "[Duchess] Dagger chain attack reprises event upon nearby enemies",
+   "[Guardian] Creates whirlwind when charging halberd attacks",
+   "[Duchess] Become difficult to spot and silence footsteps after landing critical from behind"
+  ]
+ },
+ "20223": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "No Rune Loss or Level Down Upon Death"
+  ]
+ },
+ "20229": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Less Likely to Be Targeted"
+  ]
+ },
+ "20258": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Reduced Maximum FP"
+  ]
+ },
+ "20259": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Reduced Maximum Stamina"
+  ]
+ },
+ "20260": {
+  "file": "icons/20260.png",
+  "effectCount": 8,
+  "examples": [
+   "Continuous HP Loss",
+   "Reduced Flask HP Restoration",
+   "Maximum HP Down",
+   "Reduced Vigor and Arcane",
+   "Reduced Maximum HP"
+  ]
+ },
+ "20267": {
+  "file": "icons/20267.png",
+  "effectCount": 111,
+  "examples": [
+   "Improved Item Discovery",
+   "Starlight Shards in possession at start of expedition",
+   "More Runes From Defeated Enemies",
+   "Improved Perfuming Arts",
+   "Small Pouch in possession at start of expedition",
+   "Improved Throwing Pots"
+  ]
+ },
+ "20268": {
+  "file": "icons/20268.png",
+  "effectCount": 4,
+  "examples": [
+   "Reduced Strength and Intelligence",
+   "Reduced Dexterity and Faith",
+   "Reduced Intelligence and Dexterity",
+   "Reduced Faith and Strength"
+  ]
+ },
+ "20269": {
+  "file": "icons/20269.png",
+  "effectCount": 12,
+  "examples": [
+   "Impaired Physical Damage Negation",
+   "All Resistances Down",
+   "Impaired Damage Negation",
+   "Impaired Affinity Damage Negation",
+   "Night's Tide Damage Increased",
+   "Damage Increased by Night's Encroachment"
+  ]
+ },
+ "20278": {
+  "file": null,
+  "effectCount": 8,
+  "examples": [
+   "Improved Ranged Weapon Attacks",
+   "Projectile Damage Drop-Off Reduced",
+   "Projectile damage drop-off reduced +1"
+  ]
+ },
+ "20291": {
+  "file": "icons/20291.png",
+  "effectCount": 29,
+  "examples": [
+   "Increased Maximum HP",
+   "Continuous HP Recovery",
+   "The Guardian's Grief",
+   "Improved Flask HP Restoration",
+   "Partial HP Restoration upon Post-Damage Attacks +1",
+   "Partial HP Restoration upon Post-Damage Attacks +2"
+  ]
+ },
+ "20292": {
+  "file": "icons/20292.png",
+  "effectCount": 17,
+  "examples": [
+   "Increased Maximum FP",
+   "FP Restoration upon Attacks",
+   "Defeating Enemies Restores FP",
+   "Reduced FP Consumption",
+   "[Wylder] Improved Mind, Reduced Vigor",
+   "Mind +1"
+  ]
+ },
+ "20293": {
+  "file": "icons/20293.png",
+  "effectCount": 13,
+  "examples": [
+   "Increased Maximum Stamina",
+   "Improved Stamina Recovery",
+   "Max stamina increased for each great enemy defeated at a Great Encampment",
+   "Endurance +1",
+   "Endurance +2",
+   "Endurance +3"
+  ]
+ },
+ "20295": {
+  "file": "icons/20295.png",
+  "effectCount": 28,
+  "examples": [
+   "Improved Skill Attack Power",
+   "Reduced Skill FP Cost",
+   "Changes compatible armament's skill to Glintblade Phalanx at start of expedition",
+   "Changes compatible armament's skill to Gravitas at start of expedition",
+   "Changes compatible armament's skill to Flaming Strike at start of expedition",
+   "Changes compatible armament's skill to Eruption at start of expedition"
+  ]
+ },
+ "20296": {
+  "file": "icons/20296.png",
+  "effectCount": 27,
+  "examples": [
+   "[Wylder] +1 additional Character Skill use",
+   "[Scholar] Allies Targeted by Character Skill gain boosted attack",
+   "[Wylder] Character Skill inflicts Blood Loss",
+   "[Guardian] Character Skill Boosts Damage Negation of Nearby Allies",
+   "[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies",
+   "[Duchess] Use Character Skill for Brief Invulnerability"
+  ]
+ },
+ "20297": {
+  "file": "icons/20297.png",
+  "effectCount": 31,
+  "examples": [
+   "[Wylder] Art gauge greatly filled when ability is activated",
+   "[Guardian] Slowly restores nearby allies' HP while Art is active",
+   "[Revenant] Expend own HP to fully heal nearby allies when activating Art",
+   "[Recluse] Suffer blood loss and increase attack power upon Art activation",
+   "Art gauge charged from successful guarding +1",
+   "Art gauge fills moderately upon critical hit +1"
+  ]
+ },
+ "20302": {
+  "file": "icons/20302.png",
+  "effectCount": 1,
+  "examples": [
+   "Reduced Rune Acquisition"
+  ]
+ },
+ "20315": {
+  "file": "icons/20315.png",
+  "effectCount": 1,
+  "examples": [
+   "Ultimate Art Charging Impaired"
+  ]
+ },
+ "20408": {
+  "file": "icons/20408.png",
+  "effectCount": 1,
+  "examples": [
+   "Improved Damage Negation at Low HP"
+  ]
+ },
+ "20429": {
+  "file": "icons/20429.png",
+  "effectCount": 1,
+  "examples": [
+   "Draw enemy attention while guarding"
+  ]
+ },
+ "20491": {
+  "file": "icons/20491.png",
+  "effectCount": 1,
+  "examples": [
+   "[Executor] Slowly Restore HP upon Ability Activation"
+  ]
+ },
+ "20492": {
+  "file": "icons/20492.png",
+  "effectCount": 3,
+  "examples": [
+   "Madness Continually Recovers FP",
+   "[Revenant] Increased Max FP upon Ability Activation"
+  ]
+ },
+ "20504": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Add Fire to Weapon"
+  ]
+ },
+ "20505": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Add Magic to Weapon"
+  ]
+ },
+ "20506": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Add Lightning to Weapon"
+  ]
+ },
+ "20507": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Add Holy to Weapon"
+  ]
+ },
+ "20600": {
+  "file": null,
+  "effectCount": 3,
+  "examples": [
+   "Improved Poison Resistance"
+  ]
+ },
+ "20610": {
+  "file": null,
+  "effectCount": 3,
+  "examples": [
+   "Improved Rot Resistance"
+  ]
+ },
+ "20620": {
+  "file": null,
+  "effectCount": 3,
+  "examples": [
+   "Improved Blood Loss Resistance"
+  ]
+ },
+ "20630": {
+  "file": null,
+  "effectCount": 3,
+  "examples": [
+   "Improved Death Blight Resistance"
+  ]
+ },
+ "20640": {
+  "file": null,
+  "effectCount": 3,
+  "examples": [
+   "Improved Frost Resistance"
+  ]
+ },
+ "20650": {
+  "file": null,
+  "effectCount": 3,
+  "examples": [
+   "Improved Sleep Resistance"
+  ]
+ },
+ "20660": {
+  "file": null,
+  "effectCount": 3,
+  "examples": [
+   "Improved Madness Resistance"
+  ]
+ },
+ "20730": {
+  "file": null,
+  "effectCount": 3,
+  "examples": [
+   "Rune of the Strong",
+   "[Runes] 60k at start, 30k on death"
+  ]
+ },
+ "20980": {
+  "file": "icons/20980.png",
+  "effectCount": 4,
+  "examples": [
+   "Poison Buildup When Below Max HP",
+   "Taking Damage Causes Poison Buildup",
+   "Attacks Inflict Poison"
+  ]
+ },
+ "20981": {
+  "file": "icons/20981.png",
+  "effectCount": 4,
+  "examples": [
+   "Rot Buildup When Below Max HP",
+   "Taking Damage Causes Rot Buildup",
+   "Attacks Inflict Rot"
+  ]
+ },
+ "20982": {
+  "file": "icons/20982.png",
+  "effectCount": 2,
+  "examples": [
+   "Taking Damage Causes Blood Loss Buildup",
+   "Attacks Inflict Blood Loss"
+  ]
+ },
+ "20983": {
+  "file": "icons/20983.png",
+  "effectCount": 2,
+  "examples": [
+   "Taking Damage Causes Frost Buildup",
+   "Attacks Inflict Frost"
+  ]
+ },
+ "20984": {
+  "file": "icons/20984.png",
+  "effectCount": 2,
+  "examples": [
+   "Taking Damage Causes Sleep Buildup",
+   "Attacks Inflict Sleep"
+  ]
+ },
+ "20985": {
+  "file": "icons/20985.png",
+  "effectCount": 3,
+  "examples": [
+   "Gesture Crossed Legs Builds Up Madness",
+   "Taking Damage Causes Madness Buildup"
+  ]
+ },
+ "20986": {
+  "file": "icons/20986.png",
+  "effectCount": 1,
+  "examples": [
+   "Taking Damage Causes Death Buildup"
+  ]
+ },
+ "22206": {
+  "file": null,
+  "effectCount": 11,
+  "examples": [
+   "Improved Stance-Breaking",
+   "Improved Physical Attack Power",
+   "Raises physical attack power +1",
+   "Ultimate Art Gauge Charge Speed Up",
+   "Character Skill Cooldown Reduction",
+   "Guard Counters Activate Holy Attacks"
+  ]
+ },
+ "22207": {
+  "file": null,
+  "effectCount": 4,
+  "examples": [
+   "Raises sorcery/incantation potency",
+   "Extended Spell Duration",
+   "Communion Grants Anti-Dragon Effect",
+   "Periodical Giant Glintblades"
+  ]
+ },
+ "22208": {
+  "file": null,
+  "effectCount": 9,
+  "examples": [
+   "Improved Poise",
+   "Improved Physical Damage Negation",
+   "Raises physical damage negation +1",
+   "Improved Non-Physical Damage Negation",
+   "Raises non-physical damage negation +1",
+   "Raises resistance to all ailments"
+  ]
+ },
+ "22222": {
+  "file": null,
+  "effectCount": 5,
+  "examples": [
+   "Improved Dodging",
+   "Lightning upon Dodging",
+   "Ice Storm Surge Sprint",
+   "Flame of Frenzy While Walking",
+   "Vicious Star Rain Pours While Walking"
+  ]
+ },
+ "22267": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "More Runes From Defeated Enemies"
+  ]
+ },
+ "22291": {
+  "file": null,
+  "effectCount": 8,
+  "examples": [
+   "Increased Maximum HP",
+   "Improved Flask HP Restoration",
+   "Gradual Restoration by Flask",
+   "HP Restoration upon Successive Attacks",
+   "Critical Hit HP Restoration",
+   "HP Recovery From Successful Guarding"
+  ]
+ },
+ "22292": {
+  "file": null,
+  "effectCount": 7,
+  "examples": [
+   "Reduced FP Consumption",
+   "Increased Maximum FP",
+   "Raises maximum FP +1",
+   "FP Restoration upon Successive Attacks",
+   "Critical Hit FP Restoration",
+   "FP Recovery From Successful Guarding"
+  ]
+ },
+ "22293": {
+  "file": null,
+  "effectCount": 4,
+  "examples": [
+   "Increased Maximum Stamina",
+   "Improved Stamina Recovery",
+   "Improved stamina recovery +1"
+  ]
+ },
+ "22295": {
+  "file": null,
+  "effectCount": 1,
+  "examples": [
+   "Parries Activate Golden Retaliation"
+  ]
+ }
+}

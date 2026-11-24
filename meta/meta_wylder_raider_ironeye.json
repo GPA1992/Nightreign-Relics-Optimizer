@@ -1,0 +1,3386 @@
+{
+ "schemaVersion": 1,
+ "geradoEm": "2026-11-24",
+ "jogo": {
+  "app": "1.03.2",
+  "regulation": "1.03.4",
+  "dlc": "The Forsaken Hollows"
+ },
+ "escopo": [
+  "wylder",
+  "raider",
+  "ironeye"
+ ],
+ "comoUsar": {
+  "builds": "Cada build usa o mesmo formato dos presets do meta.json (id, name, description, nightfarers, cursePenalty, goals): goals[{slug,min,max,priority,alternatives}]. max=0 = efeito/maldição proibido. 'modos' diz em qual modo o build faz sentido.",
+  "pesosStatus": "Peso 0–10 por efeito para pontuar QUALQUER combinação (fora dos builds). Sugestão: score = soma(peso × fatorMagnitude) − custo de maldições.",
+  "fatorMagnitude": "Use efeitos[slug].variantes[].danoPct/hpMaxPct/danoRecebidoPct do ID exato da relíquia. Ex.: Physical Attack Up +4 (12%) deve valer 3× o básico (4%).",
+  "prioridade": {
+   "high": 2.0,
+   "normal": 1.0,
+   "low": 0.5
+  },
+  "relicsUnicas": "relicsChave lista nomes; o mapa nome→itemId está em relicsUnicas."
+ },
+ "personagens": {
+  "raider": {
+   "nightfarerId": 4,
+   "nomePt": "Corsário",
+   "nomeEn": "Raider",
+   "papel": "Frontline de Força: tanka, quebra postura, puxa aggro. Ult revive 1 barra.",
+   "alvos": {
+    "hpProfundeza5": "1600–1700 (Cider: 'Raider needs around 1700 HP at Depth 5'); ~1200 base no nível 15",
+    "danoRelicsProfundeza": "~+40% de dano vindo de relíquias já basta em D4–5 (Cider)"
+   },
+   "pesosStatus": {
+    "_escala": "0–10; quanto esse efeito vale para o personagem independentemente do build",
+    "increasedMaximumHP": 10,
+    "vigorPlus3": 8,
+    "vigorPlus2": 7,
+    "vigorPlus1": 5,
+    "takingDamageBoostsDamageNegation": 9,
+    "raiderHitWithCharacterSkillToReduceEnemyAttackPower": 9,
+    "partialHPRestorationUponPostDamageAttacksPlus2": 9,
+    "partialHPRestorationUponPostDamageAttacksPlus1": 8,
+    "partialHpRestorationUponPostDamageAttacks": 7,
+    "attackPowerUpAfterDefeatingANightInvader": 8,
+    "defeatingEnemiesFillsMoreOfTheArtGaugePlus1": 8,
+    "defeatingEnemiesFillsMoreOfTheArtGauge": 7,
+    "dmgNegationUpWhileChargingAttacks": 7,
+    "successiveAttacksNegateDamage": 7,
+    "improvedDamageNegationAtFullHP": 6,
+    "improvedDamageNegationAtLowHP": 4,
+    "improvedMeleeAttackPower": 7,
+    "improvedChargeAttacks": 7,
+    "improvedJumpAttacks": 6,
+    "improvedSkillAttackPower": 6,
+    "physicalAttackUpPlus4": 6,
+    "physicalAttackUpPlus3": 5,
+    "takingAttacksImprovesAttackPower": 6,
+    "spikedCrackedTearInPossessionAtStartOfExpedition": 4,
+    "improvedStanceBreaking": 6,
+    "improvedStanceBreakingWhenTwoHanding": 5,
+    "improvedStanceBreakingWhenWieldingTwoArmaments": 5,
+    "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch": 5,
+    "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus2": 5,
+    "improvedPhysicalDamageNegationPlus2": 3,
+    "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated": 3,
+    "staminaRecoveryUponLandingAttacks": 4,
+    "characterSkillCooldownReduction": 3
+   },
+   "observacoesPesos": [
+    "Negação física pura é contestada no Raider: em D4+ 'enemies just do your max HP per hit' (Steam). Por isso peso 3.",
+    "Cider marca 'Taking Damage Boosts Damage Negation' como prioridade extrema, mas o dataset HogChamp diz que esse efeito nunca apareceu em relíquia real. No jogo ele dá −21% de dano recebido por 10s.",
+    "Attack Up vs envenenado +2 vale porque 'nearly every team has a poison Ironeye' (Steam)."
+   ],
+   "builds": [
+    {
+     "id": "raider-vigor-tank",
+     "name": "Vigor Tank (núcleo Cider)",
+     "modos": [
+      "normal",
+      "deep"
+     ],
+     "tipo": "meta",
+     "tagline": "HP máximo acima de tudo, debuff de ataque na skill, cura ao revidar",
+     "description": "O build de referência para D5: Raider é o único em que empilhar Vigor continua certo em D4+. Normal: Vigor / Dark Night of the Fathom. Profundo: debuff da skill, +10% HP, Partial HP Restoration +1/+2. Dano vem de poucos 'damage ups'; o resto é sobreviver e quebrar postura.",
+     "relicsChave": [
+      "Dark Night of the Fathom",
+      "Night of the Fathom"
+     ],
+     "fontes": [
+      "cider",
+      "steam_raider_don",
+      "hogchamp"
+     ],
+     "cursePenalty": "mild",
+     "goals": [
+      {
+       "slug": "increasedMaximumHP",
+       "min": 1,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "vigorPlus3",
+        "vigorPlus2",
+        "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch"
+       ]
+      },
+      {
+       "slug": "raiderHitWithCharacterSkillToReduceEnemyAttackPower",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": [],
+       "note": "só em relíquia profunda; −13% no ataque inimigo por pouco tempo (Steam)"
+      },
+      {
+       "slug": "partialHPRestorationUponPostDamageAttacksPlus2",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "partialHPRestorationUponPostDamageAttacksPlus1",
+        "partialHpRestorationUponPostDamageAttacks"
+       ]
+      },
+      {
+       "slug": "vigorPlus3",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "vigorPlus2",
+        "vigorPlus1"
+       ]
+      },
+      {
+       "slug": "takingDamageBoostsDamageNegation",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": [],
+       "note": "Cider: prioridade extrema; pode não rolar em relíquia"
+      },
+      {
+       "slug": "dmgNegationUpWhileChargingAttacks",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": [
+        "successiveAttacksNegateDamage"
+       ]
+      },
+      {
+       "slug": "improvedDamageNegationAtFullHP",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": [
+        "improvedDamageNegationAtLowHP"
+       ]
+      },
+      {
+       "slug": "attackPowerUpAfterDefeatingANightInvader",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "defeatingEnemiesFillsMoreOfTheArtGaugePlus1",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": [
+        "defeatingEnemiesFillsMoreOfTheArtGauge"
+       ]
+      },
+      {
+       "slug": "improvedMeleeAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "improvedChargeAttacks",
+        "physicalAttackUpPlus4"
+       ]
+      },
+      {
+       "slug": "improvedStanceBreaking",
+       "min": 0,
+       "max": 10,
+       "priority": "low",
+       "alternatives": [
+        "improvedStanceBreakingWhenTwoHanding"
+       ]
+      },
+      {
+       "slug": "reducedVigorAndArcane",
+       "min": 0,
+       "max": 0,
+       "priority": "normal",
+       "alternatives": [],
+       "note": "−60 HP: anti-sinergia direta"
+      },
+      {
+       "slug": "reducedVigor",
+       "min": 0,
+       "max": 0,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "nearDeathReducesMaxHP",
+       "min": 0,
+       "max": 0,
+       "priority": "normal",
+       "alternatives": []
+      }
+     ],
+     "nightfarers": [
+      4
+     ],
+     "signature": false
+    },
+    {
+     "id": "raider-balancers-jump",
+     "name": "Balancers / Jump L2 (DLC)",
+     "modos": [
+      "normal",
+      "deep"
+     ],
+     "tipo": "variação DLC",
+     "tagline": "As duas relíquias dos Balancers + ataques pulando com a skill da arma",
+     "description": "Com The Will of the Balancers (azul) e The Will of Balance (vermelha, Everdark) o Raider ganha ~+10% de ataque base (equivale a ~3 Evergaols) e destrói com Jumping L2. Combine com jump/skill attack. Cider: as relíquias dos Balancers dão até 48% de dano spammando skill de arma/Ash of War.",
+     "relicsChave": [
+      "The Will of Balance (Everdark Balancers, vermelha)",
+      "The Will of the Balancers (Balancers, azul)"
+     ],
+     "fontes": [
+      "deltia_raider_balancers",
+      "deltia_balance_relic",
+      "cider",
+      "fextra_balance"
+     ],
+     "cursePenalty": "mild",
+     "goals": [
+      {
+       "slug": "improvedMeleeAttackPower",
+       "min": 1,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [],
+       "note": "cada relíquia Balancer traz uma linha (+6% cada no jogo)"
+      },
+      {
+       "slug": "improvedSkillAttackPower",
+       "min": 1,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [],
+       "note": "+15% por linha"
+      },
+      {
+       "slug": "occasionallyNullifyAttacksWhenDamageNegationsIsLowered",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": [],
+       "note": "só na Will of Balance (vermelha); ~20% de chance com negação reduzida"
+      },
+      {
+       "slug": "improvedJumpAttacks",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "increasedMaximumHP",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "vigorPlus3"
+       ]
+      },
+      {
+       "slug": "partialHPRestorationUponPostDamageAttacksPlus2",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "partialHPRestorationUponPostDamageAttacksPlus1",
+        "partialHpRestorationUponPostDamageAttacks"
+       ]
+      },
+      {
+       "slug": "attackPowerUpAfterDefeatingANightInvader",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "continuousFpRecovery",
+       "min": 0,
+       "max": 10,
+       "priority": "low",
+       "alternatives": [],
+       "note": "só na Will of the Balancers (azul); ajuda a spammar skill"
+      },
+      {
+       "slug": "physicalAttackUpPlus4",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "physicalAttackUpPlus3"
+       ]
+      },
+      {
+       "slug": "reducedVigorAndArcane",
+       "min": 0,
+       "max": 0,
+       "priority": "normal",
+       "alternatives": []
+      }
+     ],
+     "nightfarers": [
+      4
+     ],
+     "signature": false
+    },
+    {
+     "id": "raider-dregs-rot",
+     "name": "Night of Dregs / Podridão (DLC)",
+     "modos": [
+      "normal",
+      "deep"
+     ],
+     "tipo": "variação DLC (menos documentada)",
+     "tagline": "Toma dano de propósito: ataca com podridão, cura na podridão, ganha ataque com barras de status",
+     "description": "The Night of Dregs: ganha ataque conforme as barras de status enchem, armas ganham podridão (+25 de acúmulo por 12s) ao tomar dano e podridão perto cura 15 HP a cada 1,3s por 15s. Encaixa no Raider que já toma hit no Retaliate (Torn Braided Cord / 'Taking attacks improves attack power'). As maldições de acúmulo de podridão/veneno viram sinergia. Evidência: descrições da wiki + nota de sinergia no dataset HogChamp; poucos guias escritos.",
+     "relicsChave": [
+      "The Night of Dregs (Dreglord, vermelha)",
+      "Torn Braided Cord"
+     ],
+     "fontes": [
+      "fextra_dregs",
+      "hogchamp",
+      "game8_builds"
+     ],
+     "cursePenalty": "mild",
+     "goals": [
+      {
+       "slug": "statusAilmentGaugesSlowlyIncreaseAttackPower",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "attacksInflictRotWhenDamageIsTaken",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "rotInVicinityCausesContinuousHpRecovery",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "takingAttacksImprovesAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [],
+       "note": "+15% por 10s ao tomar hit"
+      },
+      {
+       "slug": "raiderDamageTakenWhileUsingCharacterSkillImprovesAttack",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "attackPowerUpWhenFacingScarletRotAfflictedEnemyPlus2",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "attackPowerUpWhenFacingScarletRotAfflictedEnemyPlus1",
+        "attackPowerUpWhenFacingScarletRotAfflictedEnemy"
+       ]
+      },
+      {
+       "slug": "poisonAndRotInVicinityIncreasesAttackPower",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "physicalAttackUpPlus3",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [],
+       "note": "Dano físico para os slots profundos, incluindo o nível +4."
+      },
+      {
+       "slug": "raiderHitWithCharacterSkillToReduceEnemyAttackPower",
+       "min": 0,
+       "max": 1,
+       "priority": "low",
+       "alternatives": [],
+       "note": "Reduz o ataque inimigo ao acertar com Retaliação."
+      },
+      {
+       "slug": "increasedMaximumHP",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "vigorPlus3"
+       ]
+      },
+      {
+       "slug": "partialHPRestorationUponPostDamageAttacksPlus2",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "partialHPRestorationUponPostDamageAttacksPlus1"
+       ]
+      },
+      {
+       "slug": "improvedRotResistance",
+       "min": 0,
+       "max": 0,
+       "priority": "normal",
+       "alternatives": [],
+       "note": "anti-sinergia: você quer acumular status"
+      }
+     ],
+     "maldicoesAceitas": [
+      "takingDamageCausesRotBuildup",
+      "takingDamageCausesPoisonBuildup",
+      "rotBuildupWhenBelowMaxHP",
+      "poisonBuildupWhenBelowMaxHP"
+     ],
+     "nightfarers": [
+      4
+     ],
+     "signature": false
+    },
+    {
+     "id": "raider-fist-stance",
+     "name": "Fist / Stance-break",
+     "modos": [
+      "normal",
+      "deep"
+     ],
+     "tipo": "variação comunidade",
+     "tagline": "Punhos (Star Fist) pela mobilidade e quebra de postura com pesados",
+     "description": "Recomendação da Steam: 'stance-breaking matters more than damage'. Dormant Power de punhos, cura ao revidar, recuperação de stamina e negação em cheio de HP/carregando ataque.",
+     "relicsChave": [],
+     "fontes": [
+      "steam_raider_don"
+     ],
+     "cursePenalty": "mild",
+     "goals": [
+      {
+       "slug": "dormantPowerHelpsDiscoverFists",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": [],
+       "note": "'the only essential relic' segundo um comentário"
+      },
+      {
+       "slug": "improvedStanceBreaking",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "improvedStanceBreakingWhenWieldingTwoArmaments",
+        "improvedStanceBreakingWhenTwoHanding"
+       ]
+      },
+      {
+       "slug": "improvedFistAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "improvedAttackPowerWith3PlusFistsEquipped"
+       ]
+      },
+      {
+       "slug": "improvedChargeAttacks",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "partialHPRestorationUponPostDamageAttacksPlus2",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "partialHPRestorationUponPostDamageAttacksPlus1",
+        "partialHpRestorationUponPostDamageAttacks"
+       ]
+      },
+      {
+       "slug": "staminaRecoveryUponLandingAttacks",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedDamageNegationAtFullHP",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": [
+        "dmgNegationUpWhileChargingAttacks",
+        "successiveAttacksNegateDamage"
+       ]
+      },
+      {
+       "slug": "increasedMaximumHP",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "vigorPlus3"
+       ]
+      }
+     ],
+     "nightfarers": [
+      4
+     ],
+     "signature": false
+    }
+   ]
+  },
+  "wylder": {
+   "nightfarerId": 0,
+   "nomePt": "Selvagem",
+   "nomeEn": "Wylder",
+   "papel": "Melee equilibrado: abre espaço com o gancho (Claw Shot), aggro, ult revive 2 barras e cancela o frost ult do Everdark Caligo.",
+   "alvos": {
+    "hpProfundeza5": "~1120 no nível 15; 1355 usado numa sequência de 70 vitórias (Cider)"
+   },
+   "pesosStatus": {
+    "_escala": "0–10",
+    "wylderCharacterSkillInflictsBloodLoss": 10,
+    "wylderAdditionalCharacterSkillUse": 9,
+    "defeatingEnemiesFillsMoreOfTheArtGaugePlus1": 9,
+    "defeatingEnemiesFillsMoreOfTheArtGauge": 8,
+    "partialHPRestorationUponPostDamageAttacksPlus2": 8,
+    "partialHPRestorationUponPostDamageAttacksPlus1": 7,
+    "successiveAttacksNegateDamage": 9,
+    "improvedDamageNegationAtFullHP": 7,
+    "takingDamageBoostsDamageNegation": 6,
+    "dmgNegationUpWhileChargingAttacks": 5,
+    "improvedMeleeAttackPower": 7,
+    "improvedSkillAttackPower": 7,
+    "physicalAttackUpPlus4": 6,
+    "physicalAttackUpPlus3": 5,
+    "improvedJumpAttacks": 5,
+    "occasionallyNullifyAttacksWhenDamageNegationsIsLowered": 7,
+    "wylderArtActivationSpreadsFireInArea": 6,
+    "characterSkillCooldownReduction": 5,
+    "attackPowerUpAfterDefeatingANightInvader": 7,
+    "changesCompatibleArmamentsSkillToHoarfrostStompAtStartOfExpedition": 5,
+    "wylderStandardAttacksEnhancedWithFieryFollowUpsWhenUsingCharacterSkill": 4,
+    "increasedMaximumHP": 6,
+    "vigorPlus3": 5
+   },
+   "observacoesPesos": [
+    "'Successive Attacks Negate Damage' é fácil de ativar com 2 ganchos (Cider) e no jogo dá −38% de dano recebido por 30s.",
+    "Na Steam: 'bleed on grapple for wylder' + 'Defeating enemies fills art gauge' são os primeiros a encaixar.",
+    "Um jogador mantém 'Continuous HP Loss' no Wylder por falta de alternativa (Steam, keep/sell); a maioria trata como maldição a evitar."
+   ],
+   "builds": [
+    {
+     "id": "wylder-claw-bleed",
+     "name": "Claw Bleed (núcleo Cider, Profundeza)",
+     "modos": [
+      "deep"
+     ],
+     "tipo": "meta",
+     "tagline": "Gancho que sangra, Arte Suprema sempre carregada, cura ao revidar",
+     "description": "Core-6 de Profundeza do Cider: Character Skill inflicts Blood Loss, Defeating Enemies Fills Art Gauge (0/+1), Partial HP Restoration +1/+2. Nos normais, +1 uso de skill, The Will of Balance e Art spreads fire.",
+     "relicsChave": [
+      "The Will of Balance (Everdark Balancers, vermelha)",
+      "The Wylder's Earring"
+     ],
+     "fontes": [
+      "cider",
+      "steam_best_don",
+      "steam_wylder_don"
+     ],
+     "cursePenalty": "mild",
+     "goals": [
+      {
+       "slug": "wylderCharacterSkillInflictsBloodLoss",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "defeatingEnemiesFillsMoreOfTheArtGaugePlus1",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": [
+        "defeatingEnemiesFillsMoreOfTheArtGauge"
+       ]
+      },
+      {
+       "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "partialHPRestorationUponPostDamageAttacksPlus2",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "partialHPRestorationUponPostDamageAttacksPlus1",
+        "partialHpRestorationUponPostDamageAttacks"
+       ]
+      },
+      {
+       "slug": "wylderAdditionalCharacterSkillUse",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "successiveAttacksNegateDamage",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": [
+        "improvedDamageNegationAtFullHP"
+       ]
+      },
+      {
+       "slug": "occasionallyNullifyAttacksWhenDamageNegationsIsLowered",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "wylderArtActivationSpreadsFireInArea",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedMeleeAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "improvedSkillAttackPower",
+        "physicalAttackUpPlus4"
+       ]
+      },
+      {
+       "slug": "attackPowerUpAfterDefeatingANightInvader",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "ultimateArtChargingImpaired",
+       "min": 0,
+       "max": 0,
+       "priority": "normal",
+       "alternatives": [],
+       "note": "Wylder depende da ult"
+      },
+      {
+       "slug": "nearDeathReducesArtGauge",
+       "min": 0,
+       "max": 0,
+       "priority": "normal",
+       "alternatives": []
+      }
+     ],
+     "nightfarers": [
+      0
+     ],
+     "signature": false
+    },
+    {
+     "id": "wylder-balance-normal",
+     "name": "Will of Balance (expedição normal)",
+     "modos": [
+      "normal"
+     ],
+     "tipo": "meta",
+     "tagline": "+1 skill, relíquia vermelha dos Balancers, fogo na Arte",
+     "description": "Os 3 slots normais do Cider para Wylder. Na Steam, a vermelha (anulação ocasional) é considerada bem mais forte que a azul (FP contínuo).",
+     "relicsChave": [
+      "The Will of Balance (Everdark Balancers, vermelha)",
+      "The Wylder's Earring"
+     ],
+     "fontes": [
+      "cider",
+      "steam_rate_loadouts"
+     ],
+     "cursePenalty": "none",
+     "goals": [
+      {
+       "slug": "wylderAdditionalCharacterSkillUse",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "occasionallyNullifyAttacksWhenDamageNegationsIsLowered",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedMeleeAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedSkillAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "wylderArtActivationSpreadsFireInArea",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "successiveAttacksNegateDamage",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": [
+        "improvedDamageNegationAtFullHP"
+       ]
+      },
+      {
+       "slug": "characterSkillCooldownReduction",
+       "min": 0,
+       "max": 10,
+       "priority": "low",
+       "alternatives": []
+      }
+     ],
+     "nightfarers": [
+      0
+     ],
+     "signature": false
+    },
+    {
+     "id": "wylder-hoarfrost-greatsword",
+     "name": "Hoarfrost Stomp + Greatsword",
+     "modos": [
+      "normal",
+      "deep"
+     ],
+     "tipo": "variação comunidade",
+     "tagline": "Congela, derrete com fogo, congela de novo",
+     "description": "Da Steam: Hoarfrost Stomp como skill inicial + o follow-up de fogo da greatsword (Slate Whetstone). Ciclo frio→fogo→frio. Ult carregando por kills deixa os landmarks triviais.",
+     "relicsChave": [
+      "Slate Whetstone"
+     ],
+     "fontes": [
+      "steam_wylder_don"
+     ],
+     "cursePenalty": "mild",
+     "goals": [
+      {
+       "slug": "changesCompatibleArmamentsSkillToHoarfrostStompAtStartOfExpedition",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "wylderStandardAttacksEnhancedWithFieryFollowUpsWhenUsingCharacterSkill",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "defeatingEnemiesFillsMoreOfTheArtGaugePlus1",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": [
+        "defeatingEnemiesFillsMoreOfTheArtGauge"
+       ]
+      },
+      {
+       "slug": "characterSkillCooldownReductionPlus2",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "characterSkillCooldownReduction"
+       ]
+      },
+      {
+       "slug": "wylderAdditionalCharacterSkillUse",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedDamageNegationAtFullHP",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": [
+        "successiveAttacksNegateDamage"
+       ]
+      },
+      {
+       "slug": "improvedGreatswordAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "low",
+       "alternatives": []
+      }
+     ],
+     "nightfarers": [
+      0
+     ],
+     "signature": false
+    }
+   ]
+  },
+  "ironeye": {
+   "nightfarerId": 2,
+   "nomePt": "Olho de Ferro",
+   "nomeEn": "Ironeye",
+   "papel": "Arco/ranged, marca (skill) e revive à distância (ult revive 2 barras). Peça de time de dano forte; cancela o frost ult do Caligo.",
+   "alvos": {
+    "observacao": "Contra Everdark Libra, flechas de longe deram só ~70–100 de dano pela queda de projétil (Cider)."
+   },
+   "pesosStatus": {
+    "_escala": "0–10",
+    "ironeyeAdditionalCharacterSkillUse": 10,
+    "ironeyeCharacterSkillInflictsHeavyPoisonDamageOnPoisonedEnemies": 10,
+    "ironeyeArtChargeActivationAddsPoisonEffect": 8,
+    "characterSkillCooldownReduction": 7,
+    "defeatingEnemiesFillsMoreOfTheArtGaugePlus1": 8,
+    "defeatingEnemiesFillsMoreOfTheArtGauge": 7,
+    "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus2": 8,
+    "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus1": 7,
+    "attackPowerUpWhenFacingPoisonAfflictedEnemy": 6,
+    "startingArmamentInflictsPoison": 6,
+    "attackPowerUpAfterDefeatingANightInvader": 8,
+    "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated": 5,
+    "improvedRangedWeaponAttacks": 6,
+    "improvedBowAttackPower": 5,
+    "physicalAttackUpPlus4": 6,
+    "improvedSkillAttackPower": 6,
+    "improvedDamageNegationAtFullHP": 7,
+    "successiveAttacksNegateDamage": 5,
+    "lessLikelyToBeTargeted": 5,
+    "hpRestorationUponThrustingCounterattack": 5,
+    "ironeyeBoostsThrustingCounterattacksAfterArt": 4,
+    "increasedMaximumHP": 5,
+    "improvedItemDiscovery": 3
+   },
+   "observacoesPesos": [
+    "'Ironeye is really all about the mark': +1 uso da skill (+ recarga) primeiro, o resto é secundário (Steam).",
+    "'Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies' é chamado de obrigatório por jogadores de D4–5 e transforma a marca em fonte de veneno (Steam, togame).",
+    "Attack Up vs envenenado: +10% / +16% / +20% no jogo; tiers diferentes somam entre si."
+   ],
+   "builds": [
+    {
+     "id": "ironeye-poison-mark",
+     "name": "Poison Mark (Profundeza)",
+     "modos": [
+      "deep"
+     ],
+     "tipo": "meta",
+     "tagline": "Marca envenena e explode; Arte também envenena",
+     "description": "Core-6 do Cider para Profundeza: Heavy Poison on Poisoned Enemies, Defeating Enemies Fills Art Gauge (e/ou +1), Art Charge Activation Adds Poison (300 de veneno). Nos normais, +1 uso de skill. Complementos da Steam: attack up vs envenenado +1/+2, Night Invader, Evergaol.",
+     "relicsChave": [
+      "Cracked Sealing Wax",
+      "Night of the Wise"
+     ],
+     "fontes": [
+      "cider",
+      "steam_ironeye_opt",
+      "steam_ironeye_advice",
+      "togame_ironeye",
+      "steam_best_don"
+     ],
+     "cursePenalty": "mild",
+     "goals": [
+      {
+       "slug": "ironeyeCharacterSkillInflictsHeavyPoisonDamageOnPoisonedEnemies",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "ironeyeAdditionalCharacterSkillUse",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "ironeyeArtChargeActivationAddsPoisonEffect",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "defeatingEnemiesFillsMoreOfTheArtGaugePlus1",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": [
+        "defeatingEnemiesFillsMoreOfTheArtGauge"
+       ]
+      },
+      {
+       "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "characterSkillCooldownReduction",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "characterSkillCooldownReductionPlus3",
+        "characterSkillCooldownReductionPlus2"
+       ]
+      },
+      {
+       "slug": "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus2",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus1",
+        "attackPowerUpWhenFacingPoisonAfflictedEnemy"
+       ]
+      },
+      {
+       "slug": "attackPowerUpAfterDefeatingANightInvader",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedDamageNegationAtFullHP",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": [
+        "successiveAttacksNegateDamage"
+       ]
+      },
+      {
+       "slug": "improvedPoisonResistance",
+       "min": 0,
+       "max": 0,
+       "priority": "normal",
+       "alternatives": [],
+       "note": "irrelevante; ocupa linha"
+      }
+     ],
+     "nightfarers": [
+      2
+     ],
+     "signature": false
+    },
+    {
+     "id": "ironeye-mark-normal",
+     "name": "Mark uptime (expedição normal)",
+     "modos": [
+      "normal"
+     ],
+     "tipo": "meta",
+     "tagline": "+1 skill, recarga, Evergaol e veneno no arco inicial",
+     "description": "Normais: +1 uso de skill (i-frame longo, aplicar marca, reviver), recarga da skill, Evergaol (+5% por prisioneiro; vale mais no modo normal) e arma inicial com veneno (Night of the Wise).",
+     "relicsChave": [
+      "Cracked Sealing Wax",
+      "Night of the Wise",
+      "Edge of Order"
+     ],
+     "fontes": [
+      "cider",
+      "steam_ironeye_opt",
+      "steam_ironeye_op"
+     ],
+     "cursePenalty": "none",
+     "goals": [
+      {
+       "slug": "ironeyeAdditionalCharacterSkillUse",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "characterSkillCooldownReduction",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "characterSkillCooldownReductionPlus3"
+       ]
+      },
+      {
+       "slug": "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "startingArmamentInflictsPoison",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "poisonAndRotInVicinityIncreasesAttackPower",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedRangedWeaponAttacks",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "improvedBowAttackPower"
+       ]
+      },
+      {
+       "slug": "hpRestorationUponThrustingCounterattack",
+       "min": 0,
+       "max": 10,
+       "priority": "low",
+       "alternatives": [
+        "hpRestorationUponThrustingCounterattackPlus1"
+       ]
+      }
+     ],
+     "nightfarers": [
+      2
+     ],
+     "signature": false
+    },
+    {
+     "id": "ironeye-edge-of-order-holy",
+     "name": "Edge of Order / Arco sagrado",
+     "modos": [
+      "normal"
+     ],
+     "tipo": "variação",
+     "tagline": "Arco inicial sagrado + contra-ataque perfurante após a Arte",
+     "description": "Game8 chama Edge of Order de melhor relíquia do Ironeye (arma inicial sagrada, ataque de arco, bônus no contra-ataque perfurante após a Arte). Bom contra Nightlords fracos a sagrado; mais antigo, pré-Profundeza.",
+     "relicsChave": [
+      "Edge of Order"
+     ],
+     "fontes": [
+      "game8_ironeye",
+      "steam_ironeye_op"
+     ],
+     "cursePenalty": "none",
+     "goals": [
+      {
+       "slug": "startingArmamentDealsHolyDamage",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "ironeyeBoostsThrustingCounterattacksAfterArt",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedBowAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "improvedRangedWeaponAttacks"
+       ]
+      },
+      {
+       "slug": "ironeyeAdditionalCharacterSkillUse",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "hpRestorationUponThrustingCounterattack",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": [
+        "hpRestorationUponThrustingCounterattackPlus1"
+       ]
+      },
+      {
+       "slug": "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": []
+      }
+     ],
+     "nightfarers": [
+      2
+     ],
+     "signature": false
+    },
+    {
+     "id": "ironeye-melee-balancers",
+     "name": "Melee Katana + Balancers (DLC)",
+     "modos": [
+      "normal",
+      "deep"
+     ],
+     "tipo": "variação DLC",
+     "tagline": "Dormant Power de katana, duas Balancers, Physical +4",
+     "description": "Alternativa citada na Steam e no togame: Ironeye corpo a corpo com katana (status), as duas relíquias dos Balancers e Physical Attack +3/+4. Mantém +1 skill para a marca.",
+     "relicsChave": [
+      "The Will of Balance (Everdark Balancers, vermelha)",
+      "The Will of the Balancers (Balancers, azul)"
+     ],
+     "fontes": [
+      "steam_ironeye_opt",
+      "togame_ironeye"
+     ],
+     "cursePenalty": "mild",
+     "goals": [
+      {
+       "slug": "dormantPowerHelpsDiscoverKatana",
+       "min": 1,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedMeleeAttackPower",
+       "min": 1,
+       "max": 10,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedSkillAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "physicalAttackUpPlus4",
+       "min": 0,
+       "max": 10,
+       "priority": "high",
+       "alternatives": [
+        "physicalAttackUpPlus3"
+       ]
+      },
+      {
+       "slug": "ironeyeAdditionalCharacterSkillUse",
+       "min": 0,
+       "max": 1,
+       "priority": "high",
+       "alternatives": []
+      },
+      {
+       "slug": "attackPowerUpAfterDefeatingANightInvader",
+       "min": 0,
+       "max": 10,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "occasionallyNullifyAttacksWhenDamageNegationsIsLowered",
+       "min": 0,
+       "max": 1,
+       "priority": "normal",
+       "alternatives": []
+      },
+      {
+       "slug": "improvedKatanaAttackPower",
+       "min": 0,
+       "max": 10,
+       "priority": "low",
+       "alternatives": [
+        "improvedAttackPowerWith3PlusKatanaEquipped"
+       ]
+      }
+     ],
+     "nightfarers": [
+      2
+     ],
+     "signature": false
+    }
+   ]
+  }
+ },
+ "maldicoes": {
+  "_fonte": "Cider (valores) + HogChamp/Steam (consenso). 'ok_varias' = pode repetir; 'ok_uma' = no máximo uma; 'evitar'.",
+  "ok_varias": {
+   "reducedDamageNegationForFlaskUsages": "−45% de negação ao beber frasco",
+   "reducedStrengthAndIntelligence": "−3 / −3",
+   "reducedFaithAndStrength": "−3 / −3",
+   "reducedIntelligenceAndDexterity": "−3 / −3",
+   "reducedDexterityAndFaith": "−3 / −3",
+   "takingDamageCausesPoisonBuildup": "40–50 por hit",
+   "takingDamageCausesRotBuildup": "40–50 por hit"
+  },
+  "ok_uma": {
+   "reducedFlaskHPRestoration": "frasco cura 51% em vez de 60%",
+   "lowerAttackWhenBelowMaxHP": "−8,5% abaixo de 85% HP",
+   "allResistancesDown": "−80 (Cider aceita uma; HogChamp marca como run-killing)"
+  },
+  "evitar": {
+   "reducedVigorAndArcane": "−60 HP",
+   "ultimateArtChargingImpaired": "−15% carga",
+   "poisonBuildupWhenBelowMaxHP": "abaixo de 85% HP",
+   "rotBuildupWhenBelowMaxHP": "abaixo de 85% HP",
+   "reducedRuneAcquisition": "−10% runas",
+   "continuousHPLoss": "−2 HP/s",
+   "nearDeathReducesMaxHP": "−25% por 60s",
+   "moreDamageTakenAfterEvasion": "−45% negação após esquiva",
+   "repeatedEvasionsLowerDamageNegation": "−35% por 15s"
+  },
+  "excecoesPorBuild": {
+   "raider-dregs-rot": [
+    "takingDamageCausesRotBuildup",
+    "takingDamageCausesPoisonBuildup",
+    "rotBuildupWhenBelowMaxHP",
+    "poisonBuildupWhenBelowMaxHP"
+   ]
+  }
+ },
+ "relicsUnicas": {
+  "The Will of Balance (Everdark Balancers, vermelha)": 2071,
+  "The Will of the Balancers (Balancers, azul)": 2070,
+  "The Night of Dregs (Dreglord, vermelha)": 2080,
+  "Night of the Fathom": 2030,
+  "Dark Night of the Fathom": 2031,
+  "Night of the Wise": 2020,
+  "Night of the Champion": 2050,
+  "Dark Night of the Champion": 2051,
+  "Edge of Order": 13002,
+  "Cracked Sealing Wax": 13001,
+  "Torn Braided Cord": 15000,
+  "Black Claw Necklace": 15002,
+  "The Wylder's Earring": 11001,
+  "Silver Tear": 11002,
+  "Slate Whetstone": 11000
+ },
+ "efeitos": {
+  "allResistancesDown": {
+   "nome": "All Resistances Down",
+   "key": 798,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6850200,
+     "valores": [
+      "todas as resistências -80"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 8762000,
+     "valores": [
+      "todas as resistências -30"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated": {
+   "nome": "Attack power permanently increased for each evergaol prisoner defeated",
+   "key": 64,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7060000,
+     "valores": [
+      "+5% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 5.0
+    }
+   ]
+  },
+  "attackPowerUpAfterDefeatingANightInvader": {
+   "nome": "Attack power up after defeating a Night Invader",
+   "key": 65,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7060200,
+     "valores": [
+      "+7% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 7.0
+    }
+   ]
+  },
+  "attackPowerUpWhenFacingPoisonAfflictedEnemy": {
+   "nome": "Attack power up when facing poison-afflicted enemy",
+   "key": 67,
+   "empilhaConsigo": false,
+   "grupo": 55,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 7260000,
+     "valores": [
+      "+10% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 10.0
+    }
+   ]
+  },
+  "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus1": {
+   "nome": "Attack power up when facing poison-afflicted enemy +1",
+   "key": 651,
+   "empilhaConsigo": false,
+   "grupo": 55,
+   "nivel": 1,
+   "variantes": [
+    {
+     "effectId": 6260000,
+     "valores": [
+      "+16% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 16.0
+    }
+   ]
+  },
+  "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus2": {
+   "nome": "Attack power up when facing poison-afflicted enemy +2",
+   "key": 652,
+   "empilhaConsigo": false,
+   "grupo": 55,
+   "nivel": 2,
+   "variantes": [
+    {
+     "effectId": 6260001,
+     "valores": [
+      "+20% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 20.0
+    }
+   ]
+  },
+  "attackPowerUpWhenFacingScarletRotAfflictedEnemy": {
+   "nome": "Attack power up when facing scarlet rot-afflicted enemy",
+   "key": 68,
+   "empilhaConsigo": false,
+   "grupo": 56,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 7260300,
+     "valores": [
+      "+10% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 10.0
+    }
+   ]
+  },
+  "attackPowerUpWhenFacingScarletRotAfflictedEnemyPlus1": {
+   "nome": "Attack power up when facing scarlet rot-afflicted enemy +1",
+   "key": 653,
+   "empilhaConsigo": false,
+   "grupo": 56,
+   "nivel": 1,
+   "variantes": [
+    {
+     "effectId": 6260300,
+     "valores": [
+      "+16% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 16.0
+    }
+   ]
+  },
+  "attackPowerUpWhenFacingScarletRotAfflictedEnemyPlus2": {
+   "nome": "Attack power up when facing scarlet rot-afflicted enemy +2",
+   "key": 654,
+   "empilhaConsigo": false,
+   "grupo": 56,
+   "nivel": 2,
+   "variantes": [
+    {
+     "effectId": 6260301,
+     "valores": [
+      "+20% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 20.0
+    }
+   ]
+  },
+  "attacksInflictRotWhenDamageIsTaken": {
+   "nome": "Attacks Inflict Rot when Damage is Taken",
+   "key": 836,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7170100,
+     "valores": [
+      "dura 12s",
+      "acúmulo de podridão +25",
+      "perde 0.15% do HP máx. a cada 1.3s",
+      "perde 15 HP a cada 1.3s",
+      "dura 40s",
+      "dura 900s"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "changesCompatibleArmamentsSkillToHoarfrostStompAtStartOfExpedition": {
+   "nome": "Changes compatible armament's skill to Hoarfrost Stomp at start of expedition",
+   "key": 109,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7124000,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "characterSkillCooldownReduction": {
+   "nome": "Character Skill Cooldown Reduction",
+   "key": 121,
+   "empilhaConsigo": true,
+   "grupo": 6,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 8370000,
+     "valores": [
+      "recarga da habilidade ×0,9"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "characterSkillCooldownReductionPlus2": {
+   "nome": "Character Skill Cooldown Reduction +2",
+   "key": 123,
+   "empilhaConsigo": true,
+   "grupo": 6,
+   "nivel": 2,
+   "variantes": [
+    {
+     "effectId": 7000801,
+     "valores": [
+      "recarga da habilidade ×0,925"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "characterSkillCooldownReductionPlus3": {
+   "nome": "Character Skill Cooldown Reduction +3",
+   "key": 124,
+   "empilhaConsigo": true,
+   "grupo": 6,
+   "nivel": 3,
+   "variantes": [
+    {
+     "effectId": 7000802,
+     "valores": [
+      "recarga da habilidade ×0,9"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "continuousFpRecovery": {
+   "nome": "Continuous FP Recovery",
+   "key": 825,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7006500,
+     "valores": [
+      "recupera 1 FP a cada 5s"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "continuousHPLoss": {
+   "nome": "Continuous HP Loss",
+   "key": 581,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 370002,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 6850500,
+     "valores": [
+      "perde 2 HP a cada 1s"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 8766000,
+     "valores": [
+      "perde 1 HP a cada 1s"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "defeatingEnemiesFillsMoreOfTheArtGauge": {
+   "nome": "Defeating enemies fills more of the Art gauge",
+   "key": 145,
+   "empilhaConsigo": false,
+   "grupo": 53,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 7090000,
+     "valores": [
+      "carga da Arte Suprema +1,65",
+      "carga da Arte Suprema +5"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "defeatingEnemiesFillsMoreOfTheArtGaugePlus1": {
+   "nome": "Defeating enemies fills more of the Art gauge +1",
+   "key": 647,
+   "empilhaConsigo": false,
+   "grupo": 53,
+   "nivel": 1,
+   "variantes": [
+    {
+     "effectId": 6090000,
+     "valores": [
+      "carga da Arte Suprema +2,15",
+      "carga da Arte Suprema +6,5"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "dmgNegationUpWhileChargingAttacks": {
+   "nome": "Dmg Negation Up while Charging Attacks",
+   "key": 160,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 8320400,
+     "valores": [
+      "−24% de dano físico recebido",
+      "−24% de dano elemental recebido",
+      "dura 10s"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": -24.0,
+     "danoRecebidoPct_elemental": -24.0
+    },
+    {
+     "effectId": 8320401,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "dormantPowerHelpsDiscoverFists": {
+   "nome": "Dormant Power Helps Discover Fists",
+   "key": 733,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6631900,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "dormantPowerHelpsDiscoverKatana": {
+   "nome": "Dormant Power Helps Discover Katana",
+   "key": 720,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6630600,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "hpRestorationUponThrustingCounterattack": {
+   "nome": "HP Restoration upon Thrusting Counterattack",
+   "key": 254,
+   "empilhaConsigo": false,
+   "grupo": 54,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 7160000,
+     "valores": [
+      "recupera 2.5% do HP máx."
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "hpRestorationUponThrustingCounterattackPlus1": {
+   "nome": "HP Restoration upon Thrusting Counterattack +1",
+   "key": 649,
+   "empilhaConsigo": false,
+   "grupo": 54,
+   "nivel": 1,
+   "variantes": [
+    {
+     "effectId": 6160000,
+     "valores": [
+      "recupera 3.3% do HP máx."
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "improvedAttackPowerWith3PlusFistsEquipped": {
+   "nome": "Improved Attack Power with 3+ Fists Equipped",
+   "key": 277,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7082000,
+     "valores": [
+      "+20% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 20.0
+    }
+   ]
+  },
+  "improvedAttackPowerWith3PlusKatanaEquipped": {
+   "nome": "Improved Attack Power with 3+ Katana Equipped",
+   "key": 286,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7080600,
+     "valores": [
+      "+20% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 20.0
+    }
+   ]
+  },
+  "improvedBowAttackPower": {
+   "nome": "Improved Bow Attack Power",
+   "key": 297,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7332400,
+     "valores": [
+      "+6% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 6.0
+    }
+   ]
+  },
+  "improvedChargeAttacks": {
+   "nome": "Improved Charge Attacks",
+   "key": 300,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 321300,
+     "valores": [
+      "+12% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 12.0
+    },
+    {
+     "effectId": 8320100,
+     "valores": [
+      "+16% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 16.0
+    },
+    {
+     "effectId": 8320101,
+     "valores": [
+      "+19% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 19.0
+    },
+    {
+     "effectId": 8320102,
+     "valores": [
+      "+22% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 22.0
+    }
+   ]
+  },
+  "improvedDamageNegationAtFullHP": {
+   "nome": "Improved Damage Negation at Full HP",
+   "key": 314,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 340900,
+     "valores": [
+      "−30% de dano físico recebido",
+      "−30% de dano elemental recebido"
+     ],
+     "condicional": false,
+     "danoRecebidoPct_físico": -30.0,
+     "danoRecebidoPct_elemental": -30.0
+    },
+    {
+     "effectId": 8670101,
+     "valores": [
+      "−32% de dano físico recebido",
+      "−32% de dano elemental recebido"
+     ],
+     "condicional": false,
+     "danoRecebidoPct_físico": -32.0,
+     "danoRecebidoPct_elemental": -32.0
+    }
+   ]
+  },
+  "improvedDamageNegationAtLowHP": {
+   "nome": "Improved Damage Negation at Low HP",
+   "key": 315,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 340800,
+     "valores": [
+      "−40% de dano físico recebido",
+      "−40% de dano elemental recebido"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": -40.0,
+     "danoRecebidoPct_elemental": -40.0
+    },
+    {
+     "effectId": 6012300,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 7012300,
+     "valores": [
+      "−16% de dano físico recebido",
+      "−16% de dano elemental recebido"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": -16.0,
+     "danoRecebidoPct_elemental": -16.0
+    },
+    {
+     "effectId": 8660101,
+     "valores": [
+      "−30% de dano físico recebido",
+      "−30% de dano elemental recebido"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": -30.0,
+     "danoRecebidoPct_elemental": -30.0
+    }
+   ]
+  },
+  "improvedFistAttackPower": {
+   "nome": "Improved Fist Attack Power",
+   "key": 323,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7332000,
+     "valores": [
+      "+9% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 9.0
+    }
+   ]
+  },
+  "improvedGreatswordAttackPower": {
+   "nome": "Improved Greatsword Attack Power",
+   "key": 335,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7330200,
+     "valores": [
+      "+9% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 9.0
+    }
+   ]
+  },
+  "improvedItemDiscovery": {
+   "nome": "Improved Item Discovery",
+   "key": 349,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 311000,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    },
+    {
+     "effectId": 370000,
+     "valores": [
+      "+20% runas obtidas",
+      "perde 5 HP a cada 2s"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "improvedJumpAttacks": {
+   "nome": "Improved Jump Attacks",
+   "key": 350,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 321800,
+     "valores": [
+      "+12% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 12.0
+    },
+    {
+     "effectId": 8320300,
+     "valores": [
+      "+14% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 14.0
+    },
+    {
+     "effectId": 8320301,
+     "valores": [
+      "+17% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 17.0
+    },
+    {
+     "effectId": 8320302,
+     "valores": [
+      "+20% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 20.0
+    }
+   ]
+  },
+  "improvedKatanaAttackPower": {
+   "nome": "Improved Katana Attack Power",
+   "key": 351,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7330600,
+     "valores": [
+      "+9% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 9.0
+    }
+   ]
+  },
+  "improvedMeleeAttackPower": {
+   "nome": "Improved Melee Attack Power",
+   "key": 826,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7006600,
+     "valores": [
+      "+6% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 6.0
+    }
+   ]
+  },
+  "improvedPhysicalDamageNegationPlus2": {
+   "nome": "Improved Physical Damage Negation +2",
+   "key": 677,
+   "empilhaConsigo": true,
+   "grupo": 62,
+   "nivel": 2,
+   "variantes": [
+    {
+     "effectId": 6611002,
+     "valores": [
+      "−12% de dano físico recebido"
+     ],
+     "condicional": false,
+     "danoRecebidoPct_físico": -12.0
+    }
+   ]
+  },
+  "improvedPoisonResistance": {
+   "nome": "Improved Poison Resistance",
+   "key": 368,
+   "empilhaConsigo": true,
+   "grupo": 34,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 311700,
+     "valores": [
+      "resistência a veneno +75",
+      "resistência a podridão +75"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 7003000,
+     "valores": [
+      "resistência a veneno +75"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 8210000,
+     "valores": [
+      "resistência a veneno +57"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 8210002,
+     "valores": [
+      "resistência a veneno +112"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "improvedRangedWeaponAttacks": {
+   "nome": "Improved Ranged Weapon Attacks",
+   "key": 369,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 321500,
+     "valores": [
+      "+14% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 14.0
+    },
+    {
+     "effectId": 8340000,
+     "valores": [
+      "+7% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 7.0
+    },
+    {
+     "effectId": 8340001,
+     "valores": [
+      "+10% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 10.0
+    }
+   ]
+  },
+  "improvedRotResistance": {
+   "nome": "Improved Rot Resistance",
+   "key": 371,
+   "empilhaConsigo": true,
+   "grupo": 38,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 311701,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 7003400,
+     "valores": [
+      "resistência a podridão +75"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 8210400,
+     "valores": [
+      "resistência a podridão +57"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 8210402,
+     "valores": [
+      "resistência a podridão +112"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "improvedSkillAttackPower": {
+   "nome": "Improved Skill Attack Power",
+   "key": 372,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 312300,
+     "valores": [
+      "+15% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 15.0
+    },
+    {
+     "effectId": 8350001,
+     "valores": [
+      "+18% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 18.0
+    },
+    {
+     "effectId": 8350002,
+     "valores": [
+      "+21% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 21.0
+    }
+   ]
+  },
+  "improvedStanceBreaking": {
+   "nome": "Improved Stance-Breaking",
+   "key": 380,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 8120000,
+     "valores": [
+      "+10% dano de postura"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 8120001,
+     "valores": [
+      "+15% dano de postura"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "improvedStanceBreakingWhenTwoHanding": {
+   "nome": "Improved Stance-Breaking when Two-Handing",
+   "key": 381,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6006000,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 7006000,
+     "valores": [
+      "+5% dano de postura"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "improvedStanceBreakingWhenWieldingTwoArmaments": {
+   "nome": "Improved Stance-Breaking when Wielding Two Armaments",
+   "key": 382,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6006100,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 7006100,
+     "valores": [
+      "+5% dano de postura"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "increasedMaximumHP": {
+   "nome": "Increased Maximum HP",
+   "key": 396,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 310000,
+     "valores": [
+      "+12% HP máximo"
+     ],
+     "condicional": false,
+     "hpMaxPct": 12.0
+    },
+    {
+     "effectId": 310400,
+     "valores": [
+      "+7% HP máximo",
+      "+7% vigor (stamina) máximo"
+     ],
+     "condicional": false,
+     "hpMaxPct": 7.0
+    },
+    {
+     "effectId": 6610400,
+     "valores": [
+      "+10% HP máximo"
+     ],
+     "condicional": false,
+     "hpMaxPct": 10.0
+    },
+    {
+     "effectId": 7000090,
+     "valores": [
+      "Vigor +5"
+     ],
+     "condicional": false,
+     "vigor": 5
+    },
+    {
+     "effectId": 8000001,
+     "valores": [
+      "+15% HP máximo"
+     ],
+     "condicional": false,
+     "hpMaxPct": 15.0
+    }
+   ]
+  },
+  "ironeyeAdditionalCharacterSkillUse": {
+   "nome": "[Ironeye] +1 additional Character Skill use",
+   "key": 20,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7270100,
+     "valores": [
+      "+1 uso da habilidade"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "ironeyeArtChargeActivationAddsPoisonEffect": {
+   "nome": "[Ironeye] Art Charge Activation Adds Poison Effect",
+   "key": 21,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7034600,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "ironeyeBoostsThrustingCounterattacksAfterArt": {
+   "nome": "[Ironeye] Boosts thrusting counterattacks after executing Art",
+   "key": 22,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7034700,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "ironeyeCharacterSkillInflictsHeavyPoisonDamageOnPoisonedEnemies": {
+   "nome": "[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies",
+   "key": 658,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6500200,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "lessLikelyToBeTargeted": {
+   "nome": "Less Likely to Be Targeted",
+   "key": 404,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 8520000,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "lowerAttackWhenBelowMaxHP": {
+   "nome": "Lower Attack When Below Max HP",
+   "key": 805,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6851200,
+     "valores": [
+      "−8,5% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 0
+    },
+    {
+     "effectId": 8810000,
+     "valores": [
+      "−5% de dano (todos os tipos)"
+     ],
+     "condicional": true,
+     "danoPct": 0
+    }
+   ]
+  },
+  "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch": {
+   "nome": "Max HP increased for each great enemy defeated at a Great Church.",
+   "key": 643,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6060300,
+     "valores": [
+      "+5% HP máximo"
+     ],
+     "condicional": true,
+     "hpMaxPct": 5.0
+    }
+   ]
+  },
+  "moreDamageTakenAfterEvasion": {
+   "nome": "More Damage Taken After Evasion",
+   "key": 802,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6850700,
+     "valores": [
+      "+45% de dano físico recebido",
+      "+45% de dano elemental recebido"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": 45.0,
+     "danoRecebidoPct_elemental": 45.0
+    },
+    {
+     "effectId": 8800100,
+     "valores": [
+      "+15% de dano físico recebido",
+      "+15% de dano elemental recebido"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": 15.0,
+     "danoRecebidoPct_elemental": 15.0
+    }
+   ]
+  },
+  "nearDeathReducesArtGauge": {
+   "nome": "Near Death Reduces Art Gauge",
+   "key": 812,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 8831000,
+     "valores": [
+      "carga da Arte Suprema -30"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "nearDeathReducesMaxHP": {
+   "nome": "Near Death Reduces Max HP",
+   "key": 813,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6851700,
+     "valores": [
+      "−25% HP máximo",
+      "dura 60s"
+     ],
+     "condicional": true,
+     "hpMaxPct": -25.0
+    },
+    {
+     "effectId": 8831200,
+     "valores": [
+      "−15% HP máximo",
+      "dura 30s"
+     ],
+     "condicional": true,
+     "hpMaxPct": -15.0
+    }
+   ]
+  },
+  "occasionallyNullifyAttacksWhenDamageNegationsIsLowered": {
+   "nome": "Occasionally Nullify Attacks When Damage Negation is Lowered",
+   "key": 835,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7037800,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "partialHPRestorationUponPostDamageAttacksPlus1": {
+   "nome": "Partial HP Restoration upon Post-Damage Attacks +1",
+   "key": 619,
+   "empilhaConsigo": false,
+   "grupo": 41,
+   "nivel": 1,
+   "variantes": [
+    {
+     "effectId": 6005600,
+     "valores": [
+      "+25% HP recuperado ao revidar"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "partialHPRestorationUponPostDamageAttacksPlus2": {
+   "nome": "Partial HP Restoration upon Post-Damage Attacks +2",
+   "key": 620,
+   "empilhaConsigo": false,
+   "grupo": 41,
+   "nivel": 2,
+   "variantes": [
+    {
+     "effectId": 6005601,
+     "valores": [
+      "+35% HP recuperado ao revidar"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "partialHpRestorationUponPostDamageAttacks": {
+   "nome": "Partial HP Restoration upon Post-Damage Attacks",
+   "key": 450,
+   "empilhaConsigo": false,
+   "grupo": 41,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 7005600,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "physicalAttackUpPlus3": {
+   "nome": "Physical Attack Up +3",
+   "key": 460,
+   "empilhaConsigo": true,
+   "grupo": 19,
+   "nivel": 3,
+   "variantes": [
+    {
+     "effectId": 6001400,
+     "valores": [
+      "+10,5% de dano físico"
+     ],
+     "condicional": false,
+     "danoPct": 10.5
+    },
+    {
+     "effectId": 7001403,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "physicalAttackUpPlus4": {
+   "nome": "Physical Attack Up +4",
+   "key": 588,
+   "empilhaConsigo": true,
+   "grupo": 19,
+   "nivel": 4,
+   "variantes": [
+    {
+     "effectId": 6001401,
+     "valores": [
+      "+12% de dano físico"
+     ],
+     "condicional": false,
+     "danoPct": 12.0
+    }
+   ]
+  },
+  "poisonAndRotInVicinityIncreasesAttackPower": {
+   "nome": "Poison & Rot in Vicinity Increases Attack Power",
+   "key": 465,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7260710,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 7260800,
+     "valores": [
+      "+12% de dano (todos os tipos)",
+      "dura 20s"
+     ],
+     "condicional": true,
+     "danoPct": 12.0
+    }
+   ]
+  },
+  "poisonBuildupWhenBelowMaxHP": {
+   "nome": "Poison Buildup When Below Max HP",
+   "key": 807,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6851300,
+     "valores": [
+      "acúmulo de veneno +2",
+      "perde 0.1% do HP máx. a cada 1.3s",
+      "perde 10 HP a cada 1.3s",
+      "dura 40s",
+      "dura 900s"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "raiderDamageTakenWhileUsingCharacterSkillImprovesAttack": {
+   "nome": "[Raider] Damage taken while using Character Skill improves attack power and stamina",
+   "key": 25,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7031300,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "raiderHitWithCharacterSkillToReduceEnemyAttackPower": {
+   "nome": "[Raider] Hit With Character Skill to Reduce Enemy Attack Power",
+   "key": 660,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6500400,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "reducedDamageNegationForFlaskUsages": {
+   "nome": "Reduced Damage Negation for Flask Usages",
+   "key": 804,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6850900,
+     "valores": [
+      "+45% de dano físico recebido",
+      "+45% de dano elemental recebido"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": 45.0,
+     "danoRecebidoPct_elemental": 45.0
+    },
+    {
+     "effectId": 8801000,
+     "valores": [
+      "+33% de dano físico recebido",
+      "+33% de dano elemental recebido"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": 33.0,
+     "danoRecebidoPct_elemental": 33.0
+    }
+   ]
+  },
+  "reducedDexterityAndFaith": {
+   "nome": "Reduced Dexterity and Faith",
+   "key": 773,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6830100,
+     "valores": [
+      "Destreza -3",
+      "Fé -3"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "reducedFaithAndStrength": {
+   "nome": "Reduced Faith and Strength",
+   "key": 775,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6830300,
+     "valores": [
+      "Força -3",
+      "Fé -3"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "reducedFlaskHPRestoration": {
+   "nome": "Reduced Flask HP Restoration",
+   "key": 799,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6840100,
+     "valores": [
+      "−15% cura do frasco"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 6850300,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    },
+    {
+     "effectId": 8763000,
+     "valores": [
+      "−6% cura do frasco"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "reducedIntelligenceAndDexterity": {
+   "nome": "Reduced Intelligence and Dexterity",
+   "key": 774,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6830200,
+     "valores": [
+      "Destreza -3",
+      "Inteligência -3"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "reducedRuneAcquisition": {
+   "nome": "Reduced Rune Acquisition",
+   "key": 777,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6840000,
+     "valores": [
+      "−10% runas obtidas"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "reducedStrengthAndIntelligence": {
+   "nome": "Reduced Strength and Intelligence",
+   "key": 772,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6830000,
+     "valores": [
+      "Força -3",
+      "Inteligência -3"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "reducedVigor": {
+   "nome": "Reduced Vigor",
+   "key": 763,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6800000,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "reducedVigorAndArcane": {
+   "nome": "Reduced Vigor and Arcane",
+   "key": 776,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6830400,
+     "valores": [
+      "Vigor -3",
+      "Arcano -3"
+     ],
+     "condicional": false,
+     "vigor": -3
+    }
+   ]
+  },
+  "repeatedEvasionsLowerDamageNegation": {
+   "nome": "Repeated Evasions Lower Damage Negation",
+   "key": 803,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6850800,
+     "valores": [
+      "+35% de dano físico recebido",
+      "+35% de dano elemental recebido",
+      "dura 15s"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": 35.0,
+     "danoRecebidoPct_elemental": 35.0
+    },
+    {
+     "effectId": 8800200,
+     "valores": [
+      "+23% de dano físico recebido",
+      "+23% de dano elemental recebido",
+      "dura 15s"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": 23.0,
+     "danoRecebidoPct_elemental": 23.0
+    }
+   ]
+  },
+  "rotBuildupWhenBelowMaxHP": {
+   "nome": "Rot Buildup When Below Max HP",
+   "key": 808,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6851400,
+     "valores": [
+      "acúmulo de podridão +2",
+      "perde 0.15% do HP máx. a cada 1.3s",
+      "perde 15 HP a cada 1.3s",
+      "dura 40s",
+      "dura 900s"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "rotInVicinityCausesContinuousHpRecovery": {
+   "nome": "Rot in Vicinity Causes Continuous HP Recovery",
+   "key": 837,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7260900,
+     "valores": [
+      "recupera 0.15% do HP máx. a cada 1.3s",
+      "recupera 15 HP a cada 1.3s",
+      "dura 15s"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "spikedCrackedTearInPossessionAtStartOfExpedition": {
+   "nome": "Spiked Cracked Tear in possession at start of expedition",
+   "key": 696,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6622000,
+     "valores": [
+      "começa com 1 item(ns)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "staminaRecoveryUponLandingAttacks": {
+   "nome": "Stamina Recovery upon Landing Attacks",
+   "key": 530,
+   "empilhaConsigo": true,
+   "grupo": 26,
+   "nivel": 0,
+   "variantes": [
+    {
+     "effectId": 7100100,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "startingArmamentDealsHolyDamage": {
+   "nome": "Starting armament deals holy damage",
+   "key": 534,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7120300,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "startingArmamentInflictsPoison": {
+   "nome": "Starting armament inflicts poison",
+   "key": 539,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7120500,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "statusAilmentGaugesSlowlyIncreaseAttackPower": {
+   "nome": "Status Ailment Gauges Slowly Increase Attack Power",
+   "key": 834,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7037700,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "successiveAttacksNegateDamage": {
+   "nome": "Successive Attacks Negate Damage",
+   "key": 553,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 8610700,
+     "valores": [
+      "−38% de dano físico recebido",
+      "−38% de dano elemental recebido",
+      "dura 30s"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": -38.0,
+     "danoRecebidoPct_elemental": -38.0
+    },
+    {
+     "effectId": 8610701,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "takingAttacksImprovesAttackPower": {
+   "nome": "Taking attacks improves attack power",
+   "key": 558,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 10001,
+     "valores": [
+      "+15% de dano (todos os tipos)",
+      "dura 10s"
+     ],
+     "condicional": true,
+     "danoPct": 15.0
+    },
+    {
+     "effectId": 6032200,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "takingDamageBoostsDamageNegation": {
+   "nome": "Taking Damage Boosts Damage Negation",
+   "key": 559,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 8620100,
+     "valores": [
+      "−21% de dano físico recebido",
+      "−21% de dano elemental recebido",
+      "dura 10s"
+     ],
+     "condicional": true,
+     "danoRecebidoPct_físico": -21.0,
+     "danoRecebidoPct_elemental": -21.0
+    },
+    {
+     "effectId": 8620101,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "takingDamageCausesPoisonBuildup": {
+   "nome": "Taking Damage Causes Poison Buildup",
+   "key": 765,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6820000,
+     "valores": [
+      "acúmulo de veneno +52",
+      "perde 0.1% do HP máx. a cada 1.3s",
+      "perde 10 HP a cada 1.3s",
+      "dura 40s",
+      "dura 900s"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "takingDamageCausesRotBuildup": {
+   "nome": "Taking Damage Causes Rot Buildup",
+   "key": 766,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6820100,
+     "valores": [
+      "acúmulo de podridão +44",
+      "perde 0.15% do HP máx. a cada 1.3s",
+      "perde 15 HP a cada 1.3s",
+      "dura 40s",
+      "dura 900s"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "ultimateArtChargingImpaired": {
+   "nome": "Ultimate Art Charging Impaired",
+   "key": 778,
+   "empilhaConsigo": true,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6840200,
+     "valores": [
+      "−15% carga da Arte Suprema"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "vigorPlus1": {
+   "nome": "Vigor +1",
+   "key": 576,
+   "empilhaConsigo": true,
+   "grupo": 29,
+   "nivel": 1,
+   "variantes": [
+    {
+     "effectId": 7000000,
+     "valores": [
+      "Vigor +1"
+     ],
+     "condicional": false,
+     "vigor": 1
+    }
+   ]
+  },
+  "vigorPlus2": {
+   "nome": "Vigor +2",
+   "key": 577,
+   "empilhaConsigo": true,
+   "grupo": 29,
+   "nivel": 2,
+   "variantes": [
+    {
+     "effectId": 7000001,
+     "valores": [
+      "Vigor +2"
+     ],
+     "condicional": false,
+     "vigor": 2
+    }
+   ]
+  },
+  "vigorPlus3": {
+   "nome": "Vigor +3",
+   "key": 578,
+   "empilhaConsigo": true,
+   "grupo": 29,
+   "nivel": 3,
+   "variantes": [
+    {
+     "effectId": 7000002,
+     "valores": [
+      "Vigor +3"
+     ],
+     "condicional": false,
+     "vigor": 3
+    }
+   ]
+  },
+  "wylderAdditionalCharacterSkillUse": {
+   "nome": "[Wylder] +1 additional Character Skill use",
+   "key": 39,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 11000,
+     "valores": [
+      "+1 uso da habilidade"
+     ],
+     "condicional": false
+    }
+   ]
+  },
+  "wylderArtActivationSpreadsFireInArea": {
+   "nome": "[Wylder] Art activation spreads fire in area",
+   "key": 40,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7010500,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "wylderCharacterSkillInflictsBloodLoss": {
+   "nome": "[Wylder] Character Skill inflicts Blood Loss",
+   "key": 42,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 6500000,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  },
+  "wylderStandardAttacksEnhancedWithFieryFollowUpsWhenUsingCharacterSkill": {
+   "nome": "[Wylder] Standard attacks enhanced with fiery follow-ups when using Character Skill (greatsword only)",
+   "key": 43,
+   "empilhaConsigo": false,
+   "grupo": null,
+   "nivel": null,
+   "variantes": [
+    {
+     "effectId": 7020000,
+     "valores": [
+      "efeito especial (sem número simples)"
+     ],
+     "condicional": true
+    }
+   ]
+  }
+ },
+ "fontes": {
+  "cider": {
+   "title": "Cider – Nightreign Guide (+DLC), solo climbing random trios to Depth 5 / 9999 (Core-6 relics, curses, números)",
+   "url": "https://sites.google.com/view/nightreign-guide-9999/",
+   "type": "guia",
+   "weight": "alto"
+  },
+  "steam_raider_don": {
+   "title": "Steam – What are the best raider deep of night relic effects to look for?",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/603042108906064761/",
+   "type": "discussão",
+   "weight": "médio"
+  },
+  "steam_best_don": {
+   "title": "Steam – What are the best relics for deep of the night? (Wylder/Ironeye)",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/690868226470554105/",
+   "type": "discussão",
+   "weight": "médio"
+  },
+  "steam_wylder_don": {
+   "title": "Steam – Wylder is USELESS in DON (respostas com build)",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/603043375716846240/",
+   "type": "discussão",
+   "weight": "baixo"
+  },
+  "steam_ironeye_opt": {
+   "title": "Steam – Optimized Ironeye Discussion",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/766311475521270774/",
+   "type": "discussão",
+   "weight": "médio"
+  },
+  "steam_ironeye_advice": {
+   "title": "Steam – Need Advice on Wylder and Ironeye",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/686367227806624027/",
+   "type": "discussão",
+   "weight": "médio"
+  },
+  "steam_ironeye_op": {
+   "title": "Steam – An Overpowered Build Guide for the Ironeye",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/594028416743844996/",
+   "type": "discussão",
+   "weight": "baixo (pré-DoN)"
+  },
+  "steam_rate_loadouts": {
+   "title": "Steam – Rate my Relic Loadouts! (Will of Balance vs Will of the Balancers)",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/586183940257350606/",
+   "type": "discussão",
+   "weight": "médio"
+  },
+  "steam_guardian_d5": {
+   "title": "Steam – Tips on Guardian Depth 5 (o que rola em relíquia normal vs profunda)",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/659341490665846360/",
+   "type": "discussão",
+   "weight": "médio"
+  },
+  "steam_keep_sell": {
+   "title": "Steam – Which Depth Relics to Keep and Sell?",
+   "url": "https://steamcommunity.com/app/2622380/discussions/0/572641938359119908/",
+   "type": "discussão",
+   "weight": "médio"
+  },
+  "togame_ironeye": {
+   "title": "togame.io – Elden Ring Nightreign Ironeye Best Relic and Weapon",
+   "url": "https://togame.io/a/elden-ring-nightreign-ironeye-best-relic-weapon/",
+   "type": "guia",
+   "weight": "médio"
+  },
+  "deltia_raider_balancers": {
+   "title": "Deltia's Gaming – Best Raider Build for Everdark Balancers (só trecho; página bloqueada)",
+   "url": "https://deltiasgaming.com/elden-ring-nightreign-best-raider-build-for-everdark-balancers/",
+   "type": "guia",
+   "weight": "médio"
+  },
+  "deltia_balance_relic": {
+   "title": "Deltia's Gaming – Everdark Balancers Relic, Explained (só trecho)",
+   "url": "https://deltiasgaming.com/elden-ring-nightreign-everdark-balancers-relic-explained/",
+   "type": "guia",
+   "weight": "médio"
+  },
+  "fextra_dregs": {
+   "title": "Fextralife – The Night of Dregs",
+   "url": "https://eldenringnightreign.wiki.fextralife.com/The_Night_of_Dregs",
+   "type": "wiki",
+   "weight": "alto (efeitos)"
+  },
+  "fextra_balance": {
+   "title": "Fextralife – The Will of Balance",
+   "url": "https://eldenringnightreign.wiki.fextralife.com/The_Will_of_Balance",
+   "type": "wiki",
+   "weight": "alto (efeitos)"
+  },
+  "game8_ironeye": {
+   "title": "Game8 – Ironeye Best Build, Weapons, and Relics",
+   "url": "https://game8.co/games/Elden-Ring-Nightreign/archives/522668",
+   "type": "guia",
+   "weight": "baixo (pré-DoN)"
+  },
+  "game8_builds": {
+   "title": "Game8 – Best Builds For All Classes (Raider)",
+   "url": "https://game8.co/games/Elden-Ring-Nightreign/archives/525373",
+   "type": "guia",
+   "weight": "baixo"
+  },
+  "hogchamp": {
+   "title": "HogChampTV/nightreign-relic-optimizer – presets e tiers de maldição (pesquisa 2026-10)",
+   "url": "https://github.com/HogChampTV/nightreign-relic-optimizer",
+   "type": "dataset",
+   "weight": "médio"
+  },
+  "regulation": {
+   "title": "regulation.bin local (App 1.03.2 / Regulation 1.03.4) – valores lidos de AttachEffectParam/SpEffectParam",
+   "url": null,
+   "type": "dados do jogo",
+   "weight": "fonte da verdade para números"
+  }
+ },
+ "lacunas": [
+  "Reddit não foi acessível pelas ferramentas de busca usadas; os relatos de comunidade vêm da Steam, guias e wikis.",
+  "Build Raider + Night of Dregs tem pouca documentação escrita; está montado a partir dos efeitos da relíquia e da sinergia descrita no dataset HogChamp.",
+  "'Taking Damage Boosts Damage Negation' é prioridade do Cider, mas o HogChamp não o encontrou em relíquias reais.",
+  "Valores 'especial' (gatilhos, efeitos de personagem) não têm número simples no SpEffectParam."
+ ]
+}

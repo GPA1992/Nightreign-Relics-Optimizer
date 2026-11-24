@@ -1,0 +1,298 @@
+{
+"1000": {
+"name": "Wylder's Urn",
+"hero": 0
+},
+"1001": {
+"name": "Wylder's Goblet",
+"hero": 0
+},
+"1002": {
+"name": "Wylder's Chalice",
+"hero": 0
+},
+"1003": {
+"name": "Soot-Covered Wylder's Urn",
+"hero": 0
+},
+"1004": {
+"name": "Sealed Wylder's Urn",
+"hero": 0
+},
+"1005": {
+"name": "Decrepit Wylder's Goblet",
+"hero": 0
+},
+"1006": {
+"name": "Forgotten Wylder's Goblet",
+"hero": 0
+},
+"2000": {
+"name": "Guardian's Urn",
+"hero": 1
+},
+"2001": {
+"name": "Guardian's Goblet",
+"hero": 1
+},
+"2002": {
+"name": "Guardian's Chalice",
+"hero": 1
+},
+"2003": {
+"name": "Soot-Covered Guardian's Urn",
+"hero": 1
+},
+"2004": {
+"name": "Sealed Guardian's Urn",
+"hero": 1
+},
+"2005": {
+"name": "Decrepit Guardian's Goblet",
+"hero": 1
+},
+"2006": {
+"name": "Forgotten Guardian's Goblet",
+"hero": 1
+},
+"3000": {
+"name": "Ironeye's Urn",
+"hero": 2
+},
+"3001": {
+"name": "Ironeye's Goblet",
+"hero": 2
+},
+"3002": {
+"name": "Ironeye's Chalice",
+"hero": 2
+},
+"3003": {
+"name": "Soot-Covered Ironeye's Urn",
+"hero": 2
+},
+"3004": {
+"name": "Sealed Ironeye's Urn",
+"hero": 2
+},
+"3005": {
+"name": "Decrepit Ironeye's Goblet",
+"hero": 2
+},
+"3006": {
+"name": "Forgotten Ironeye's Goblet",
+"hero": 2
+},
+"4000": {
+"name": "Duchess' Urn",
+"hero": 3
+},
+"4001": {
+"name": "Duchess' Goblet",
+"hero": 3
+},
+"4002": {
+"name": "Duchess' Chalice",
+"hero": 3
+},
+"4003": {
+"name": "Soot-Covered Duchess' Urn",
+"hero": 3
+},
+"4004": {
+"name": "Sealed Duchess' Urn",
+"hero": 3
+},
+"4005": {
+"name": "Decrepit Duchess' Goblet",
+"hero": 3
+},
+"4006": {
+"name": "Forgotten Duchess' Goblet",
+"hero": 3
+},
+"5000": {
+"name": "Raider's Urn",
+"hero": 4
+},
+"5001": {
+"name": "Raider's Goblet",
+"hero": 4
+},
+"5002": {
+"name": "Raider's Chalice",
+"hero": 4
+},
+"5003": {
+"name": "Soot-Covered Raider's Urn",
+"hero": 4
+},
+"5004": {
+"name": "Sealed Raider's Urn",
+"hero": 4
+},
+"5005": {
+"name": "Decrepit Raider's Goblet",
+"hero": 4
+},
+"5006": {
+"name": "Forgotten Raider's Goblet",
+"hero": 4
+},
+"6000": {
+"name": "Revenant's Urn",
+"hero": 5
+},
+"6001": {
+"name": "Revenant's Goblet",
+"hero": 5
+},
+"6002": {
+"name": "Revenant's Chalice",
+"hero": 5
+},
+"6003": {
+"name": "Soot-Covered Revenant's Urn",
+"hero": 5
+},
+"6004": {
+"name": "Sealed Revenant's Urn",
+"hero": 5
+},
+"6005": {
+"name": "Decrepit Revenant's Goblet",
+"hero": 5
+},
+"6006": {
+"name": "Forgotten Revenant's Goblet",
+"hero": 5
+},
+"7000": {
+"name": "Recluse's Urn",
+"hero": 6
+},
+"7001": {
+"name": "Recluse's Goblet",
+"hero": 6
+},
+"7002": {
+"name": "Recluse's Chalice",
+"hero": 6
+},
+"7003": {
+"name": "Soot-Covered Recluse's Urn",
+"hero": 6
+},
+"7004": {
+"name": "Sealed Recluse's Urn",
+"hero": 6
+},
+"7005": {
+"name": "Decrepit Recluse's Goblet",
+"hero": 6
+},
+"7006": {
+"name": "Forgotten Recluse's Goblet",
+"hero": 6
+},
+"8000": {
+"name": "Executor's Urn",
+"hero": 7
+},
+"8001": {
+"name": "Executor's Goblet",
+"hero": 7
+},
+"8002": {
+"name": "Executor's Chalice",
+"hero": 7
+},
+"8003": {
+"name": "Soot-Covered Executor's Urn",
+"hero": 7
+},
+"8004": {
+"name": "Sealed Executor's Urn",
+"hero": 7
+},
+"8005": {
+"name": "Decrepit Executor's Goblet",
+"hero": 7
+},
+"8006": {
+"name": "Forgotten Executor's Goblet",
+"hero": 7
+},
+"9000": {
+"name": "Scholar's Urn",
+"hero": 8
+},
+"9001": {
+"name": "Scholar's Goblet",
+"hero": 8
+},
+"9002": {
+"name": "Scholar's Chalice",
+"hero": 8
+},
+"9003": {
+"name": "Soot-Covered Scholar's Urn",
+"hero": 8
+},
+"9004": {
+"name": "Sealed Scholar's Urn",
+"hero": 8
+},
+"9005": {
+"name": "Decrepit Scholar's Goblet",
+"hero": 8
+},
+"9006": {
+"name": "Forgotten Scholar's Goblet",
+"hero": 8
+},
+"10000": {
+"name": "Undertaker's Urn",
+"hero": 9
+},
+"10001": {
+"name": "Undertaker's Goblet",
+"hero": 9
+},
+"10002": {
+"name": "Undertaker's Chalice",
+"hero": 9
+},
+"10003": {
+"name": "Soot-Covered Undertaker's Urn",
+"hero": 9
+},
+"10004": {
+"name": "Sealed Undertaker's Urn",
+"hero": 9
+},
+"10005": {
+"name": "Decrepit Undertaker's Goblet",
+"hero": 9
+},
+"10006": {
+"name": "Forgotten Undertaker's Goblet",
+"hero": 9
+},
+"19000": {
+"name": "Sacred Erdtree Grail",
+"hero": null
+},
+"19001": {
+"name": "Spirit Shelter Grail",
+"hero": null
+},
+"19002": {
+"name": "Giant's Cradle Grail",
+"hero": null
+},
+"19010": {
+"name": "Scadutree Grail",
+"hero": null
+}
+}

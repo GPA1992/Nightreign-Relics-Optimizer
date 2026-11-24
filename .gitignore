@@ -1,0 +1,13 @@
+*.sl2
+*.sl2.bak
+*.co2
+*.bak
+/resultado.json
+/nr-opt/data/inventory.json
+/nr-opt/data/builds.json
+/site/inventario.json
+/site/builds.json
+/.nightreign/
+/.venv/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,10 @@
+Ícones das relíquias, nomeados pelo ID de ícone do jogo: <iconId>.png
+
+Cada relíquia do save aponta para o seu ícone assim:
+  item da relíquia (save) -> EquipParamAntique.iconId (regulation.bin) -> <iconId>.png
+
+O mapa item -> ícone fica em data/relic_icons.json (na raiz do projeto).
+Gerar de novo (só depois de um patch com relíquias novas):
+  python scripts/export_icons.py "<pasta do jogo>\Game\regulation.bin"
+
+Se um ícone não existir aqui, o site desenha uma gema colorida no lugar.

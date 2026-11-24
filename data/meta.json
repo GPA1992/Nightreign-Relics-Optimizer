@@ -1,0 +1,2394 @@
+{
+ "source": "HogChampTV/nightreign-relic-optimizer (MIT), pesquisa 2026-10, patch 1.03.2",
+ "presets": [
+  {
+   "id": "guardian-aegis",
+   "name": "Guardian · Aegis",
+   "signature": true,
+   "tagline": "Block everything: art on guard, guard counters, affinity negation",
+   "description": "The Depth 5 Guardian consensus: art gauge from blocking (mandatory), stacked guard counters, and affinity damage negation — his shield already blocks 100% physical, so elemental negation is HIS defensive stat. Shockwaves-while-ability-active is his best character line; ally heal and aggro draw carry co-op runs.",
+   "research": "Steam 'Tips on Guardian Depth 5' + negation-vs-HP threads, Cider's community DoN guide, aoeah tier list, Fextralife DoN build",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    1
+   ],
+   "goals": [
+    {
+     "slug": "artGaugeChargedFromSuccessfulGuarding",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "defeatingEnemiesFillsMoreOfTheArtGauge"
+     ]
+    },
+    {
+     "slug": "improvedGuardCounters",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "guardCounterIsGivenABoostBasedOnCurrentHP"
+     ]
+    },
+    {
+     "slug": "improvedAffinityDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "magicDamageNegationUp",
+      "fireDamageNegationUp",
+      "lightningDamageNegationUp",
+      "holyDamageNegationUp"
+     ]
+    },
+    {
+     "slug": "guardianSuccessfulGuardsSendOutShockwaves",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "hpRecoveryFromSuccessfulGuarding"
+     ]
+    },
+    {
+     "slug": "staminaRecoveryUponLandingAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "increasedMaximumStamina"
+     ]
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "guardCounterIsGivenABoostBasedOnCurrentHP",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "guardianSlowlyRestoresNearbyAlliesHP",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "guardianCharacterSkillBoostsDamageNegationOfNearbyAllies"
+     ]
+    },
+    {
+     "slug": "guardianIncreasedDurationForCharacterSkill",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "vigorPlus1",
+      "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch"
+     ]
+    },
+    {
+     "slug": "drawEnemyAttentionWhileGuarding",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "ultimateArtChargingImpaired",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "wylder-clawshot",
+   "name": "Wylder · Clawshot",
+   "signature": true,
+   "tagline": "Bleed on grapple, double Claw Shot, art-fueled clears",
+   "description": "The Depth 5 Wylder consensus: Character Skill inflicts Blood Loss (his #1 deep pick — a D5 solo clear ran it with a bleed greatsword), +1 Character Skill use (must-have), art gauge on kill (the one mandatory DoN line), rally healing, and the underrated fire-spread ult that clears camps and refills revive bars. Blocks ult-charge impairment and the doubly anti-Wylder Vigor/Arcane curse.",
+   "research": "Cider's community DoN guide (explicit Wylder Core-6, 70-win streak), two Steam DoN relic threads, PC Gamer Depth-5 solo coverage, wiki.gg numbers",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    0
+   ],
+   "goals": [
+    {
+     "slug": "wylderCharacterSkillInflictsBloodLoss",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "ultimateArtAutoChargePlus1"
+     ]
+    },
+    {
+     "slug": "wylderAdditionalCharacterSkillUse",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "occasionallyNullifyAttacksWhenDamageNegationsIsLowered",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "improvedPhysicalDamageNegation",
+      "improvedDamageNegationAtLowHP"
+     ]
+    },
+    {
+     "slug": "wylderArtActivationSpreadsFireInArea",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedMeleeAttackPower"
+     ]
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "vigorPlus1"
+     ]
+    },
+    {
+     "slug": "wylderStandardAttacksEnhancedWithFieryFollowUpsWhenUsingCharacterSkill",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "startingArmamentInflictsBloodLoss",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": [
+      "startingArmamentInflictsFrost"
+     ]
+    },
+    {
+     "slug": "ultimateArtChargingImpaired",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "reducedVigorAndArcane",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "ironeye-venom-mark",
+   "name": "Ironeye · Venom Mark",
+   "signature": true,
+   "tagline": "Poison Marking nukes and relentless ult spam",
+   "description": "The consensus Ironeye deep core: Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies (#1 despite two nerfs), art gauge on kill ('if you don't run this on Ironeye, I hate you' — community guide), the 300-poison charged Art, +1 Skill use, and poison enablers. Rally healing doesn't proc from arrows, so sustain comes from bow-attack restoration instead.",
+   "research": "Cider's community DoN guide Core-6, four Ironeye Steam threads, Fextralife/relics.pro numbers; bow attack power kept as filler (double-nerfed but still Ironeye-viable)",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    2
+   ],
+   "goals": [
+    {
+     "slug": "ironeyeCharacterSkillInflictsHeavyPoisonDamageOnPoisonedEnemies",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "ultimateArtAutoChargePlus1"
+     ]
+    },
+    {
+     "slug": "ironeyeAdditionalCharacterSkillUse",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "ironeyeArtChargeActivationAddsPoisonEffect",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "attackPowerUpWhenFacingPoisonAfflictedEnemy",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "attackPowerUpWhenFacingFrostbiteAfflictedEnemy"
+     ]
+    },
+    {
+     "slug": "startingArmamentInflictsPoison",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "poisonAndRotInVicinityIncreasesAttackPower",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "dexterityPlus1"
+     ]
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "improvedPhysicalDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedDamageNegationAtLowHP"
+     ]
+    },
+    {
+     "slug": "hpRestorationUponBowAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "fpRestorationUponBowAttacks"
+     ]
+    },
+    {
+     "slug": "improvedBowAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "vigorPlus1"
+     ]
+    },
+    {
+     "slug": "ultimateArtChargingImpaired",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "duchess-restage",
+   "name": "Duchess · Restage",
+   "signature": true,
+   "tagline": "Dagger uptime, frost openers, i-frame Restage",
+   "description": "Built around Restage uptime: skill cooldown reduction (rated above the +10% skill power), Brief Invulnerability on Skill (tier-1 in every source that rates it), dagger attack power, stamina-on-hit to finish power-stance chains, frost opener via Hoarfrost Stomp, and FP sustain. Evasion-punishing curses are rejected — the consensus worst picks on a dodge character.",
+   "research": "Endonae's VULKK Duchess guide (tier list), Cider's community DoN guide Core-6, Duchess Steam build + god-roll threads",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    3
+   ],
+   "goals": [
+    {
+     "slug": "characterSkillCooldownReduction",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "duchessUseCharacterSkillForBriefInvulnerability",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "duchessImprovedCharacterSkillAttackPower",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "improvedDaggerAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "physicalAttackUp"
+     ]
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "staminaRecoveryUponLandingAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "increasedMaximumStamina"
+     ]
+    },
+    {
+     "slug": "fpRestorationUponSuccessiveAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "fpRestorationUponDaggerAttacks",
+      "maxFpPermanentlyIncreasedAfterReleasingSorcerersRiseMechanism"
+     ]
+    },
+    {
+     "slug": "changesCompatibleArmamentsSkillToHoarfrostStompAtStartOfExpedition",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "changesCompatibleArmamentsSkillToBloodBladeAtStartOfExpedition",
+      "startingArmamentInflictsFrost"
+     ]
+    },
+    {
+     "slug": "duchessDaggerChainAttackReprises",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "improvedPhysicalDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedDamageNegationAtLowHP"
+     ]
+    },
+    {
+     "slug": "hpRestorationUponDaggerAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "partialHpRestorationUponPostDamageAttacks"
+     ]
+    },
+    {
+     "slug": "attackPowerUpWhenFacingFrostbiteAfflictedEnemy",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "moreDamageTakenAfterEvasion",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "repeatedEvasionsLowerDamageNegation",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "raider-bulwark-breaker",
+   "name": "Raider · Bulwark Breaker",
+   "signature": true,
+   "tagline": "Vigor face-tank: ~1,700 HP, Retaliate debuff, stance damage",
+   "description": "The Depth 5 Raider plan: he's the one character where vigor-stacking stays correct past Depth 4 (target ~1,700 HP), with damage negation while attacking, the Retaliate enemy-attack debuff, attack power when hit, rally healing, and stance-breaking — the stat Steam calls one of the two that matter most on him. Evergaol AP skipped (low-value POI in DoN).",
+   "research": "Two Raider Steam threads, Cider's community DoN guide (explicit Raider deep loadout + 1,700 HP target), relics compendium, Game8/GameRant; 1.03.2 patch fixed the Retaliate-debuff stagger bug. 'Taking Damage Boosts Damage Negation' dropped: it exists in the effect tables but never rolls on relics (0 of 1,668 in a real inventory, absent from the community numbers sheet)",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    4
+   ],
+   "goals": [
+    {
+     "slug": "raiderHitWithCharacterSkillToReduceEnemyAttackPower",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "vigorPlus1",
+      "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch"
+     ]
+    },
+    {
+     "slug": "improvedPhysicalDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "improvedPoiseDamageNegationWhenKnockedBackByDamage",
+      "improvedDamageNegationAtLowHP"
+     ]
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "takingAttacksImprovesAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "raiderDamageTakenWhileUsingCharacterSkillImprovesAttack"
+     ]
+    },
+    {
+     "slug": "vigorPlus1",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "improvedStanceBreakingWhenTwoHanding",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedStanceBreakingWhenWieldingTwoArmaments"
+     ]
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "characterSkillCooldownReduction",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "raiderDamageTakenWhileUsingCharacterSkillImprovesAttack",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "staminaRecoveryUponLandingAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "increasedMaximumStamina",
+      "endurancePlus1"
+     ]
+    },
+    {
+     "slug": "improvedColossalWeaponAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "improvedMeleeAttackPower",
+      "physicalAttackUp"
+     ]
+    },
+    {
+     "slug": "reducedVigorAndArcane",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "revenant-immortal-march",
+   "name": "Revenant · Immortal March",
+   "signature": true,
+   "tagline": "Ghostflame ults, permanent Max FP stacking, incant power",
+   "description": "Art gauge on kill cycles Immortal March (revives + immortality windows), ghostflame explosion on ult (used in ~95% of the community guide's games), her permanent Max FP stacking deep effect (+51% total), Sorcerer's Rise FP, and a starting-incantation swap to kill RNG. Ally buffs and the HP-for-full-heal line carry trios. Ult-charge curses rejected — they tax her revive ult directly.",
+   "research": "Community DoN guide Core-6 (ghostflame '95% of games'), Revenant meta Steam thread, STR-Revenant Steam guide, Fextralife/wiki.gg numbers; 1.03.2 buffed her summons' Depth scaling",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    5
+   ],
+   "goals": [
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "ultimateArtAutoChargePlus1"
+     ]
+    },
+    {
+     "slug": "revenantTriggerGhostflameExplosionDuringUltimateArtActivation",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "revenantIncreasedMaxFPUponAbilityActivation",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "maxFpPermanentlyIncreasedAfterReleasingSorcerersRiseMechanism",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": [
+      "increasedMaximumFP",
+      "mindPlus1"
+     ]
+    },
+    {
+     "slug": "improvedAffinityAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "magicAttackPowerUp",
+      "fireAttackPowerUp",
+      "lightningAttackPowerUp",
+      "holyAttackPowerUp"
+     ]
+    },
+    {
+     "slug": "improvedIncantations",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedDragonCultIncantations",
+      "improvedGiantsFlameIncantations",
+      "improvedBestialIncantations"
+     ]
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "changesCompatibleArmamentsIncantationToLightningSpearAtStartOfExpedition",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "changesCompatibleArmamentsIncantationToBeastClawAtStartOfExpedition",
+      "changesCompatibleArmamentsIncantationToOFlameAtStartOfExpedition"
+     ]
+    },
+    {
+     "slug": "fpRestorationUponSuccessiveAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "reducedFPConsumption"
+     ]
+    },
+    {
+     "slug": "revenantStrengthensFamilyAndAlliesWhenUltimateArtActivated",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "vigorPlus1"
+     ]
+    },
+    {
+     "slug": "flaskAlsoHealsAllies",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "revenantExpendOwnHPToFullyHealNearbyAllies",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "ultimateArtChargingImpaired",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "nearDeathReducesArtGauge",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "recluse-arcanum",
+   "name": "Recluse · Arcanum",
+   "signature": true,
+   "tagline": "Multiplicative sorcery stacking and the Max-HP ult",
+   "description": "Stack school sorcery buffs (12% each, multiplicative — the famous ~5.3× builds) with Magic Attack Up and Affinity Attack Power, anchored by Activating Ultimate Art Raises Max HP ('absolutely mandatory' — +50% HP that persists until hit) and art gauge on kill. Terra Magica and the self-bleed attack buff push nuker damage; she needs FP relics least of any caster. Evasion curses rejected — her dodge has the worst i-frames.",
+   "research": "The Huge Recluse Guide (Steam, DoN-updated), community DoN guide, god-roll + nerf threads, relics compendium; note patch 1.03.2 nerfed the Shattering Crystal meta — Crystal Release (Crystalian school) is the post-patch pick. The 'Improved Night Sorcery' relic line doesn't actually roll (2026-10 inventory+sheet audit), so school goals target Crystalian/Carian/Glintblade/Gravity",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    6
+   ],
+   "goals": [
+    {
+     "slug": "improvedCrystalianSorcery",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "improvedCarianSwordSorcery",
+      "improvedGlintbladeSorcery",
+      "improvedGravitySorcery"
+     ]
+    },
+    {
+     "slug": "magicAttackPowerUp",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "improvedAffinityAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "recluseActivatingUltimateArtRaisesMaxHP",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "ultimateArtAutoChargePlus1"
+     ]
+    },
+    {
+     "slug": "recluseSufferBloodLossAndIncreaseAttackPower",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "recluseCollectingAffinityResidueActivatesTerraMagica",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch",
+      "vigorPlus1"
+     ]
+    },
+    {
+     "slug": "improvedPhysicalDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedDamageNegationAtLowHP"
+     ]
+    },
+    {
+     "slug": "recluseImprovedIntelligenceAndFaithReducedMind",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumFP",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "mindPlus1"
+     ]
+    },
+    {
+     "slug": "recluseCollectAffinityResiduesToNegateAffinity",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "moreDamageTakenAfterEvasion",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "repeatedEvasionsLowerDamageNegation",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "reducedVigorAndArcane",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "scholar-communion",
+   "name": "Scholar · Communion",
+   "signature": true,
+   "tagline": "Ult uptime, shared item buffs, team amplification",
+   "description": "Art gauge on kill is 'extremely broken' on Scholar (Communion clears camps and heals through threads), continuous damage on threaded targets, and Items Confer Effect to All Nearby Allies — his defining support line (share L3 Boiled Crab / Exalted Flesh / Turtle Neck with the team). The End+6/Dex+40 deep relic is included as his famous melee pivot.",
+   "research": "Community DoN guide Core-6, two Steam Scholar build threads, Game8, Windows Central 8k-pot analysis, wiki.gg numbers",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    8
+   ],
+   "goals": [
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "ultimateArtAutoChargePlus1"
+     ]
+    },
+    {
+     "slug": "scholarContinuousDamageInflictedOnTargetsThreadedByUltimateArt",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "itemsConferEffectToAllNearbyAllies",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "scholarAlliesTargetedByCharacterSkillGainBoostedAttack",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "flaskAlsoHealsAllies",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "characterSkillCooldownReduction",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "improvedPhysicalDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedDamageNegationAtLowHP"
+     ]
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "vigorPlus1"
+     ]
+    },
+    {
+     "slug": "scholarImprovedEnduranceAndDexterityReducedIntelligenceAndArcane",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "smallPouchInPossessionAtStartOfExpedition",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "firePotsInPossessionAtStartOfExpedition"
+     ]
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "improvedSkillAttackPower"
+     ]
+    },
+    {
+     "slug": "ultimateArtChargingImpaired",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "executor-cursed-sword",
+   "name": "Executor · Cursed Sword",
+   "signature": true,
+   "tagline": "Permanent AP scaling, Roaring sustain, arcane status openers",
+   "description": "Straight from the dedicated Deep of Night guide, reweighted for how people actually route: Night-Invader attack power leads (invasions are all but guaranteed past Depth 2), Evergaol AP demoted to a take-it-if-rolled bonus — the guide calls both 'utterly essential' but most players skip Evergaols as a detour that scales worse. Roaring restores HP while Art is active (the 'game-changer' for team runs), rally healing, Physical Attack Up stacks, one status-conditional attack up for frostbite-arcane builds, and stamina for phone-booth-range spam. Stonesword Key decides your opening route.",
+   "research": "'Executor's Best Relic Effects for Deep of Night' Steam guide (Dec 2025, the only dedicated per-character DoN guide found); ult-charge curse flagged avoid-on-Executor by the community DoN guide",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    7
+   ],
+   "goals": [
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "takingAttacksImprovesAttackPower"
+     ]
+    },
+    {
+     "slug": "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "executorRoaringRestoresHPWhileArtActive",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": [
+      "executorSlowlyRestoreHPUponAbilityActivation"
+     ]
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "improvedMeleeAttackPower",
+      "dexterityPlus1"
+     ]
+    },
+    {
+     "slug": "attackPowerUpWhenFacingFrostbiteAfflictedEnemy",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "attackPowerUpWhenFacingPoisonAfflictedEnemy",
+      "attackPowerUpWhenFacingScarletRotAfflictedEnemy"
+     ]
+    },
+    {
+     "slug": "startingArmamentInflictsBloodLoss",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "startingArmamentInflictsFrost",
+      "startingArmamentInflictsPoison"
+     ]
+    },
+    {
+     "slug": "maxStaminaIncreasedForEachGreatEnemyDefeatedAtAGreatEncampment",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "increasedMaximumStamina"
+     ]
+    },
+    {
+     "slug": "staminaRecoveryUponLandingAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "increasedMaximumStamina"
+     ]
+    },
+    {
+     "slug": "reducedFPConsumption",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "stoneswordKeyInPossessionAtStartOfExpedition",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": [
+      "smallPouchInPossessionAtStartOfExpedition"
+     ]
+    },
+    {
+     "slug": "ultimateArtChargingImpaired",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "undertaker-hex-engine",
+   "name": "Undertaker · Hex Engine",
+   "signature": true,
+   "tagline": "Ultimate loop: Hex buff windows, instant Trance, melee stacking",
+   "description": "The consensus D5 build: art gauge on kill feeds Loathsome Hex (+14% attack windows and ult-staggers), Executing Art readies Trance instantly, with Balance-style melee/skill attack stacking and rally healing. Builds that impair ult charging are rejected — her whole loop runs on the gauge.",
+   "research": "Deltia's DoN Undertaker guide, Steam D5 thread, Fextralife, community DoN guide; Evergaol AP explicitly skipped (routing cost)",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    9
+   ],
+   "goals": [
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "ultimateArtAutoChargePlus1"
+     ]
+    },
+    {
+     "slug": "undertakerActivatingUltimateArtIncreasesAttackPower",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "undertakerExecutingArtReadiesCharacterSkill",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "takingAttacksImprovesAttackPower",
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "improvedMeleeAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "physicalAttackUp"
+     ]
+    },
+    {
+     "slug": "improvedSkillAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "strengthPlus1"
+     ]
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "undertakerAttackPowerIncreasedByLandingTheFinalBlowOfAChainAttack",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "vigorPlus1",
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "ultimateArtAutoChargePlus1",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "successiveAttacksBoostAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "ultimateArtChargingImpaired",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "depths-core",
+   "name": "Depths Core",
+   "tagline": "The essential Deep of Night scaling package",
+   "description": "Night Invader attack power is the reliable scaler: +7% per invader, multiplicative (4 stacks ≈ +31%), and deep runs at Depths 3–5 near-guarantee 1–2 invaded camps (2–4 invaders) on your route anyway. Plus rally healing, Physical Attack Up stacks, and negation. Evergaol AP is kept only as a low-priority bonus: weaker per stack (+5%), and Evergaols are the community's 'worst-value POI for time spent' — most players skip them.",
+   "research": "Cider's community DoN guide — invader AP is one of only three effects 'worth dedicating a whole relic' line at Depths 3–5, 1.07^n multiplicative, while Evergaols are de-recommended ('least items of all POIs'); Steam DoN threads report 1–2 invaded camps nearly every deep run (near-guaranteed by player reports; no datamined per-depth table exists). Cross-checked vs. hand-tuned optimizer weights (invader AP 7.5/10)",
+   "cursePenalty": "mild",
+   "nightfarers": null,
+   "characterGoals": {
+    "0": [
+     {
+      "slug": "wylderCharacterSkillInflictsBloodLoss",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     },
+     {
+      "slug": "wylderAdditionalCharacterSkillUse",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ],
+    "3": [
+     {
+      "slug": "duchessUseCharacterSkillForBriefInvulnerability",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ],
+    "4": [
+     {
+      "slug": "raiderHitWithCharacterSkillToReduceEnemyAttackPower",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     },
+     {
+      "slug": "takingAttacksImprovesAttackPower",
+      "min": 0,
+      "max": 10,
+      "priority": "high",
+      "alternatives": []
+     }
+    ],
+    "7": [
+     {
+      "slug": "executorRoaringRestoresHPWhileArtActive",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": [
+       "executorSlowlyRestoreHPUponAbilityActivation"
+      ]
+     }
+    ],
+    "9": [
+     {
+      "slug": "undertakerActivatingUltimateArtIncreasesAttackPower",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ]
+   },
+   "goals": [
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "takingAttacksImprovesAttackPower"
+     ]
+    },
+    {
+     "slug": "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "ultimateArtAutoChargePlus1"
+     ]
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "improvedMeleeAttackPower",
+      "strengthPlus1",
+      "dexterityPlus1"
+     ]
+    },
+    {
+     "slug": "improvedPhysicalDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedAffinityDamageNegation"
+     ]
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "vigorPlus1",
+      "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch"
+     ]
+    },
+    {
+     "slug": "increasedRuneAcquisitionForSelfAndAllies",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "criticalHitsEarnRunes"
+     ]
+    },
+    {
+     "slug": "stoneswordKeyInPossessionAtStartOfExpedition",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": [
+      "smallPouchInPossessionAtStartOfExpedition"
+     ]
+    },
+    {
+     "slug": "smallPouchInPossessionAtStartOfExpedition",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "negation-wall",
+   "name": "Negation Wall",
+   "tagline": "S-tier damage negation and knockback armor",
+   "description": "Physical and affinity negation stacks (both S-tier), the heavily-weighted knockback poise/negation effect, landmark Max HP, and passive recovery so Depth damage spikes can't delete you.",
+   "research": "aoeah S-tier negation picks; knockback effect and Continuous HP Recovery weighted 9/6 in hand-tuned optimizer prefs",
+   "cursePenalty": "strong",
+   "nightfarers": null,
+   "characterGoals": {
+    "1": [
+     {
+      "slug": "guardianCharacterSkillBoostsDamageNegationOfNearbyAllies",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ],
+    "4": [
+     {
+      "slug": "takingAttacksImprovesAttackPower",
+      "min": 0,
+      "max": 10,
+      "priority": "high",
+      "alternatives": []
+     },
+     {
+      "slug": "raiderHitWithCharacterSkillToReduceEnemyAttackPower",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ]
+   },
+   "goals": [
+    {
+     "slug": "improvedPhysicalDamageNegation",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "improvedDamageNegationAtLowHP"
+     ]
+    },
+    {
+     "slug": "improvedAffinityDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "magicDamageNegationUp",
+      "fireDamageNegationUp",
+      "lightningDamageNegationUp",
+      "holyDamageNegationUp"
+     ]
+    },
+    {
+     "slug": "improvedPoiseDamageNegationWhenKnockedBackByDamage",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "poisePlus1"
+     ]
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "vigorPlus1"
+     ]
+    },
+    {
+     "slug": "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "continuousHpRecovery",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "partialHpRestorationUponPostDamageAttacks",
+      "improvedFlaskHPRestoration"
+     ]
+    },
+    {
+     "slug": "improvedDamageNegationAtLowHP",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "occasionallyNullifyAttacksWhenDamageNegationsIsLowered"
+     ]
+    },
+    {
+     "slug": "improvedFlaskHPRestoration",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "crit-stagger",
+   "name": "Crit & Stagger",
+   "tagline": "Critical hits, stance damage, opener burst",
+   "description": "Improved Critical Hits +1 (~23% crit damage, the best universal offensive pick), Physical Attack Up stacks, Improved Initial Standard Attack burst, and stance-breaking to open bosses up.",
+   "research": "Switchblade 2026 universal S-tier (crit, initial attack); Steam DoN guide (Physical Attack Up, stamina on hit); Scholar Dex-melee via community DoN guide",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    7,
+    8,
+    9
+   ],
+   "characterGoals": {
+    "8": [
+     {
+      "slug": "scholarImprovedEnduranceAndDexterityReducedIntelligenceAndArcane",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     }
+    ],
+    "9": [
+     {
+      "slug": "undertakerAttackPowerIncreasedByLandingTheFinalBlowOfAChainAttack",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     },
+     {
+      "slug": "undertakerActivatingUltimateArtIncreasesAttackPower",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ]
+   },
+   "goals": [
+    {
+     "slug": "improvedCriticalHits",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "successiveAttacksBoostAttackPower"
+     ]
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "improvedMeleeAttackPower",
+      "strengthPlus1"
+     ]
+    },
+    {
+     "slug": "improvedInitialStandardAttack",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "successiveAttacksBoostAttackPower"
+     ]
+    },
+    {
+     "slug": "improvedStanceBreakingWhenTwoHanding",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedStanceBreakingWhenWieldingTwoArmaments"
+     ]
+    },
+    {
+     "slug": "artGaugeFillsModeratelyUponCriticalHit",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "criticalHitBoostsStaminaRecoverySpeed"
+     ]
+    },
+    {
+     "slug": "staminaRecoveryUponLandingAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "maxStaminaIncreasedForEachGreatEnemyDefeatedAtAGreatEncampment",
+      "increasedMaximumStamina"
+     ]
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "attackPowerUpAfterDefeatingANightInvader",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "status-storm",
+   "name": "Status Storm",
+   "tagline": "Bleed/frost openers and affliction damage amps",
+   "description": "A statused starting armament, attacks that build ailments, and one copy of a status-conditional attack up — the guide's advice: one is enough, Physical Attack Up comes first.",
+   "research": "Steam DoN guide (frostbite-arcane priority); aoeah S-tier status-conditional attack ups; Wylder bleed-grapple and Ironeye poison-Marking from community DoN guide + Steam threads",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    0,
+    2,
+    3,
+    7
+   ],
+   "characterGoals": {
+    "0": [
+     {
+      "slug": "wylderCharacterSkillInflictsBloodLoss",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     }
+    ],
+    "2": [
+     {
+      "slug": "ironeyeCharacterSkillInflictsHeavyPoisonDamageOnPoisonedEnemies",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     },
+     {
+      "slug": "ironeyeArtChargeActivationAddsPoisonEffect",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ]
+   },
+   "goals": [
+    {
+     "slug": "startingArmamentInflictsBloodLoss",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": [
+      "startingArmamentInflictsFrost",
+      "startingArmamentInflictsPoison"
+     ]
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "improvedCriticalHits"
+     ]
+    },
+    {
+     "slug": "attackPowerUpWhenFacingFrostbiteAfflictedEnemy",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "attackPowerUpWhenFacingPoisonAfflictedEnemy",
+      "attackPowerUpWhenFacingScarletRotAfflictedEnemy"
+     ]
+    },
+    {
+     "slug": "attacksInflictRotWhenDamageIsTaken",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "poisonAndRotInVicinityIncreasesAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "sleepInVicinityImprovesAttackPower"
+     ]
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "ailmentsCauseIncreasedDamage",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "spellblade",
+   "name": "Spellblade",
+   "tagline": "Spell potency, affinity damage, FP economy",
+   "description": "School spell buffs (Incantations or a sorcery school) with Affinity Attack Power stacks, and Reduced FP Consumption — the guide's pick for an effectively larger FP pool — over raw Max FP.",
+   "research": "aoeah A-tier (sorceries/incantations); Steam DoN guide (Reduced FP Consumption); affinity attack power weighted 3–4 in optimizer prefs. Generic 'Improved Sorceries & Incantations' / casting-speed / spell-duration lines don't roll on relics (2026-10 audit) — only per-school buffs do",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    5,
+    6,
+    8
+   ],
+   "characterGoals": {
+    "5": [
+     {
+      "slug": "revenantIncreasedMaxFPUponAbilityActivation",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     }
+    ],
+    "6": [
+     {
+      "slug": "recluseCollectingAffinityResidueActivatesTerraMagica",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     },
+     {
+      "slug": "recluseImprovedIntelligenceAndFaithReducedMind",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ]
+   },
+   "goals": [
+    {
+     "slug": "improvedIncantations",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "improvedCrystalianSorcery",
+      "improvedCarianSwordSorcery"
+     ]
+    },
+    {
+     "slug": "improvedAffinityAttackPower",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "magicAttackPowerUp",
+      "fireAttackPowerUp",
+      "lightningAttackPowerUp",
+      "holyAttackPowerUp"
+     ]
+    },
+    {
+     "slug": "reducedFPConsumption",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "increasedMaximumFP",
+      "mindPlus1"
+     ]
+    },
+    {
+     "slug": "increasedMaximumFP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "mindPlus1"
+     ]
+    },
+    {
+     "slug": "fpRestorationUponSuccessiveAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "continuousFpRecovery"
+     ]
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "vigorPlus1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "art-engine",
+   "name": "Art Engine",
+   "tagline": "Ultimate Art uptime from kills, crits, and guards",
+   "description": "All three S-tier art-gauge chargers — on kill, on crit, on guard — plus auto-charge, so the Ultimate is up for every elite. Builds carrying the art-charge curses are rejected.",
+   "research": "aoeah S-tier art-gauge trio (kill / crit / guard charging)",
+   "cursePenalty": "mild",
+   "nightfarers": null,
+   "characterGoals": {
+    "9": [
+     {
+      "slug": "undertakerActivatingUltimateArtIncreasesAttackPower",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     },
+     {
+      "slug": "undertakerExecutingArtReadiesCharacterSkill",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ]
+   },
+   "goals": [
+    {
+     "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "ultimateArtAutoChargePlus1"
+     ]
+    },
+    {
+     "slug": "artGaugeFillsModeratelyUponCriticalHit",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedCriticalHits"
+     ]
+    },
+    {
+     "slug": "artGaugeChargedFromSuccessfulGuarding",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "hpRecoveryFromSuccessfulGuarding"
+     ]
+    },
+    {
+     "slug": "ultimateArtAutoChargePlus1",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedCriticalHits"
+     ]
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "increasedMaximumHP"
+     ]
+    },
+    {
+     "slug": "ultimateArtChargingImpaired",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "nearDeathReducesArtGauge",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "guard-counter",
+   "name": "Guard Counter",
+   "tagline": "Shield play: guard counters, deflects, art on block",
+   "description": "Improved Guard Counters (+1/+2 stack and sit at the top of the Deep of Night tier list), art charge from blocking, and HP back on successful guards.",
+   "research": "aoeah S-tier #1 (Improved Guard Counters, art-on-guard); strongest on Guardian but works for any shield user",
+   "cursePenalty": "mild",
+   "nightfarers": [
+    1
+   ],
+   "characterGoals": {
+    "1": [
+     {
+      "slug": "guardianSuccessfulGuardsSendOutShockwaves",
+      "min": 0,
+      "max": 1,
+      "priority": "normal",
+      "alternatives": []
+     }
+    ]
+   },
+   "goals": [
+    {
+     "slug": "improvedGuardCounters",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "guardCounterIsGivenABoostBasedOnCurrentHP"
+     ]
+    },
+    {
+     "slug": "guardCounterIsGivenABoostBasedOnCurrentHP",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "drawEnemyAttentionWhileGuarding",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "artGaugeChargedFromSuccessfulGuarding",
+     "min": 0,
+     "max": 10,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "hpRecoveryFromSuccessfulGuarding",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "improvedPhysicalDamageNegation",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "improvedAffinityDamageNegation"
+     ]
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "vigorPlus1"
+     ]
+    },
+    {
+     "slug": "poisePlus1",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": [
+      "improvedPoiseDamageNegationWhenKnockedBackByDamage"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expedition-tycoon",
+   "name": "Expedition Tycoon",
+   "tagline": "Rune acquisition and routing — out-level the night",
+   "description": "Rune acquisition is a universal S-tier pick: two copies make level 15 near-guaranteed. Landmark bonuses and a Stonesword Key decide your routing from minute one.",
+   "research": "Switchblade 2026 universal S-tier (rune acquisition); Steam DoN guide (Stonesword Key routing, landmark effects)",
+   "cursePenalty": "mild",
+   "nightfarers": null,
+   "goals": [
+    {
+     "slug": "increasedRuneAcquisitionForSelfAndAllies",
+     "min": 1,
+     "max": 10,
+     "priority": "high",
+     "alternatives": [
+      "criticalHitsEarnRunes"
+     ]
+    },
+    {
+     "slug": "criticalHitsEarnRunes",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "runesAndItemDiscoveryIncreasedForEachGreatEnemyDefeatedAtAFort",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "stoneswordKeyInPossessionAtStartOfExpedition",
+     "min": 0,
+     "max": 1,
+     "priority": "normal",
+     "alternatives": [
+      "smallPouchInPossessionAtStartOfExpedition"
+     ]
+    },
+    {
+     "slug": "treasureMarkedUponMap",
+     "min": 0,
+     "max": 1,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "physicalAttackUp",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    },
+    {
+     "slug": "reducedRuneAcquisition",
+     "min": 0,
+     "max": 0,
+     "priority": "normal",
+     "alternatives": []
+    }
+   ]
+  },
+  {
+   "id": "trio-anchor",
+   "name": "Trio Anchor",
+   "tagline": "Co-op support: shared flasks, items, and auras",
+   "description": "Flask Also Heals Allies and Items Confer Effect to All Nearby Allies are two of the highest-weighted team effects there are. Add shared rune gain and low-HP auras to carry group runs.",
+   "research": "Flask Heals Allies weighted 8 and Items Confer Effect 7 in hand-tuned optimizer prefs; Switchblade S-tier for trios",
+   "cursePenalty": "strong",
+   "nightfarers": null,
+   "characterGoals": {
+    "1": [
+     {
+      "slug": "guardianSlowlyRestoresNearbyAlliesHP",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": [
+       "guardianCharacterSkillBoostsDamageNegationOfNearbyAllies"
+      ]
+     }
+    ],
+    "5": [
+     {
+      "slug": "revenantExpendOwnHPToFullyHealNearbyAllies",
+      "min": 0,
+      "max": 1,
+      "priority": "high",
+      "alternatives": []
+     }
+    ]
+   },
+   "goals": [
+    {
+     "slug": "flaskAlsoHealsAllies",
+     "min": 1,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "itemsConferEffectToAllNearbyAllies",
+     "min": 0,
+     "max": 1,
+     "priority": "high",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedRuneAcquisitionForSelfAndAllies",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "criticalHitsEarnRunes"
+     ]
+    },
+    {
+     "slug": "slowlyRestoreHpForSelfAndNearbyAlliesWhenHpIsLow",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "defeatingEnemiesRestoresHPForAlliesButNotForSelf"
+     ]
+    },
+    {
+     "slug": "partialHpRestorationUponPostDamageAttacks",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "continuousHpRecovery"
+     ]
+    },
+    {
+     "slug": "improvedFlaskHPRestoration",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": []
+    },
+    {
+     "slug": "increasedMaximumHP",
+     "min": 0,
+     "max": 10,
+     "priority": "normal",
+     "alternatives": [
+      "vigorPlus1"
+     ]
+    },
+    {
+     "slug": "raisedStaminaRecoveryForNearbyAlliesButNotForSelf",
+     "min": 0,
+     "max": 10,
+     "priority": "low",
+     "alternatives": []
+    }
+   ]
+  }
+ ],
+ "curseTiers": {
+  "allResistancesDown": {
+   "tier": "never",
+   "note": "−80 all resistances, stacks, lethal vs status-heavy Nightlords; the most-named never-take"
+  },
+  "takingDamageCausesDeathBuildup": {
+   "tier": "never",
+   "note": "Deathblight has no partial penalty — enough chip hits is instant death"
+  },
+  "continuousHPLoss": {
+   "tier": "never",
+   "note": "Voted worst demerit in a 1.3K-vote poll: never at full HP, disables at-max-HP bonuses (some keep it with Continuous HP Recovery)"
+  },
+  "nearDeathReducesMaxHP": {
+   "tier": "never",
+   "note": "0.75× max HP for 60s per down — snowballs; 'instant sell' is the common verdict"
+  },
+  "nearDeathReducesArtGauge": {
+   "tier": "never",
+   "note": "Deletes the res-and-recover ult play after a down; 'absolute no' on revive ults (ok on Recluse)"
+  },
+  "reducedVigor": {
+   "tier": "painful",
+   "note": "≈ −60 HP; crosses one-shot survival thresholds"
+  },
+  "reducedVigorAndArcane": {
+   "tier": "painful",
+   "note": "The one stat pair players respect: −60 HP plus universally-useful Arcane"
+  },
+  "ultimateArtChargingImpaired": {
+   "tier": "painful",
+   "note": "0.85× charge; avoid on ult-dependent characters (Wylder, Ironeye, Executor, Guardian, Revenant)"
+  },
+  "moreDamageTakenAfterEvasion": {
+   "tier": "painful",
+   "note": "−45% negation around the roll; brutal for panic-rollers, fine for spacing/block players"
+  },
+  "repeatedEvasionsLowerDamageNegation": {
+   "tier": "painful",
+   "note": "−23/−35% for 15s; disciplined dodgers barely notice it"
+  },
+  "takingDamageCausesMadnessBuildup": {
+   "tier": "painful",
+   "note": "Worst non-death status variant (FP wipe + stun); never stack two of the same status"
+  },
+  "takingDamageCausesSleepBuildup": {
+   "tier": "painful",
+   "note": "Misery on fragile ranged characters; never stack two of the same status"
+  },
+  "takingDamageCausesFrostBuildup": {
+   "tier": "painful",
+   "note": "Manageable one copy; multi-hit bosses make it spike"
+  },
+  "takingDamageCausesBloodLossBuildup": {
+   "tier": "painful",
+   "note": "Manageable one copy; multi-hit bosses make it spike"
+  },
+  "poisonBuildupWhenBelowMaxHP": {
+   "tier": "painful",
+   "note": "Bad on casters/ranged who sit below max HP (deliberate synergy in dreg-Raider builds)"
+  },
+  "rotBuildupWhenBelowMaxHP": {
+   "tier": "painful",
+   "note": "Worse than the poison version: rot lasts longer and cuts negation"
+  },
+  "reducedRuneAcquisition": {
+   "tier": "painful",
+   "note": "0.9× runes; polarizing — painful day 1, manageable for efficient farmers"
+  },
+  "attacksImpairedOnOccasion": {
+   "tier": "painful",
+   "note": "Random whiffs, can eat your ultimate; 'horrible but rarely a deal breaker'"
+  },
+  "lowerStaminaImpairsDmgNegation": {
+   "tier": "painful",
+   "note": "Split verdict; notably worse on Guardian and Raider (blocking drains stamina)"
+  },
+  "damageIncreasedByNightsEncroachment": {
+   "tier": "painful",
+   "note": "ALL damage taken rises as the day's circle closes — the strictly worse twin of the tide curse"
+  },
+  "ailmentsCauseIncreasedDamage": {
+   "tier": "painful",
+   "note": "Boss-dependent: drop it vs status-spam Nightlords"
+  },
+  "reducedStrengthAndIntelligence": {
+   "tier": "free",
+   "note": "−3 each (~3% damage); free when off-build — just don't stack several on your main stat"
+  },
+  "reducedFaithAndStrength": {
+   "tier": "free",
+   "note": "−3 each; free when off-build"
+  },
+  "reducedIntelligenceAndDexterity": {
+   "tier": "free",
+   "note": "−3 each; free when off-build"
+  },
+  "reducedDexterityAndFaith": {
+   "tier": "free",
+   "note": "−3 each; free when off-build"
+  },
+  "reducedFlaskHPRestoration": {
+   "tier": "free",
+   "note": "Flask heals 51% instead of 60% — 'a complete non issue'"
+  },
+  "reducedDamageNegationForFlaskUsages": {
+   "tier": "free",
+   "note": "'Kind of a freebie' — just don't face-chug; riskier solo"
+  },
+  "lowerAttackWhenBelowMaxHP": {
+   "tier": "free",
+   "note": "0.915× below 85% HP; at high depths you're either at max HP or dead"
+  },
+  "impairedAffinityDamageNegation": {
+   "tier": "free",
+   "note": "'Very very minor'; red Balancer builds actively want it"
+  },
+  "nightsTideDamageIncreased": {
+   "tier": "free",
+   "note": "Only the closing rain's own damage — free if you never fight in the tide (drop it for tide battles)"
+  },
+  "takingDamageCausesPoisonBuildup": {
+   "tier": "free",
+   "note": "Can't burst you; synergizes with Executor's passive and vicinity attack-power relics"
+  },
+  "takingDamageCausesRotBuildup": {
+   "tier": "free",
+   "note": "Slow damage only; synergizes with dreg builds (worse than poison, still acceptable)"
+  },
+  "sleepBuildupForFlaskUsages": {
+   "tier": "unknown",
+   "note": "Likely cut content per Oct 2026 datamine; no live discussion"
+  },
+  "madnessBuildupForFlaskUsages": {
+   "tier": "unknown",
+   "note": "Likely cut content per Oct 2026 datamine; no live discussion"
+  },
+  "maxHPReducesAttackPower": {
+   "tier": "unknown",
+   "note": "Likely cut content per Oct 2026 datamine"
+  },
+  "nearDeathSpillsFlask": {
+   "tier": "unknown",
+   "note": "Likely cut content per Oct 2026 datamine"
+  },
+  "surgeSprintingDrainsMoreStamina": {
+   "tier": "unknown",
+   "note": "Likely cut content per Oct 2026 datamine"
+  },
+  "increasedDrainOnStaminaForEvasion": {
+   "tier": "unknown",
+   "note": "Likely cut content per Oct 2026 datamine"
+  },
+  "reducedEndurance": {
+   "tier": "unknown",
+   "note": "No community verdict found"
+  },
+  "reducedMaximumHP": {
+   "tier": "unknown",
+   "note": "No clear consensus; thread titles suggest it's hated in Deep of Night"
+  },
+  "reducedMaximumFP": {
+   "tier": "unknown",
+   "note": "No consensus; plausibly near-free on no-FP characters, bad on casters"
+  },
+  "reducedMaximumStamina": {
+   "tier": "unknown",
+   "note": "No community verdict found"
+  },
+  "slowerArtGaugeWhenBelowMaxHP": {
+   "tier": "unknown",
+   "note": "No dedicated verdicts; probably mid-tier by analogy with other below-max-HP curses"
+  }
+ }
+}

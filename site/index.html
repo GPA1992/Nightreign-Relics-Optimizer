@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ritos de Relíquia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, noturno, cerimonial; ferramenta de trabalho, não pôster
+   IDEA: o altar de Ritos de Relíquia do jogo: um cálice com 6 encaixes coloridos
+   PICTURE: a fileira de encaixes do cálice escolhido, gemas nas cores do slot, profundos mais escuros
+   COLOUR: fundo azul-noite, tinta osso, acento dourado de graça; vermelho/azul/amarelo/verde das relíquias
+   TYPE: Cinzel para títulos, Inter para texto. LAYOUT: abas de Nightfarer, alternância Normal/Profundeza, cálice, relíquias, checklist, inventário */
+:root{color-scheme:dark;--bg:#0b0d16;--panel:#141828;--line:#262c44;--ink:#e9e4d6;--mute:#9aa0b8;--gold:#d8b46a;
+--red:#d0503f;--blue:#4c79d8;--yellow:#d8b843;--green:#5aa86a;--any:#c9c4b8}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f0e8;--panel:#fff;--line:#ddd6c6;--ink:#1a1a24;--mute:#5d6072;--gold:#8a6a1e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:Cinzel,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.5vw,46px);text-wrap:balance}
+h2{font-size:22px;margin-bottom:12px}
+.sub{color:var(--mute);max-width:70ch;margin:10px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab{background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px}
+.tab[aria-pressed=true]{background:var(--gold);color:#14110a;border-color:var(--gold);font-weight:600}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mode button{background:transparent;border:0;padding:10px 18px;min-height:44px}
+.mode button[aria-pressed=true]{background:var(--panel);color:var(--gold);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.altar{background:radial-gradient(120% 140% at 50% 0,#1d2340 0,var(--panel) 60%);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:16px}
+:root[data-theme=light] .altar{background:var(--panel)}
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline}
+.vname{font-family:Cinzel,serif;font-size:clamp(22px,3vw,32px);color:var(--gold)}
+.score{color:var(--mute);font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:22px 0 6px}
+.slots.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slot{border:1px solid var(--line);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--panel) 85%,transparent);display:flex;flex-direction:column;gap:8px}
+.slot.deep{background:color-mix(in srgb,#000 30%,var(--panel));border-style:dashed}
+.gem{width:34px;height:34px;transform:rotate(45deg);border-radius:6px;box-shadow:inset -6px -6px 10px rgba(0,0,0,.35),inset 4px 4px 8px rgba(255,255,255,.35),0 0 18px var(--g);background:var(--g);margin:4px 0 6px 6px}
+.slot.deep .gem{filter:brightness(.7) saturate(1.2)}
+.slab{font-size:13px;color:var(--mute)}
+.rname{font-weight:600;font-size:15px}
+.eff{font-size:13.5px;line-height:1.35;margin:0;padding-left:16px}
+.eff li{margin:3px 0}.curse{color:#e0806f;display:block;font-size:13px}
+:root[data-theme=light] .curse{color:#a23a2a}
+.eff .off{opacity:.45}
+.val{display:block;font-size:12.5px;color:var(--gold);font-variant-numeric:tabular-nums}.val i{color:var(--mute);font-style:normal}.val.bad{color:inherit;opacity:.9}
+.empty{color:var(--mute);font-style:italic;font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:24px}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.check .n{white-space:nowrap;color:var(--gold);font-variant-numeric:tabular-nums}
+.check .no{color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.miss{color:#e0806f}
+input[type=search]{width:100%;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--g)}
+.count{color:var(--mute);font-size:14px}
+@media(max-width:900px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.slots,.slots.n3{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.gem{transition:box-shadow .4s}.slot:hover .gem{box-shadow:inset -6px -6px 10px rgba(0,0,0,.35),inset 4px 4px 8px rgba(255,255,255,.35),0 0 30px var(--g)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <h1 id="title">Ritos de Relíquia</h1>
+  <p class="sub" id="sub">Carregando seu save…</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Nightfarer"></div>
+  <div class="mode" role="group" aria-label="Modo">
+    <button id="m-normal" aria-pressed="true">Expedição normal</button>
+    <button id="m-deep" aria-pressed="false">Profundeza da Noite</button>
+  </div>
+  <div class="altar" id="altar"></div>
+  <div class="grid2">
+    <div><h2>Objetivos do build atendidos</h2><ul class="check" id="check"></ul></div>
+    <div><h2>Sobre este build</h2><div id="about" class="note"></div></div>
+  </div>
+</section>
+<section class="band">
+  <h2>Inventário</h2>
+  <input type="search" id="q" placeholder="Buscar por nome, efeito ou valor, ex.: Vigor, HP máximo, dano físico" aria-label="Buscar relíquias">
+  <div class="filters" id="filters"></div>
+  <p class="count" id="count"></p>
+  <div class="scroll"><table class="stack" id="inv"><thead><tr><th>Relíquia</th><th>Tipo</th><th>Efeitos</th></tr></thead><tbody></tbody></table></div>
+</section>
+<script>
+{
+const COL={Red:'var(--red)',Blue:'var(--blue)',Yellow:'var(--yellow)',Green:'var(--green)',Any:'var(--any)'};
+const PT={Red:'Vermelho',Blue:'Azul',Yellow:'Amarelo',Green:'Verde',Any:'Qualquer cor'};
+const TP={Relic:'Normal',UniqueRelic:'Única',DeepRelic:'Profunda'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let B,INV,cur=4,mode='normal',filt='all';
+try{const s=JSON.parse(localStorage.getItem('rr')||'{}');if(s.cur!=null)cur=s.cur;if(s.mode)mode=s.mode}catch(e){}
+const save=()=>{try{localStorage.setItem('rr',JSON.stringify({cur,mode}))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function vals(v,bad){if(!v)return '';const t=v.values.length?v.values.map(esc).join(' · '):'efeito especial, sem número simples';return `<span class="val${bad?' bad':''}">${t}${v.conditional&&v.values.length?' <i>(condicional)</i>':''}</span>`}
+function effList(r,nf){return '<ul class="eff">'+r.effects.map(e=>{const o=/^\[(\w+)\]/.exec(e.name);const off=o&&o[1]!==nf;return `<li${off?' class="off" title="Efeito de outro personagem: não faz nada aqui"':''}>${esc(e.name)}${off?' <small>(inativo)</small>':''}${vals(e.values)}${e.curse?`<span class="curse">Maldição: ${esc(e.curse)}${vals(e.curseValues,1)}</span>`:''}</li>`}).join('')+'</ul>'}
+function render(){
+  const row=B.results[cur],m=row.modes[mode];
+  $('tabs').innerHTML=B.results.map((r,i)=>`<button class="tab" data-i="${i}" aria-pressed="${i===cur}">${esc(r.nightfarer)}</button>`).join('');
+  $('m-normal').setAttribute('aria-pressed',mode==='normal');$('m-deep').setAttribute('aria-pressed',mode==='deep');
+  const n=mode==='normal'?3:6;
+  $('altar').innerHTML=`<div class="vhead"><div><div class="slab">Melhor cálice que você tem</div><div class="vname">${esc(m.vessel)}</div></div><div class="score">Pontuação de aderência ao meta: <b>${m.score}</b></div></div>
+  <div class="slots ${n===3?'n3':''}">${m.relics.slice(0,n).map((r,i)=>{const c=m.slotColors[i];return `<div class="slot ${i>2?'deep':''}" style="--g:${COL[c]}"><div class="gem"></div><div class="slab">Slot ${i+1} · ${i>2?'profundo':'normal'} · ${PT[c]}</div>${r?`<div class="rname">${esc(r.name)}</div>${effList(r,row.nightfarer)}`:'<div class="empty">Deixe vazio: nenhuma relíquia sua melhora o build aqui</div>'}</div>`}).join('')}</div>`;
+  $('check').innerHTML=m.checklist.map(c=>`<li><span>${esc(c.goal)}</span><span class="n ${c.have?'':'no'}">${c.have?c.have+'×':'—'}</span></li>`).join('');
+  const others=B.presets.filter(p=>p.hero===cur).map(p=>esc(p.name));
+  $('about').innerHTML=`<p><b style="color:var(--ink)">${esc(row.build)}</b>: ${esc(row.tagline||'')}</p>
+  ${m.missingGoals.length?`<p class="miss">Você ainda não tem relíquia com: ${m.missingGoals.map(esc).join('; ')}.</p>`:'<p>Todos os efeitos do build existem no seu inventário.</p>'}
+  ${others.length?`<p>Seus presets salvos para este personagem: ${others.join(', ')}.</p>`:''}
+  <p>${mode==='normal'?'Na expedição normal só os 3 slots normais contam, e o bônus de Night Invader foi zerado.':'Na Profundeza contam os 6 slots. Maldições “run-killing” são vetadas e as outras custam pontos.'}</p>`;
+  save();
+}
+function renderInv(){
+  const q=$('q').value.trim().toLowerCase();
+  const rows=INV.filter(r=>(filt==='all'||r.t===filt)&&(!q||r.n.toLowerCase().includes(q)||r.e.some(([a,c,v])=>a.toLowerCase().includes(q)||(c||'').toLowerCase().includes(q)||(v||[]).join(' ').toLowerCase().includes(q))));
+  $('count').textContent=`${rows.length} de ${INV.length} relíquias`;
+  $('inv').tBodies[0].innerHTML=rows.slice(0,300).map(r=>`<tr><td><span class="dot" style="--g:${COL[r.c]}"></span>${esc(r.n)}</td><td>${TP[r.t]||esc(r.t)}</td><td>${r.e.map(([a,c,v,cv,cd])=>esc(a)+(v&&v.length?` <span class="val" style="display:inline">${v.map(esc).join(' · ')}${cd?' (cond.)':''}</span>`:'')+(c?`<br><span class="curse" style="display:inline">↳ ${esc(c)}${cv&&cv.length?': '+cv.map(esc).join(' · '):''}</span>`:'')).join('<br>')}</td></tr>`).join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){cur=+b.dataset.i;render()}});
+$('m-normal').addEventListener('click',()=>{mode='normal';render()});
+$('m-deep').addEventListener('click',()=>{mode='deep';render()});
+$('q').addEventListener('input',renderInv);
+$('filters').innerHTML=[['all','Todas'],['Relic','Normais'],['DeepRelic','Profundas'],['UniqueRelic','Únicas']].map(([k,l])=>`<button class="tab" data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);renderInv()});
+Promise.all([fetch('builds.json').then(r=>r.json()),fetch('inventario.json').then(r=>r.json())]).then(([b,i])=>{
+  B=b;INV=i;
+  $('title').textContent=`Ritos de Relíquia de ${B.character}`;
+  $('sub').textContent=`${B.relicCount} relíquias e ${B.ownedVessels.length} cálices lidos do seu save. Cada Nightfarer recebe o melhor cálice e as melhores relíquias para o build de meta dele. Fonte do meta: ${B.metaSource}.`;
+  render();renderInv();
+}).catch(()=>{$('sub').textContent='Não consegui carregar os dados.'});
+}
+</script>
+</body>
+</html>

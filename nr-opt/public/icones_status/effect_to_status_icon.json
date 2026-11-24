@@ -1,0 +1,7378 @@
+{
+ "10000": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponSuccessiveAttacks",
+  "name": "FP Restoration upon Successive Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "10001": {
+  "iconId": 20206,
+  "slug": "takingAttacksImprovesAttackPower",
+  "name": "Taking attacks improves attack power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "10002": {
+  "iconId": 20206,
+  "slug": "switchingWeaponsBoostsAttackPower",
+  "name": "Switching Weapons Boosts Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "11000": {
+  "iconId": 20296,
+  "slug": "wylderAdditionalCharacterSkillUse",
+  "name": "[Wylder] +1 additional Character Skill use",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "11002": {
+  "iconId": 20297,
+  "slug": "wylderArtGaugeGreatlyFilledWhenAbilityActivated",
+  "name": "[Wylder] Art gauge greatly filled when ability is activated",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "12002": {
+  "iconId": 20297,
+  "slug": "guardianSlowlyRestoresNearbyAlliesHP",
+  "name": "[Guardian] Slowly restores nearby allies' HP while Art is active",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "16002": {
+  "iconId": 20297,
+  "slug": "revenantExpendOwnHPToFullyHealNearbyAllies",
+  "name": "[Revenant] Expend own HP to fully heal nearby allies when activating Art",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "17002": {
+  "iconId": 20297,
+  "slug": "recluseSufferBloodLossAndIncreaseAttackPower",
+  "name": "[Recluse] Suffer blood loss and increase attack power upon Art activation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "19001": {
+  "iconId": 20296,
+  "slug": "scholarAlliesTargetedByCharacterSkillGainBoostedAttack",
+  "name": "[Scholar] Allies Targeted by Character Skill gain boosted attack",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "100000": {
+  "iconId": 20206,
+  "slug": "takingAttacksImprovesAttackPower",
+  "name": "Taking attacks improves attack power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "310000": {
+  "iconId": 20291,
+  "slug": "increasedMaximumHP",
+  "name": "Increased Maximum HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "310100": {
+  "iconId": 20292,
+  "slug": "increasedMaximumFP",
+  "name": "Increased Maximum FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "310200": {
+  "iconId": 20293,
+  "slug": "increasedMaximumStamina",
+  "name": "Increased Maximum Stamina",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "310400": {
+  "iconId": 20291,
+  "slug": "increasedMaximumHP",
+  "name": "Increased Maximum HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "310401": {
+  "iconId": 20293,
+  "slug": "increasedMaximumStamina",
+  "name": "Increased Maximum Stamina",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "311000": {
+  "iconId": 20267,
+  "slug": "improvedItemDiscovery",
+  "name": "Improved Item Discovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "311100": {
+  "iconId": 20267,
+  "slug": "moreRunesFromDefeatedEnemies",
+  "name": "More Runes From Defeated Enemies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "311500": {
+  "iconId": 20293,
+  "slug": "improvedStaminaRecovery",
+  "name": "Improved Stamina Recovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "311600": {
+  "iconId": 20208,
+  "slug": "improvedBloodLossResistance",
+  "name": "Improved Blood Loss Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "311601": {
+  "iconId": 20208,
+  "slug": "improvedFrostResistance",
+  "name": "Improved Frost Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "311700": {
+  "iconId": 20208,
+  "slug": "improvedPoisonResistance",
+  "name": "Improved Poison Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "311701": {
+  "iconId": 20208,
+  "slug": "improvedRotResistance",
+  "name": "Improved Rot Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "311800": {
+  "iconId": 20208,
+  "slug": "improvedSleepResistance",
+  "name": "Improved Sleep Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "311801": {
+  "iconId": 20208,
+  "slug": "improvedMadnessResistance",
+  "name": "Improved Madness Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "311900": {
+  "iconId": 20208,
+  "slug": "improvedDeathBlightResistance",
+  "name": "Improved Death Blight Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "312000": {
+  "iconId": 20208,
+  "slug": "improvedPoisonRotResistance",
+  "name": "Improved Poison & Rot Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "312001": {
+  "iconId": 20208,
+  "slug": "improvedBloodLossAndFrostResistance",
+  "name": "Improved Blood Loss & Frost Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "312002": {
+  "iconId": 20208,
+  "slug": "improvedSleepMadnessResistance",
+  "name": "Improved Sleep & Madness Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "312100": {
+  "iconId": 20208,
+  "slug": "improvedPoise",
+  "name": "Improved Poise",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "312300": {
+  "iconId": 20295,
+  "slug": "improvedSkillAttackPower",
+  "name": "Improved Skill Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "312500": {
+  "iconId": 20206,
+  "slug": "improvedDexterity",
+  "name": "Improved Dexterity",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "312501": {
+  "iconId": 20206,
+  "slug": "successiveAttacksBoostAttackPower",
+  "name": "Successive Attacks Boost Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "320000": {
+  "iconId": 20206,
+  "slug": "improvedMagicAttackPower",
+  "name": "Improved Magic Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "320001": {
+  "iconId": 20269,
+  "slug": "impairedPhysicalDamageNegation",
+  "name": "Impaired Physical Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "320100": {
+  "iconId": 20206,
+  "slug": "improvedLightningAttackPower",
+  "name": "Improved Lightning Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "320101": {
+  "iconId": 20269,
+  "slug": "impairedPhysicalDamageNegation",
+  "name": "Impaired Physical Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "320200": {
+  "iconId": 20206,
+  "slug": "improvedFireAttackPower",
+  "name": "Improved Fire Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "320201": {
+  "iconId": 20269,
+  "slug": "impairedPhysicalDamageNegation",
+  "name": "Impaired Physical Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "320300": {
+  "iconId": 20206,
+  "slug": "improvedHolyAttackPower",
+  "name": "Improved Holy Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "320301": {
+  "iconId": 20269,
+  "slug": "impairedPhysicalDamageNegation",
+  "name": "Impaired Physical Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "320400": {
+  "iconId": 20006,
+  "slug": "improvedAttackPowerAtLowHP",
+  "name": "Improved Attack Power at Low HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "320500": {
+  "iconId": 20006,
+  "slug": "improvedAttackPowerAtFullHP",
+  "name": "Improved Attack Power at Full HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "320600": {
+  "iconId": 20206,
+  "slug": "improvedThrustingCounterattack",
+  "name": "Improved Thrusting Counterattack",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "320700": {
+  "iconId": 20206,
+  "slug": "improvedGuardBreaking",
+  "name": "Improved Guard Breaking",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "320800": {
+  "iconId": 20206,
+  "slug": "successiveAttacksBoostAttackPower",
+  "name": "Successive Attacks Boost Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "320900": {
+  "iconId": 20206,
+  "slug": "improvedCriticalHits",
+  "name": "Improved Critical Hits",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "321000": {
+  "iconId": 20278,
+  "slug": "projectileDamageDropOffReduced",
+  "name": "Projectile Damage Drop-Off Reduced",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "321200": {
+  "iconId": 20206,
+  "slug": "improvedChainAttackFinishers",
+  "name": "Improved Chain Attack Finishers",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "321300": {
+  "iconId": 20206,
+  "slug": "improvedChargeAttacks",
+  "name": "Improved Charge Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "321500": {
+  "iconId": 20278,
+  "slug": "improvedRangedWeaponAttacks",
+  "name": "Improved Ranged Weapon Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "321600": {
+  "iconId": 20006,
+  "slug": "bloodLossInVicinityIncreasesAttackPower",
+  "name": "Blood Loss in Vicinity Increases Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "321700": {
+  "iconId": 20006,
+  "slug": "poisonAndRotImprovesAttackPower",
+  "name": "Poison & Rot Improves Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "321800": {
+  "iconId": 20206,
+  "slug": "improvedJumpAttacks",
+  "name": "Improved Jump Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "321900": {
+  "iconId": 20206,
+  "slug": "improvedRoarAndBreathAttacks",
+  "name": "Improved Roar & Breath Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "322000": {
+  "iconId": 20206,
+  "slug": "improvedGuardCounters",
+  "name": "Improved Guard Counters",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "322100": {
+  "iconId": 20267,
+  "slug": "improvedThrowingPots",
+  "name": "Improved Throwing Pots",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "322200": {
+  "iconId": 20267,
+  "slug": "improvedPerfumingArts",
+  "name": "Improved Perfuming Arts",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "330000": {
+  "iconId": 20207,
+  "slug": "improvedSorceries",
+  "name": "Improved Sorceries",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "330400": {
+  "iconId": 20207,
+  "slug": "improvedIncantations",
+  "name": "Improved Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "330600": {
+  "iconId": 20207,
+  "slug": "extendedSpellDuration",
+  "name": "Extended Spell Duration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "330700": {
+  "iconId": 20207,
+  "slug": "improvedSpellCastingSpeed",
+  "name": "Improved Spell Casting Speed",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "330800": {
+  "iconId": 20207,
+  "slug": "reducedSpellFpCost",
+  "name": "Reduced Spell FP Cost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "330801": {
+  "iconId": 20260,
+  "slug": "maximumHpDown",
+  "name": "Maximum HP Down",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20260.png"
+ },
+ "330900": {
+  "iconId": 20206,
+  "slug": "improvedChargedSpellsAndSkills",
+  "name": "Improved Charged Spells & Skills",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "340000": {
+  "iconId": 20208,
+  "slug": "improvedPhysicalDamageNegation",
+  "name": "Improved Physical Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "340100": {
+  "iconId": 20208,
+  "slug": "improvedMagicDamageNegation",
+  "name": "Improved Magic Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "340200": {
+  "iconId": 20208,
+  "slug": "improvedFireDamageNegation",
+  "name": "Improved Fire Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "340300": {
+  "iconId": 20208,
+  "slug": "improvedLightningDamageNegation",
+  "name": "Improved Lightning Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "340400": {
+  "iconId": 20208,
+  "slug": "improvedHolyDamageNegation",
+  "name": "Improved Holy Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "340500": {
+  "iconId": 20208,
+  "slug": "improvedNonPhysicalDamageNegation",
+  "name": "Improved Non-Physical Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "340700": {
+  "iconId": 20222,
+  "slug": "improvedDodging",
+  "name": "Improved Dodging",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20222.png"
+ },
+ "340701": {
+  "iconId": 20269,
+  "slug": "impairedDamageNegation",
+  "name": "Impaired Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "340800": {
+  "iconId": 20008,
+  "slug": "improvedDamageNegationAtLowHP",
+  "name": "Improved Damage Negation at Low HP",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "340900": {
+  "iconId": 20008,
+  "slug": "improvedDamageNegationAtFullHP",
+  "name": "Improved Damage Negation at Full HP",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "341000": {
+  "iconId": 20208,
+  "slug": "improvedGuardingAbility",
+  "name": "Improved Guarding Ability",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "350000": {
+  "iconId": 20267,
+  "slug": "improvedFlaskHPRestoration",
+  "name": "Improved Flask HP Restoration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "350200": {
+  "iconId": 20291,
+  "slug": "continuousHpRecovery",
+  "name": "Continuous HP Recovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "350300": {
+  "iconId": 20013,
+  "slug": "defeatingEnemiesRestoresHP",
+  "name": "Defeating Enemies Restores HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "350400": {
+  "iconId": 20013,
+  "slug": "successiveAttackHpRestoration",
+  "name": "Successive Attack HP Restoration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "350500": {
+  "iconId": 20013,
+  "slug": "criticalHitHPRestoration",
+  "name": "Critical Hit HP Restoration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "350600": {
+  "iconId": 20014,
+  "slug": "criticalHitFPRestoration",
+  "name": "Critical Hit FP Restoration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "360200": {
+  "iconId": 20295,
+  "slug": "reducedSkillFpCost",
+  "name": "Reduced Skill FP Cost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "360700": {
+  "iconId": 20223,
+  "slug": "noRuneLossOrLevelDownUponDeath",
+  "name": "No Rune Loss or Level Down Upon Death",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "361100": {
+  "iconId": 20292,
+  "slug": "defeatingEnemiesRestoresFP",
+  "name": "Defeating Enemies Restores FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "370000": {
+  "iconId": 20267,
+  "slug": "improvedItemDiscovery",
+  "name": "Improved Item Discovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "370001": {
+  "iconId": 20267,
+  "slug": "moreRunesFromDefeatedEnemies",
+  "name": "More Runes From Defeated Enemies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "370002": {
+  "iconId": 20260,
+  "slug": "continuousHPLoss",
+  "name": "Continuous HP Loss",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20260.png"
+ },
+ "6001400": {
+  "iconId": 20206,
+  "slug": "physicalAttackUpPlus3",
+  "name": "Physical Attack Up +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001401": {
+  "iconId": 20206,
+  "slug": "physicalAttackUpPlus4",
+  "name": "Physical Attack Up +4",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001500": {
+  "iconId": 20206,
+  "slug": "magicAttackPowerUpPlus3",
+  "name": "Magic Attack Power Up +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001501": {
+  "iconId": 20206,
+  "slug": "magicAttackPowerUpPlus4",
+  "name": "Magic Attack Power Up +4",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001600": {
+  "iconId": 20206,
+  "slug": "fireAttackPowerUpPlus3",
+  "name": "Fire Attack Power Up +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001601": {
+  "iconId": 20206,
+  "slug": "fireAttackPowerUpPlus4",
+  "name": "Fire Attack Power Up +4",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001700": {
+  "iconId": 20206,
+  "slug": "lightningAttackPowerUpPlus3",
+  "name": "Lightning Attack Power Up +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001701": {
+  "iconId": 20206,
+  "slug": "lightningAttackPowerUpPlus4",
+  "name": "Lightning Attack Power Up +4",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001800": {
+  "iconId": 20206,
+  "slug": "holyAttackPowerUpPlus3",
+  "name": "Holy Attack Power Up +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6001801": {
+  "iconId": 20206,
+  "slug": "holyAttackPowerUpPlus4",
+  "name": "Holy Attack Power Up +4",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6002600": {
+  "iconId": 20208,
+  "slug": "improvedMagicDamageNegationPlus1",
+  "name": "Improved Magic Damage Negation +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6002601": {
+  "iconId": 20208,
+  "slug": "improvedMagicDamageNegationPlus2",
+  "name": "Improved Magic Damage Negation +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6002700": {
+  "iconId": 20208,
+  "slug": "improvedFireDamageNegationPlus1",
+  "name": "Improved Fire Damage Negation +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6002701": {
+  "iconId": 20208,
+  "slug": "improvedFireDamageNegationPlus2",
+  "name": "Improved Fire Damage Negation +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6002800": {
+  "iconId": 20208,
+  "slug": "improvedLightningDamageNegationPlus1",
+  "name": "Improved Lightning Damage Negation +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6002801": {
+  "iconId": 20208,
+  "slug": "improvedLightningDamageNegationPlus2",
+  "name": "Improved Lightning Damage Negation +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6002900": {
+  "iconId": 20208,
+  "slug": "improvedHolyDamageNegationPlus1",
+  "name": "Improved Holy Damage Negation +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6002901": {
+  "iconId": 20208,
+  "slug": "improvedHolyDamageNegationPlus2",
+  "name": "Improved Holy Damage Negation +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003000": {
+  "iconId": 20208,
+  "slug": "improvedPoisonResistancePlus1",
+  "name": "Improved Poison Resistance +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003001": {
+  "iconId": 20208,
+  "slug": "improvedPoisonResistancePlus2",
+  "name": "Improved Poison Resistance +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003100": {
+  "iconId": 20208,
+  "slug": "improvedBloodLossResistancePlus1",
+  "name": "Improved Blood Loss Resistance +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003101": {
+  "iconId": 20208,
+  "slug": "improvedBloodLossResistancePlus2",
+  "name": "Improved Blood Loss Resistance +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003200": {
+  "iconId": 20208,
+  "slug": "improvedSleepResistancePlus1",
+  "name": "Improved Sleep Resistance +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003201": {
+  "iconId": 20208,
+  "slug": "improvedSleepResistancePlus2",
+  "name": "Improved Sleep Resistance +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003300": {
+  "iconId": 20208,
+  "slug": "improvedDeathBlightResistancePlus1",
+  "name": "Improved Death Blight Resistance +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003301": {
+  "iconId": 20208,
+  "slug": "improvedDeathBlightResistancePlus2",
+  "name": "Improved Death Blight Resistance +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003400": {
+  "iconId": 20208,
+  "slug": "improvedRotResistancePlus1",
+  "name": "Improved Rot Resistance +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003401": {
+  "iconId": 20208,
+  "slug": "improvedRotResistancePlus2",
+  "name": "Improved Rot Resistance +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003500": {
+  "iconId": 20208,
+  "slug": "improvedFrostResistancePlus1",
+  "name": "Improved Frost Resistance +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003501": {
+  "iconId": 20208,
+  "slug": "improvedFrostResistancePlus2",
+  "name": "Improved Frost Resistance +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003600": {
+  "iconId": 20208,
+  "slug": "improvedMadnessResistancePlus1",
+  "name": "Improved Madness Resistance +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6003601": {
+  "iconId": 20208,
+  "slug": "improvedMadnessResistancePlus2",
+  "name": "Improved Madness Resistance +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6005600": {
+  "iconId": 20291,
+  "slug": "partialHPRestorationUponPostDamageAttacksPlus1",
+  "name": "Partial HP Restoration upon Post-Damage Attacks +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "6005601": {
+  "iconId": 20291,
+  "slug": "partialHPRestorationUponPostDamageAttacksPlus2",
+  "name": "Partial HP Restoration upon Post-Damage Attacks +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "6030200": {
+  "iconId": 20267,
+  "slug": "hpRestoredWhenUsingMedicinalBolusesEtcPlus1",
+  "name": "HP restored when using medicinal boluses, etc. +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6030600": {
+  "iconId": 20297,
+  "slug": "artGaugeChargedFromSuccessfulGuardingPlus1",
+  "name": "Art gauge charged from successful guarding +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "6030800": {
+  "iconId": 20297,
+  "slug": "artGaugeFillsModeratelyUponCriticalHitPlus1",
+  "name": "Art gauge fills moderately upon critical hit +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "6030900": {
+  "iconId": 20206,
+  "slug": "physicalAttackPowerIncreasesAfterUsingGreaseItemsPlus1",
+  "name": "Physical attack power increases after using grease items +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6030901": {
+  "iconId": 20206,
+  "slug": "physicalAttackPowerIncreasesAfterUsingGreaseItemsPlus2",
+  "name": "Physical attack power increases after using grease items +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6035100": {
+  "iconId": 20015,
+  "slug": "criticalHitBoostsStaminaRecoverySpeedPlus1",
+  "name": "Critical Hit Boosts Stamina Recovery Speed +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20015.png"
+ },
+ "6040100": {
+  "iconId": 20206,
+  "slug": "improvedGuardCountersPlus1",
+  "name": "Improved Guard Counters +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6040101": {
+  "iconId": 20206,
+  "slug": "improvedGuardCountersPlus2",
+  "name": "Improved Guard Counters +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6040300": {
+  "iconId": 20267,
+  "slug": "improvedThrowingPotDamagePlus1",
+  "name": "Improved Throwing Pot Damage +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6040400": {
+  "iconId": 20267,
+  "slug": "improvedThrowingKnifeDamagePlus1",
+  "name": "Improved Throwing Knife Damage +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6040500": {
+  "iconId": 20267,
+  "slug": "improvedGlintstoneAndGravityStoneDamagePlus1",
+  "name": "Improved Glintstone and Gravity Stone Damage +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6043100": {
+  "iconId": 20267,
+  "slug": "improvedPerfumingArtsPlus1",
+  "name": "Improved Perfuming Arts +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6060300": {
+  "iconId": 20291,
+  "slug": "maxHPIncreasedForEachGreatEnemyDefeatedAtAGreatChurch",
+  "name": "Max HP increased for each great enemy defeated at a Great Church.",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "6060400": {
+  "iconId": 20267,
+  "slug": "runesAndItemDiscoveryIncreasedForEachGreatEnemyDefeatedAtAFort",
+  "name": "Runes and Item Discovery increased for each great enemy defeated at a Fort",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6060500": {
+  "iconId": 20206,
+  "slug": "arcaneIncreasedForEachGreatEnemyDefeatedAtARuin",
+  "name": "Arcane increased for each great enemy defeated at a Ruin",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6060600": {
+  "iconId": 20293,
+  "slug": "maxStaminaIncreasedForEachGreatEnemyDefeatedAtAGreatEncampment",
+  "name": "Max stamina increased for each great enemy defeated at a Great Encampment",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "6090000": {
+  "iconId": 20297,
+  "slug": "defeatingEnemiesFillsMoreOfTheArtGaugePlus1",
+  "name": "Defeating enemies fills more of the Art gauge +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "6160000": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponThrustingCounterattackPlus1",
+  "name": "HP Restoration upon Thrusting Counterattack +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "6260000": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus1",
+  "name": "Attack power up when facing poison-afflicted enemy +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6260001": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingPoisonAfflictedEnemyPlus2",
+  "name": "Attack power up when facing poison-afflicted enemy +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6260300": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingScarletRotAfflictedEnemyPlus1",
+  "name": "Attack power up when facing scarlet rot-afflicted enemy +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6260301": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingScarletRotAfflictedEnemyPlus2",
+  "name": "Attack power up when facing scarlet rot-afflicted enemy +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6260400": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingFrostbiteAfflictedEnemyPlus1",
+  "name": "Attack power up when facing frostbite-afflicted enemy +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6260401": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingFrostbiteAfflictedEnemyPlus2",
+  "name": "Attack power up when facing frostbite-afflicted enemy +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6500000": {
+  "iconId": 20296,
+  "slug": "wylderCharacterSkillInflictsBloodLoss",
+  "name": "[Wylder] Character Skill inflicts Blood Loss",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "6500100": {
+  "iconId": 20296,
+  "slug": "guardianCharacterSkillBoostsDamageNegationOfNearbyAllies",
+  "name": "[Guardian] Character Skill Boosts Damage Negation of Nearby Allies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "6500200": {
+  "iconId": 20296,
+  "slug": "ironeyeCharacterSkillInflictsHeavyPoisonDamageOnPoisonedEnemies",
+  "name": "[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "6500300": {
+  "iconId": 20296,
+  "slug": "duchessUseCharacterSkillForBriefInvulnerability",
+  "name": "[Duchess] Use Character Skill for Brief Invulnerability",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "6500400": {
+  "iconId": 20296,
+  "slug": "raiderHitWithCharacterSkillToReduceEnemyAttackPower",
+  "name": "[Raider] Hit With Character Skill to Reduce Enemy Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "6500500": {
+  "iconId": 20492,
+  "slug": "revenantIncreasedMaxFPUponAbilityActivation",
+  "name": "[Revenant] Increased Max FP upon Ability Activation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20492.png"
+ },
+ "6500600": {
+  "iconId": 20296,
+  "slug": "recluseCollectAffinityResiduesToNegateAffinity",
+  "name": "[Recluse] Collect Affinity Residues to Negate Affinity",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "6500700": {
+  "iconId": 20491,
+  "slug": "executorSlowlyRestoreHPUponAbilityActivation",
+  "name": "[Executor] Slowly Restore HP upon Ability Activation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20491.png"
+ },
+ "6500800": {
+  "iconId": 20296,
+  "slug": "scholarReducedFpConsumptionWhenUsingCharacterSkillOnSelf",
+  "name": "[Scholar] Reduced FP consumption when using Character Skill on self",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "6500900": {
+  "iconId": 20296,
+  "slug": "undertakerExecutingArtReadiesCharacterSkill",
+  "name": "[Undertaker] Executing Art readies Character Skill",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "6600000": {
+  "iconId": 20006,
+  "slug": "sleepInVicinityImprovesAttackPower",
+  "name": "Sleep in Vicinity Improves Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "6600001": {
+  "iconId": 20006,
+  "slug": "sleepInVicinityImprovesAttackPowerPlus1",
+  "name": "Sleep in Vicinity Improves Attack Power +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "6600100": {
+  "iconId": 20006,
+  "slug": "madnessInVicinityImprovesAttackPower",
+  "name": "Madness in Vicinity Improves Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "6600101": {
+  "iconId": 20006,
+  "slug": "madnessInVicinityImprovesAttackPowerPlus1",
+  "name": "Madness in Vicinity Improves Attack Power +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "6610400": {
+  "iconId": 20291,
+  "slug": "increasedMaximumHP",
+  "name": "Increased Maximum HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "6610500": {
+  "iconId": 20292,
+  "slug": "increasedMaximumFP",
+  "name": "Increased Maximum FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "6610600": {
+  "iconId": 20293,
+  "slug": "increasedMaximumStamina",
+  "name": "Increased Maximum Stamina",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "6610700": {
+  "iconId": 20292,
+  "slug": "reducedFPConsumption",
+  "name": "Reduced FP Consumption",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "6610800": {
+  "iconId": 20206,
+  "slug": "improvedAffinityAttackPower",
+  "name": "Improved Affinity Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6610801": {
+  "iconId": 20206,
+  "slug": "improvedAffinityAttackPowerPlus1",
+  "name": "Improved Affinity Attack Power +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6610802": {
+  "iconId": 20206,
+  "slug": "improvedAffinityAttackPowerPlus2",
+  "name": "Improved Affinity Attack Power +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6611001": {
+  "iconId": 20208,
+  "slug": "improvedPhysicalDamageNegationPlus1",
+  "name": "Improved Physical Damage Negation +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6611002": {
+  "iconId": 20208,
+  "slug": "improvedPhysicalDamageNegationPlus2",
+  "name": "Improved Physical Damage Negation +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6611100": {
+  "iconId": 20208,
+  "slug": "improvedAffinityDamageNegation",
+  "name": "Improved Affinity Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6611101": {
+  "iconId": 20208,
+  "slug": "improvedAffinityDamageNegationPlus1",
+  "name": "Improved Affinity Damage Negation +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6611102": {
+  "iconId": 20208,
+  "slug": "improvedAffinityDamageNegationPlus2",
+  "name": "Improved Affinity Damage Negation +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "6611200": {
+  "iconId": 20207,
+  "slug": "improvedSorceries",
+  "name": "Improved Sorceries",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6611201": {
+  "iconId": 20207,
+  "slug": "improvedSorceriesPlus1",
+  "name": "Improved Sorceries +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6611202": {
+  "iconId": 20207,
+  "slug": "improvedSorceriesPlus2",
+  "name": "Improved Sorceries +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6611300": {
+  "iconId": 20207,
+  "slug": "improvedIncantations",
+  "name": "Improved Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6611301": {
+  "iconId": 20207,
+  "slug": "improvedIncantationsPlus1",
+  "name": "Improved Incantations +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6611302": {
+  "iconId": 20207,
+  "slug": "improvedIncantationsPlus2",
+  "name": "Improved Incantations +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6611400": {
+  "iconId": 20291,
+  "slug": "improvedFlaskHPRestoration",
+  "name": "Improved Flask HP Restoration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "6621000": {
+  "iconId": 20267,
+  "slug": "crimsonspillCrystalTearInPossessionAtStartOfExpedition",
+  "name": "Crimsonspill Crystal Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621100": {
+  "iconId": 20267,
+  "slug": "crimsonCrystalTearInPossessionAtStartOfExpedition",
+  "name": "Crimson Crystal Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621200": {
+  "iconId": 20267,
+  "slug": "ceruleanCrystalTearInPossessionAtStartOfExpedition",
+  "name": "Cerulean Crystal Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621300": {
+  "iconId": 20267,
+  "slug": "speckledHardtearInPossessionAtStartOfExpedition",
+  "name": "Speckled Hardtear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621400": {
+  "iconId": 20267,
+  "slug": "crimsonBubbletearInPossessionAtStartOfExpedition",
+  "name": "Crimson Bubbletear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621500": {
+  "iconId": 20267,
+  "slug": "opalineBubbletearInPossessionAtStartOfExpedition",
+  "name": "Opaline Bubbletear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621600": {
+  "iconId": 20267,
+  "slug": "crimsonburstCrystalTearInPossessionAtStartOfExpedition",
+  "name": "Crimsonburst Crystal Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621700": {
+  "iconId": 20267,
+  "slug": "greenburstCrystalTearInPossessionAtStartOfExpedition",
+  "name": "Greenburst Crystal Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621800": {
+  "iconId": 20267,
+  "slug": "opalineHardtearInPossessionAtStartOfExpedition",
+  "name": "Opaline Hardtear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6621900": {
+  "iconId": 20267,
+  "slug": "thornyCrackedTearInPossessionAtStartOfExpedition",
+  "name": "Thorny Cracked Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622000": {
+  "iconId": 20267,
+  "slug": "spikedCrackedTearInPossessionAtStartOfExpedition",
+  "name": "Spiked Cracked Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622100": {
+  "iconId": 20267,
+  "slug": "windyCrystalTearInPossessionAtStartOfExpedition",
+  "name": "Windy Crystal Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622200": {
+  "iconId": 20267,
+  "slug": "rupturedCrystalTearInPossessionAtStartOfExpedition",
+  "name": "Ruptured Crystal Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622300": {
+  "iconId": 20267,
+  "slug": "leadenHardtearInPossessionAtStartOfExpedition",
+  "name": "Leaden Hardtear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622400": {
+  "iconId": 20267,
+  "slug": "twiggyCrackedTearInPossessionAtStartOfExpedition",
+  "name": "Twiggy Cracked Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622500": {
+  "iconId": 20267,
+  "slug": "crimsonwhorlBubbletearInPossessionAtStartOfExpedition",
+  "name": "Crimsonwhorl Bubbletear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622600": {
+  "iconId": 20267,
+  "slug": "ceruleanHiddenTearInPossessionAtStartOfExpedition",
+  "name": "Cerulean Hidden Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622700": {
+  "iconId": 20267,
+  "slug": "stonebarbCrackedTearInPossessionAtStartOfExpedition",
+  "name": "Stonebarb Cracked Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622800": {
+  "iconId": 20267,
+  "slug": "flameShroudingCrackedTearInPossessionAtStartOfExpedition",
+  "name": "Flame-Shrouding Cracked Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6622900": {
+  "iconId": 20267,
+  "slug": "magicShroudingCrackedTearInPossessionAtStartOfExpedition",
+  "name": "Magic-Shrouding Cracked Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6623000": {
+  "iconId": 20267,
+  "slug": "lightningShroudingCrackedTearInPossessionAtStartOfExpedition",
+  "name": "Lightning-Shrouding Cracked Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6623100": {
+  "iconId": 20267,
+  "slug": "holyShroudingCrackedTearInPossessionAtStartOfExpedition",
+  "name": "Holy-Shrouding Cracked Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6623200": {
+  "iconId": 20267,
+  "slug": "greenspillCrystalTearInPossessionAtStartOfExpedition",
+  "name": "Greenspill Crystal Tear in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6624000": {
+  "iconId": 20267,
+  "slug": "upliftingAromaticInPossessionAtStartOfExpedition",
+  "name": "Uplifting Aromatic in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6624100": {
+  "iconId": 20267,
+  "slug": "sparkAromaticInPossessionAtStartOfExpedition",
+  "name": "Spark Aromatic in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6624200": {
+  "iconId": 20267,
+  "slug": "ironjarAromaticInPossessionAtStartOfExpedition",
+  "name": "Ironjar Aromatic in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6624300": {
+  "iconId": 20267,
+  "slug": "bloodboilAromaticInPossessionAtStartOfExpedition",
+  "name": "Bloodboil Aromatic in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6624400": {
+  "iconId": 20267,
+  "slug": "poisonSpraymistInPossessionAtStartOfExpedition",
+  "name": "Poison Spraymist in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6624500": {
+  "iconId": 20267,
+  "slug": "acidSpraymistInPossessionAtStartOfExpedition",
+  "name": "Acid Spraymist in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630000": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverDaggers",
+  "name": "Dormant Power Helps Discover Daggers",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630100": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverStraightSwords",
+  "name": "Dormant Power Helps Discover Straight Swords",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630200": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverGreatswords",
+  "name": "Dormant Power Helps Discover Greatswords",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630300": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverColossalSwords",
+  "name": "Dormant Power Helps Discover Colossal Swords",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630400": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverCurvedSwords",
+  "name": "Dormant Power Helps Discover Curved Swords",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630500": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverCurvedGreatswords",
+  "name": "Dormant Power Helps Discover Curved Greatswords",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630600": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverKatana",
+  "name": "Dormant Power Helps Discover Katana",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630700": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverTwinblades",
+  "name": "Dormant Power Helps Discover Twinblades",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630800": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverThrustingSwords",
+  "name": "Dormant Power Helps Discover Thrusting Swords",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6630900": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverHeavyThrustingSwords",
+  "name": "Dormant Power Helps Discover Heavy Thrusting Swords",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631000": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverAxes",
+  "name": "Dormant Power Helps Discover Axes",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631100": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverGreataxes",
+  "name": "Dormant Power Helps Discover Greataxes",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631200": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverHammers",
+  "name": "Dormant Power Helps Discover Hammers",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631300": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverGreatHammers",
+  "name": "Dormant Power Helps Discover Great Hammers",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631400": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverFlails",
+  "name": "Dormant Power Helps Discover Flails",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631500": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverSpears",
+  "name": "Dormant Power Helps Discover Spears",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631600": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverGreatSpears",
+  "name": "Dormant Power Helps Discover Great Spears",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631700": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverHalberds",
+  "name": "Dormant Power Helps Discover Halberds",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631800": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverReapers",
+  "name": "Dormant Power Helps Discover Reapers",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6631900": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverFists",
+  "name": "Dormant Power Helps Discover Fists",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632000": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverClaws",
+  "name": "Dormant Power Helps Discover Claws",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632100": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverWhips",
+  "name": "Dormant Power Helps Discover Whips",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632200": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverColossalWeapons",
+  "name": "Dormant Power Helps Discover Colossal Weapons",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632300": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverBows",
+  "name": "Dormant Power Helps Discover Bows",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632400": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverGreatbows",
+  "name": "Dormant Power Helps Discover Greatbows",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632500": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverCrossbows",
+  "name": "Dormant Power Helps Discover Crossbows",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632600": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverBallistas",
+  "name": "Dormant Power Helps Discover Ballistas",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632700": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverSmallShields",
+  "name": "Dormant Power Helps Discover Small Shields",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632800": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverMediumShields",
+  "name": "Dormant Power Helps Discover Medium Shields",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6632900": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverGreatshields",
+  "name": "Dormant Power Helps Discover Greatshields",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6633000": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverStaves",
+  "name": "Dormant Power Helps Discover Staves",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6633100": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverSacredSeals",
+  "name": "Dormant Power Helps Discover Sacred Seals",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6633200": {
+  "iconId": 20267,
+  "slug": "dormantPowerHelpsDiscoverTorches",
+  "name": "Dormant Power Helps Discover Torches",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "6640000": {
+  "iconId": 20292,
+  "slug": "wylderImprovedMindReducedVigor",
+  "name": "[Wylder] Improved Mind, Reduced Vigor",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "6640100": {
+  "iconId": 20207,
+  "slug": "wylderImprovedIntelligenceAndFaithReducedStrengthAndDexterity",
+  "name": "[Wylder] Improved Intelligence and Faith, Reduced Strength and Dexterity",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6641000": {
+  "iconId": 20206,
+  "slug": "guardianImprovedStrengthAndDexterityReducedVigor",
+  "name": "[Guardian] Improved Strength and Dexterity, Reduced Vigor",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6641100": {
+  "iconId": 20207,
+  "slug": "guardianImprovedMindAndFaithReducedVigor",
+  "name": "[Guardian] Improved Mind and Faith, Reduced Vigor",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6642000": {
+  "iconId": 20206,
+  "slug": "ironeyeImprovedArcaneReducedDexterity",
+  "name": "[Ironeye] Improved Arcane, Reduced Dexterity",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6642100": {
+  "iconId": 20206,
+  "slug": "ironeyeImprovedVigorAndStrengthReducedDexterity",
+  "name": "[Ironeye] Improved Vigor and Strength, Reduced Dexterity",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6643000": {
+  "iconId": 20206,
+  "slug": "duchessImprovedVigorAndStrengthReducedMind",
+  "name": "[Duchess] Improved Vigor and Strength, Reduced Mind",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6643100": {
+  "iconId": 20207,
+  "slug": "duchessImprovedMindAndFaithReducedIntelligence",
+  "name": "[Duchess] Improved Mind and Faith, Reduced Intelligence",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6644000": {
+  "iconId": 20207,
+  "slug": "raiderImprovedMindAndIntelligenceReducedVigorAndEndurance",
+  "name": "[Raider] Improved Mind and Intelligence, Reduced Vigor and Endurance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6644100": {
+  "iconId": 20206,
+  "slug": "raiderImprovedArcaneReducedVigor",
+  "name": "[Raider] Improved Arcane, Reduced Vigor",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6645000": {
+  "iconId": 20291,
+  "slug": "revenantImprovedVigorAndEnduranceReducedMind",
+  "name": "[Revenant] Improved Vigor and Endurance, Reduced Mind",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "6645100": {
+  "iconId": 20206,
+  "slug": "revenantImprovedStrengthReducedFaith",
+  "name": "[Revenant] Improved Strength, Reduced Faith",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6646000": {
+  "iconId": 20206,
+  "slug": "recluseImprovedVigorEnduranceAndDexterityReducedIntelligenceAndFaith",
+  "name": "[Recluse] Improved Vigor, Endurance, and Dexterity, Reduced Intelligence and Faith",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6646100": {
+  "iconId": 20207,
+  "slug": "recluseImprovedIntelligenceAndFaithReducedMind",
+  "name": "[Recluse] Improved Intelligence and Faith, Reduced Mind",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6647000": {
+  "iconId": 20291,
+  "slug": "executorImprovedVigorAndEnduranceReducedArcane",
+  "name": "[Executor] Improved Vigor and Endurance, Reduced Arcane",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "6647100": {
+  "iconId": 20206,
+  "slug": "executorImprovedDexterityAndArcaneReducedVigor",
+  "name": "[Executor] Improved Dexterity and Arcane, Reduced Vigor",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6647200": {
+  "iconId": 20207,
+  "slug": "scholarImprovedMindReducedVigor",
+  "name": "[Scholar] Improved Mind, Reduced Vigor",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6647300": {
+  "iconId": 20206,
+  "slug": "scholarImprovedEnduranceAndDexterityReducedIntelligenceAndArcane",
+  "name": "[Scholar] Improved Endurance and Dexterity, Reduced Intelligence and Arcane",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6647400": {
+  "iconId": 20206,
+  "slug": "undertakerImprovedDexterityReducedVigorAndFaith",
+  "name": "[Undertaker] Improved Dexterity, Reduced Vigor and Faith",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "6647500": {
+  "iconId": 20207,
+  "slug": "undertakerImprovedMindAndFaithReducedStrength",
+  "name": "[Undertaker] Improved Mind and Faith, Reduced Strength",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "6820000": {
+  "iconId": 20980,
+  "slug": "takingDamageCausesPoisonBuildup",
+  "name": "Taking Damage Causes Poison Buildup",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20980.png"
+ },
+ "6820100": {
+  "iconId": 20981,
+  "slug": "takingDamageCausesRotBuildup",
+  "name": "Taking Damage Causes Rot Buildup",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20981.png"
+ },
+ "6820200": {
+  "iconId": 20983,
+  "slug": "takingDamageCausesFrostBuildup",
+  "name": "Taking Damage Causes Frost Buildup",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20983.png"
+ },
+ "6820300": {
+  "iconId": 20982,
+  "slug": "takingDamageCausesBloodLossBuildup",
+  "name": "Taking Damage Causes Blood Loss Buildup",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20982.png"
+ },
+ "6820400": {
+  "iconId": 20985,
+  "slug": "takingDamageCausesMadnessBuildup",
+  "name": "Taking Damage Causes Madness Buildup",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20985.png"
+ },
+ "6820500": {
+  "iconId": 20984,
+  "slug": "takingDamageCausesSleepBuildup",
+  "name": "Taking Damage Causes Sleep Buildup",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20984.png"
+ },
+ "6820600": {
+  "iconId": 20986,
+  "slug": "takingDamageCausesDeathBuildup",
+  "name": "Taking Damage Causes Death Buildup",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20986.png"
+ },
+ "6830000": {
+  "iconId": 20268,
+  "slug": "reducedStrengthAndIntelligence",
+  "name": "Reduced Strength and Intelligence",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20268.png"
+ },
+ "6830100": {
+  "iconId": 20268,
+  "slug": "reducedDexterityAndFaith",
+  "name": "Reduced Dexterity and Faith",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20268.png"
+ },
+ "6830200": {
+  "iconId": 20268,
+  "slug": "reducedIntelligenceAndDexterity",
+  "name": "Reduced Intelligence and Dexterity",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20268.png"
+ },
+ "6830300": {
+  "iconId": 20268,
+  "slug": "reducedFaithAndStrength",
+  "name": "Reduced Faith and Strength",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20268.png"
+ },
+ "6830400": {
+  "iconId": 20260,
+  "slug": "reducedVigorAndArcane",
+  "name": "Reduced Vigor and Arcane",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20260.png"
+ },
+ "6840000": {
+  "iconId": 20302,
+  "slug": "reducedRuneAcquisition",
+  "name": "Reduced Rune Acquisition",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20302.png"
+ },
+ "6840100": {
+  "iconId": 20260,
+  "slug": "reducedFlaskHPRestoration",
+  "name": "Reduced Flask HP Restoration",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20260.png"
+ },
+ "6840200": {
+  "iconId": 20315,
+  "slug": "ultimateArtChargingImpaired",
+  "name": "Ultimate Art Charging Impaired",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20315.png"
+ },
+ "6850200": {
+  "iconId": 20269,
+  "slug": "allResistancesDown",
+  "name": "All Resistances Down",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "6850500": {
+  "iconId": 20260,
+  "slug": "continuousHPLoss",
+  "name": "Continuous HP Loss",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20260.png"
+ },
+ "6850700": {
+  "iconId": 20069,
+  "slug": "moreDamageTakenAfterEvasion",
+  "name": "More Damage Taken After Evasion",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20069.png"
+ },
+ "6850800": {
+  "iconId": 20069,
+  "slug": "repeatedEvasionsLowerDamageNegation",
+  "name": "Repeated Evasions Lower Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20069.png"
+ },
+ "6850900": {
+  "iconId": 20069,
+  "slug": "reducedDamageNegationForFlaskUsages",
+  "name": "Reduced Damage Negation for Flask Usages",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20069.png"
+ },
+ "6851200": {
+  "iconId": 20068,
+  "slug": "lowerAttackWhenBelowMaxHP",
+  "name": "Lower Attack When Below Max HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20068.png"
+ },
+ "6851300": {
+  "iconId": 20980,
+  "slug": "poisonBuildupWhenBelowMaxHP",
+  "name": "Poison Buildup When Below Max HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20980.png"
+ },
+ "6851400": {
+  "iconId": 20981,
+  "slug": "rotBuildupWhenBelowMaxHP",
+  "name": "Rot Buildup When Below Max HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20981.png"
+ },
+ "6851700": {
+  "iconId": 20060,
+  "slug": "nearDeathReducesMaxHP",
+  "name": "Near Death Reduces Max HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20060.png"
+ },
+ "7000000": {
+  "iconId": 20291,
+  "slug": "vigorPlus1",
+  "name": "Vigor +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7000001": {
+  "iconId": 20291,
+  "slug": "vigorPlus2",
+  "name": "Vigor +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7000002": {
+  "iconId": 20291,
+  "slug": "vigorPlus3",
+  "name": "Vigor +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7000090": {
+  "iconId": 20291,
+  "slug": "increasedMaximumHP",
+  "name": "Increased Maximum HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7000100": {
+  "iconId": 20292,
+  "slug": "mindPlus1",
+  "name": "Mind +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "7000101": {
+  "iconId": 20292,
+  "slug": "mindPlus2",
+  "name": "Mind +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "7000102": {
+  "iconId": 20292,
+  "slug": "mindPlus3",
+  "name": "Mind +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "7000190": {
+  "iconId": 20292,
+  "slug": "increasedMaximumFP",
+  "name": "Increased Maximum FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "7000200": {
+  "iconId": 20293,
+  "slug": "endurancePlus1",
+  "name": "Endurance +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "7000201": {
+  "iconId": 20293,
+  "slug": "endurancePlus2",
+  "name": "Endurance +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "7000202": {
+  "iconId": 20293,
+  "slug": "endurancePlus3",
+  "name": "Endurance +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "7000290": {
+  "iconId": 20293,
+  "slug": "increasedMaximumStamina",
+  "name": "Increased Maximum Stamina",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "7000300": {
+  "iconId": 20206,
+  "slug": "strengthPlus1",
+  "name": "Strength +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000301": {
+  "iconId": 20206,
+  "slug": "strengthPlus2",
+  "name": "Strength +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000302": {
+  "iconId": 20206,
+  "slug": "strengthPlus3",
+  "name": "Strength +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000400": {
+  "iconId": 20206,
+  "slug": "dexterityPlus1",
+  "name": "Dexterity +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000401": {
+  "iconId": 20206,
+  "slug": "dexterityPlus2",
+  "name": "Dexterity +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000402": {
+  "iconId": 20206,
+  "slug": "dexterityPlus3",
+  "name": "Dexterity +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000500": {
+  "iconId": 20207,
+  "slug": "intelligencePlus1",
+  "name": "Intelligence +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7000501": {
+  "iconId": 20207,
+  "slug": "intelligencePlus2",
+  "name": "Intelligence +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7000502": {
+  "iconId": 20207,
+  "slug": "intelligencePlus3",
+  "name": "Intelligence +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7000600": {
+  "iconId": 20207,
+  "slug": "faithPlus1",
+  "name": "Faith +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7000601": {
+  "iconId": 20207,
+  "slug": "faithPlus2",
+  "name": "Faith +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7000602": {
+  "iconId": 20207,
+  "slug": "faithPlus3",
+  "name": "Faith +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7000700": {
+  "iconId": 20206,
+  "slug": "arcanePlus1",
+  "name": "Arcane +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000701": {
+  "iconId": 20206,
+  "slug": "arcanePlus2",
+  "name": "Arcane +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000702": {
+  "iconId": 20206,
+  "slug": "arcanePlus3",
+  "name": "Arcane +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7000800": {
+  "iconId": 20296,
+  "slug": "characterSkillCooldownReductionPlus1",
+  "name": "Character Skill Cooldown Reduction +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7000801": {
+  "iconId": 20296,
+  "slug": "characterSkillCooldownReductionPlus2",
+  "name": "Character Skill Cooldown Reduction +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7000802": {
+  "iconId": 20296,
+  "slug": "characterSkillCooldownReductionPlus3",
+  "name": "Character Skill Cooldown Reduction +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7000900": {
+  "iconId": 20297,
+  "slug": "ultimateArtAutoChargePlus1",
+  "name": "Ultimate Art Auto Charge +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7000901": {
+  "iconId": 20297,
+  "slug": "ultimateArtAutoChargePlus2",
+  "name": "Ultimate Art Auto Charge +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7000902": {
+  "iconId": 20297,
+  "slug": "ultimateArtAutoChargePlus3",
+  "name": "Ultimate Art Auto Charge +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7001000": {
+  "iconId": 20208,
+  "slug": "poisePlus1",
+  "name": "Poise +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7001001": {
+  "iconId": 20208,
+  "slug": "poisePlus2",
+  "name": "Poise +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7001002": {
+  "iconId": 20208,
+  "slug": "poisePlus3",
+  "name": "Poise +3",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7001100": {
+  "iconId": 20291,
+  "slug": "continuousHpRecovery",
+  "name": "Continuous HP Recovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7001400": {
+  "iconId": 20206,
+  "slug": "physicalAttackUp",
+  "name": "Physical Attack Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001401": {
+  "iconId": 20206,
+  "slug": "physicalAttackUpPlus1",
+  "name": "Physical Attack Up +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001402": {
+  "iconId": 20206,
+  "slug": "physicalAttackUpPlus2",
+  "name": "Physical Attack Up +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001409": {
+  "iconId": 20206,
+  "slug": "physicalAttackUp",
+  "name": "Physical Attack Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001500": {
+  "iconId": 20206,
+  "slug": "magicAttackPowerUp",
+  "name": "Magic Attack Power Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001501": {
+  "iconId": 20206,
+  "slug": "magicAttackPowerUpPlus1",
+  "name": "Magic Attack Power Up +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001502": {
+  "iconId": 20206,
+  "slug": "magicAttackPowerUpPlus2",
+  "name": "Magic Attack Power Up +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001600": {
+  "iconId": 20206,
+  "slug": "fireAttackPowerUp",
+  "name": "Fire Attack Power Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001601": {
+  "iconId": 20206,
+  "slug": "fireAttackPowerUpPlus1",
+  "name": "Fire Attack Power Up +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001602": {
+  "iconId": 20206,
+  "slug": "fireAttackPowerUpPlus2",
+  "name": "Fire Attack Power Up +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001700": {
+  "iconId": 20206,
+  "slug": "lightningAttackPowerUp",
+  "name": "Lightning Attack Power Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001701": {
+  "iconId": 20206,
+  "slug": "lightningAttackPowerUpPlus1",
+  "name": "Lightning Attack Power Up +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001702": {
+  "iconId": 20206,
+  "slug": "lightningAttackPowerUpPlus2",
+  "name": "Lightning Attack Power Up +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001800": {
+  "iconId": 20206,
+  "slug": "holyAttackPowerUp",
+  "name": "Holy Attack Power Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001801": {
+  "iconId": 20206,
+  "slug": "holyAttackPowerUpPlus1",
+  "name": "Holy Attack Power Up +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7001802": {
+  "iconId": 20206,
+  "slug": "holyAttackPowerUpPlus2",
+  "name": "Holy Attack Power Up +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7002600": {
+  "iconId": 20208,
+  "slug": "magicDamageNegationUp",
+  "name": "Magic Damage Negation Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7002700": {
+  "iconId": 20208,
+  "slug": "fireDamageNegationUp",
+  "name": "Fire Damage Negation Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7002800": {
+  "iconId": 20208,
+  "slug": "lightningDamageNegationUp",
+  "name": "Lightning Damage Negation Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7002900": {
+  "iconId": 20208,
+  "slug": "holyDamageNegationUp",
+  "name": "Holy Damage Negation Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7003000": {
+  "iconId": 20208,
+  "slug": "improvedPoisonResistance",
+  "name": "Improved Poison Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7003100": {
+  "iconId": 20208,
+  "slug": "improvedBloodLossResistance",
+  "name": "Improved Blood Loss Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7003200": {
+  "iconId": 20208,
+  "slug": "improvedSleepResistance",
+  "name": "Improved Sleep Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7003300": {
+  "iconId": 20208,
+  "slug": "improvedDeathBlightResistance",
+  "name": "Improved Death Blight Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7003400": {
+  "iconId": 20208,
+  "slug": "improvedRotResistance",
+  "name": "Improved Rot Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7003500": {
+  "iconId": 20208,
+  "slug": "improvedFrostResistance",
+  "name": "Improved Frost Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7003600": {
+  "iconId": 20208,
+  "slug": "improvedMadnessResistance",
+  "name": "Improved Madness Resistance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7005600": {
+  "iconId": 20291,
+  "slug": "partialHpRestorationUponPostDamageAttacks",
+  "name": "Partial HP Restoration upon Post-Damage Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7006000": {
+  "iconId": 20206,
+  "slug": "improvedStanceBreakingWhenTwoHanding",
+  "name": "Improved Stance-Breaking when Two-Handing",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7006001": {
+  "iconId": 20206,
+  "slug": "improvedStanceBreakingWhenTwoHanding",
+  "name": "Improved Stance-Breaking when Two-Handing",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7006100": {
+  "iconId": 20206,
+  "slug": "improvedStanceBreakingWhenWieldingTwoArmaments",
+  "name": "Improved Stance-Breaking when Wielding Two Armaments",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7006101": {
+  "iconId": 20206,
+  "slug": "improvedStanceBreakingWhenWieldingTwoArmaments",
+  "name": "Improved Stance-Breaking when Wielding Two Armaments",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7006200": {
+  "iconId": 20208,
+  "slug": "improvedPhysicalDamageNegation",
+  "name": "Improved Physical Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7006300": {
+  "iconId": 20208,
+  "slug": "improvedAffinityDamageNegation",
+  "name": "Improved Affinity Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7006400": {
+  "iconId": 20207,
+  "slug": "extendedSpellDuration",
+  "name": "Extended Spell Duration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7006500": {
+  "iconId": 20292,
+  "slug": "continuousFpRecovery",
+  "name": "Continuous FP Recovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "7006600": {
+  "iconId": 20206,
+  "slug": "improvedMeleeAttackPower",
+  "name": "Improved Melee Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7006700": {
+  "iconId": 20206,
+  "slug": "improvedSkillAttackPower",
+  "name": "Improved Skill Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7010200": {
+  "iconId": 20291,
+  "slug": "flaskAlsoHealsAllies",
+  "name": "Flask Also Heals Allies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7010500": {
+  "iconId": 20297,
+  "slug": "wylderArtActivationSpreadsFireInArea",
+  "name": "[Wylder] Art activation spreads fire in area",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7010700": {
+  "iconId": 20222,
+  "slug": "duchessDaggerChainAttackReprises",
+  "name": "[Duchess] Dagger chain attack reprises event upon nearby enemies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20222.png"
+ },
+ "7010900": {
+  "iconId": 20297,
+  "slug": "revenantExpendOwnHPToFullyHealNearbyAllies",
+  "name": "[Revenant] Expend own HP to fully heal nearby allies when activating Art",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7011000": {
+  "iconId": 20296,
+  "slug": "guardianIncreasedDurationForCharacterSkill",
+  "name": "[Guardian] Increased duration for Character Skill",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7011200": {
+  "iconId": 20297,
+  "slug": "revenantTriggerGhostflameExplosionDuringUltimateArtActivation",
+  "name": "[Revenant] Trigger ghostflame explosion during Ultimate Art activation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7011600": {
+  "iconId": 20222,
+  "slug": "guardianCreatesWhirlwindWhenChargingHalberd",
+  "name": "[Guardian] Creates whirlwind when charging halberd attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20222.png"
+ },
+ "7011700": {
+  "iconId": 20297,
+  "slug": "executorRoaringRestoresHPWhileArtActive",
+  "name": "[Executor] Roaring restores HP while Art is active",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7012000": {
+  "iconId": 20297,
+  "slug": "guardianSlowlyRestoresNearbyAlliesHP",
+  "name": "[Guardian] Slowly restores nearby allies' HP while Art is active",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7012200": {
+  "iconId": 20291,
+  "slug": "slowlyRestoreHpForSelfAndNearbyAlliesWhenHpIsLow",
+  "name": "Slowly restore HP for self and nearby allies when HP is low",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7012300": {
+  "iconId": 20408,
+  "slug": "improvedDamageNegationAtLowHP",
+  "name": "Improved Damage Negation at Low HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20408.png"
+ },
+ "7020000": {
+  "iconId": 20296,
+  "slug": "wylderStandardAttacksEnhancedWithFieryFollowUpsWhenUsingCharacterSkill",
+  "name": "[Wylder] Standard attacks enhanced with fiery follow-ups when using Character Skill (greatsword only)",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7030000": {
+  "iconId": 20297,
+  "slug": "improvedPoiseNearTotemStela",
+  "name": "Improved Poise Near Totem Stela",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7030200": {
+  "iconId": 20267,
+  "slug": "hpRestoredWhenUsingMedicinalBolusesEtc",
+  "name": "HP restored when using medicinal boluses, etc.",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7030600": {
+  "iconId": 20297,
+  "slug": "artGaugeChargedFromSuccessfulGuarding",
+  "name": "Art gauge charged from successful guarding",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7030700": {
+  "iconId": 20429,
+  "slug": "drawEnemyAttentionWhileGuarding",
+  "name": "Draw enemy attention while guarding",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20429.png"
+ },
+ "7030800": {
+  "iconId": 20297,
+  "slug": "artGaugeFillsModeratelyUponCriticalHit",
+  "name": "Art gauge fills moderately upon critical hit",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7030900": {
+  "iconId": 20206,
+  "slug": "attackPowerIncreasesAfterUsingGreaseItems",
+  "name": "Attack power increases after using grease items",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7031200": {
+  "iconId": 20297,
+  "slug": "revenantStrengthensFamilyAndAlliesWhenUltimateArtActivated",
+  "name": "[Revenant] Strengthens family and allies when Ultimate Art is activated",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7031300": {
+  "iconId": 20296,
+  "slug": "raiderDamageTakenWhileUsingCharacterSkillImprovesAttack",
+  "name": "[Raider] Damage taken while using Character Skill improves attack power and stamina",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7031800": {
+  "iconId": 20222,
+  "slug": "duchessBecomeStealthyAfterCritFromBehind",
+  "name": "[Duchess] Become difficult to spot and silence footsteps after landing critical from behind",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20222.png"
+ },
+ "7031900": {
+  "iconId": 20267,
+  "slug": "criticalHitsEarnRunes",
+  "name": "Critical Hits Earn Runes",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7032200": {
+  "iconId": 20206,
+  "slug": "takingAttacksImprovesAttackPower",
+  "name": "Taking attacks improves attack power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7032400": {
+  "iconId": 20297,
+  "slug": "wylderArtGaugeGreatlyFilledWhenAbilityActivated",
+  "name": "[Wylder] Art gauge greatly filled when ability is activated",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7032700": {
+  "iconId": 20297,
+  "slug": "duchessDefeatingEnemiesWhileArtActiveUpsAttack",
+  "name": "[Duchess] Defeating enemies while Art is active ups attack power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7032800": {
+  "iconId": 20296,
+  "slug": "recluseCollectingAffinityResidueActivatesTerraMagica",
+  "name": "[Recluse] Collecting affinity residue activates Terra Magica",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7032900": {
+  "iconId": 20297,
+  "slug": "recluseSufferBloodLossAndIncreaseAttackPower",
+  "name": "[Recluse] Suffer blood loss and increase attack power upon Art activation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7033200": {
+  "iconId": 20296,
+  "slug": "wylderAdditionalCharacterSkillUse",
+  "name": "[Wylder] +1 additional Character Skill use",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7033400": {
+  "iconId": 20206,
+  "slug": "guardianSuccessfulGuardsSendOutShockwaves",
+  "name": "[Guardian] Successful guards send out shockwaves while ability is active",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7034100": {
+  "iconId": 20297,
+  "slug": "recluseActivatingUltimateArtRaisesMaxHP",
+  "name": "[Recluse] Activating Ultimate Art raises Max HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7034400": {
+  "iconId": 20296,
+  "slug": "executorCharacterSkillBoostsAttackButDrainsHP",
+  "name": "[Executor] Character Skill Boosts Attack but Attacking Drains HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7034500": {
+  "iconId": 20296,
+  "slug": "executorUnlockingCursedSwordRestoresHP",
+  "name": "[Executor] While Character Skill is active, unlocking use of cursed sword restores HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7034600": {
+  "iconId": 20297,
+  "slug": "ironeyeArtChargeActivationAddsPoisonEffect",
+  "name": "[Ironeye] Art Charge Activation Adds Poison Effect",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7034700": {
+  "iconId": 20297,
+  "slug": "ironeyeBoostsThrustingCounterattacksAfterArt",
+  "name": "[Ironeye] Boosts thrusting counterattacks after executing Art",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7035100": {
+  "iconId": 20015,
+  "slug": "criticalHitBoostsStaminaRecoverySpeed",
+  "name": "Critical Hit Boosts Stamina Recovery Speed",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20015.png"
+ },
+ "7035400": {
+  "iconId": 20985,
+  "slug": "gestureCrossedLegsBuildsUpMadness",
+  "name": "Gesture Crossed Legs Builds Up Madness",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20985.png"
+ },
+ "7035410": {
+  "iconId": 20985,
+  "slug": "gestureCrossedLegsBuildsUpMadness",
+  "name": "Gesture Crossed Legs Builds Up Madness",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20985.png"
+ },
+ "7035500": {
+  "iconId": 20492,
+  "slug": "madnessContinuallyRecoversFP",
+  "name": "Madness Continually Recovers FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20492.png"
+ },
+ "7035510": {
+  "iconId": 20492,
+  "slug": "madnessContinuallyRecoversFP",
+  "name": "Madness Continually Recovers FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20492.png"
+ },
+ "7035700": {
+  "iconId": 20206,
+  "slug": "switchingWeaponsAddsAnAffinityAttack",
+  "name": "Switching Weapons Adds an Affinity Attack",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7035800": {
+  "iconId": 20206,
+  "slug": "boostsAttackPowerOfAddedAffinityAttacks",
+  "name": "Boosts Attack Power of Added Affinity Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7035900": {
+  "iconId": 20206,
+  "slug": "switchingWeaponsBoostsAttackPower",
+  "name": "Switching Weapons Boosts Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7036000": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponSuccessiveAttacks",
+  "name": "FP Restoration upon Successive Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7036100": {
+  "iconId": 20013,
+  "slug": "hpRecoveryFromSuccessfulGuarding",
+  "name": "HP Recovery from Successful Guarding",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7036200": {
+  "iconId": 20296,
+  "slug": "scholarPreventSlowingOfCharacterSkillProgress",
+  "name": "[Scholar] Prevent slowing of Character Skill Progress",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7036300": {
+  "iconId": 20296,
+  "slug": "scholarAlliesTargetedByCharacterSkillGainBoostedAttack",
+  "name": "[Scholar] Allies Targeted by Character Skill gain boosted attack",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7036400": {
+  "iconId": 20297,
+  "slug": "scholarContinuousDamageInflictedOnTargetsThreadedByUltimateArt",
+  "name": "[Scholar] Continuous damage inflicted on targets threaded by Ultimate Art",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7036500": {
+  "iconId": 20296,
+  "slug": "scholarEarnRunesForEachAdditionalSpecimenAcquiredWithCharacterSkill",
+  "name": "[Scholar] Earn runes for each additional specimen acquired with Character Skill",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7036800": {
+  "iconId": 20297,
+  "slug": "undertakerActivatingUltimateArtIncreasesAttackPower",
+  "name": "[Undertaker] Activating Ultimate Art increases attack power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7036900": {
+  "iconId": 20206,
+  "slug": "undertakerAttackPowerIncreasedByLandingTheFinalBlowOfAChainAttack",
+  "name": "[Undertaker] Attack power increased by landing the final blow of a chain attack",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7037000": {
+  "iconId": 20206,
+  "slug": "undertakerPhysicalAttacksBoostedWhileAssistEffectFromIncantationIsActiveForSelf",
+  "name": "[Undertaker] Physical attacks boosted while assist effect from incantation is active for self",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7037300": {
+  "iconId": 20297,
+  "slug": "undertakerContactWithAlliesRestoresTheirHpWhileUltimateArtIsActivated",
+  "name": "[Undertaker] Contact with allies restores their HP while Ultimate Art is activated",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7037600": {
+  "iconId": 20206,
+  "slug": "successiveAttacksBoostAttackPower",
+  "name": "Successive Attacks Boost Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7037700": {
+  "iconId": 20206,
+  "slug": "statusAilmentGaugesSlowlyIncreaseAttackPower",
+  "name": "Status Ailment Gauges Slowly Increase Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7037800": {
+  "iconId": 20208,
+  "slug": "occasionallyNullifyAttacksWhenDamageNegationsIsLowered",
+  "name": "Occasionally Nullify Attacks When Damage Negation is Lowered",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7040000": {
+  "iconId": 20206,
+  "slug": "improvedInitialStandardAttack",
+  "name": "Improved Initial Standard Attack",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7040100": {
+  "iconId": 20206,
+  "slug": "improvedGuardCounters",
+  "name": "Improved Guard Counters",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7040200": {
+  "iconId": 20206,
+  "slug": "improvedCriticalHits",
+  "name": "Improved Critical Hits",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7040201": {
+  "iconId": 20206,
+  "slug": "improvedCriticalHitsPlus1",
+  "name": "Improved Critical Hits +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7040300": {
+  "iconId": 20267,
+  "slug": "improvedThrowingPotDamage",
+  "name": "Improved Throwing Pot Damage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7040400": {
+  "iconId": 20267,
+  "slug": "improvedThrowingKnifeDamage",
+  "name": "Improved Throwing Knife Damage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7040500": {
+  "iconId": 20267,
+  "slug": "improvedGlintstoneAndGravityStoneDamage",
+  "name": "Improved Glintstone and Gravity Stone Damage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7043000": {
+  "iconId": 20206,
+  "slug": "improvedRoarAndBreathAttacks",
+  "name": "Improved Roar & Breath Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7043100": {
+  "iconId": 20267,
+  "slug": "improvedPerfumingArts",
+  "name": "Improved Perfuming Arts",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7043200": {
+  "iconId": 20207,
+  "slug": "improvedStonediggerSorcery",
+  "name": "Improved Stonedigger Sorcery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7043300": {
+  "iconId": 20207,
+  "slug": "improvedCarianSwordSorcery",
+  "name": "Improved Carian Sword Sorcery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7043400": {
+  "iconId": 20207,
+  "slug": "improvedGlintbladeSorcery",
+  "name": "Improved Glintblade Sorcery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7043500": {
+  "iconId": 20207,
+  "slug": "improvedInvisibilitySorcery",
+  "name": "Improved Invisibility Sorcery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7043600": {
+  "iconId": 20207,
+  "slug": "improvedCrystalianSorcery",
+  "name": "Improved Crystalian Sorcery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7043700": {
+  "iconId": 20207,
+  "slug": "improvedGravitySorcery",
+  "name": "Improved Gravity Sorcery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7043800": {
+  "iconId": 20207,
+  "slug": "improvedThornSorcery",
+  "name": "Improved Thorn Sorcery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7044000": {
+  "iconId": 20207,
+  "slug": "improvedFundamentalistIncantations",
+  "name": "Improved Fundamentalist Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7044100": {
+  "iconId": 20207,
+  "slug": "improvedDragonCultIncantations",
+  "name": "Improved Dragon Cult Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7044200": {
+  "iconId": 20207,
+  "slug": "improvedGiantsFlameIncantations",
+  "name": "Improved Giants' Flame Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7044300": {
+  "iconId": 20207,
+  "slug": "improvedGodslayerIncantations",
+  "name": "Improved Godslayer Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7044400": {
+  "iconId": 20207,
+  "slug": "improvedBestialIncantations",
+  "name": "Improved Bestial Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7044500": {
+  "iconId": 20207,
+  "slug": "improvedFrenziedFlameIncantations",
+  "name": "Improved Frenzied Flame Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7044600": {
+  "iconId": 20207,
+  "slug": "improvedDragonCommunionIncantations",
+  "name": "Improved Dragon Communion Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7050000": {
+  "iconId": 20293,
+  "slug": "raisedStaminaRecoveryForNearbyAlliesButNotForSelf",
+  "name": "Raised stamina recovery for nearby allies, but not for self",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "7050100": {
+  "iconId": 20267,
+  "slug": "itemsConferEffectToAllNearbyAllies",
+  "name": "Items confer effect to all nearby allies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7060000": {
+  "iconId": 20206,
+  "slug": "attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated",
+  "name": "Attack power permanently increased for each evergaol prisoner defeated",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7060100": {
+  "iconId": 20292,
+  "slug": "maxFpPermanentlyIncreasedAfterReleasingSorcerersRiseMechanism",
+  "name": "Max FP permanently increased after releasing Sorcerer's Rise mechanism",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "7060200": {
+  "iconId": 20206,
+  "slug": "attackPowerUpAfterDefeatingANightInvader",
+  "name": "Attack power up after defeating a Night Invader",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7070000": {
+  "iconId": 20267,
+  "slug": "treasureMarkedUponMap",
+  "name": "Treasure marked upon map",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7080000": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusDaggersEquipped",
+  "name": "Improved Attack Power with 3+ Daggers Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080100": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusStraightSwordsEquipped",
+  "name": "Improved Attack Power with 3+ Straight Swords Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080200": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusGreatswordsEquipped",
+  "name": "Improved Attack Power with 3+ Greatswords Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080300": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusColossalSwordsEquipped",
+  "name": "Improved Attack Power with 3+ Colossal Swords Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080400": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusCurvedSwordsEquipped",
+  "name": "Improved Attack Power with 3+ Curved Swords Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080500": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusCurvedGreatswordsEquipped",
+  "name": "Improved Attack Power with 3+ Curved Greatswords Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080600": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusKatanaEquipped",
+  "name": "Improved Attack Power with 3+ Katana Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080700": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusTwinbladesEquipped",
+  "name": "Improved Attack Power with 3+ Twinblades Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080800": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusThrustingSwordsEquipped",
+  "name": "Improved Attack Power with 3+ Thrusting Swords Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7080900": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusHeavyThrustingSwordsEquipped",
+  "name": "Improved Attack Power with 3+ Heavy Thrusting Swords Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081000": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusAxesEquipped",
+  "name": "Improved Attack Power with 3+ Axes Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081100": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusGreataxesEquipped",
+  "name": "Improved Attack Power with 3+ Greataxes Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081200": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusHammersEquipped",
+  "name": "Improved Attack Power with 3+ Hammers Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081300": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusGreatHammersEquipped",
+  "name": "Improved Attack Power with 3+ Great Hammers Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081400": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusFlailsEquipped",
+  "name": "Improved Attack Power with 3+ Flails Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081500": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusSpearsEquipped",
+  "name": "Improved Attack Power with 3+ Spears Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081700": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusGreatSpearsEquipped",
+  "name": "Improved Attack Power with 3+ Great Spears Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081800": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusHalberdsEquipped",
+  "name": "Improved Attack Power with 3+ Halberds Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7081900": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusReapersEquipped",
+  "name": "Improved Attack Power with 3+ Reapers Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7082000": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusFistsEquipped",
+  "name": "Improved Attack Power with 3+ Fists Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7082100": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusClawsEquipped",
+  "name": "Improved Attack Power with 3+ Claws Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7082200": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusWhipsEquipped",
+  "name": "Improved Attack Power with 3+ Whips Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7082300": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusColossalWeaponsEquipped",
+  "name": "Improved Attack Power with 3+ Colossal Weapons Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7082400": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWith3PlusBowsEquipped",
+  "name": "Improved Attack Power with 3+ Bows Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7082500": {
+  "iconId": 20292,
+  "slug": "maxFpUpWith3PlusStavesEquipped",
+  "name": "Max FP Up with 3+ Staves Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "7082600": {
+  "iconId": 20292,
+  "slug": "maxFpUpWith3PlusSacredSealsEquipped",
+  "name": "Max FP Up with 3+ Sacred Seals Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "7082700": {
+  "iconId": 20291,
+  "slug": "maxHpUpWith3PlusSmallShieldsEquipped",
+  "name": "Max HP Up with 3+ Small Shields Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7082800": {
+  "iconId": 20291,
+  "slug": "maxHpUpWith3PlusMediumShieldsEquipped",
+  "name": "Max HP Up with 3+ Medium Shields Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7082900": {
+  "iconId": 20291,
+  "slug": "maxHpUpWith3PlusGreatshieldsEquipped",
+  "name": "Max HP Up with 3+ Greatshields Equipped",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7090000": {
+  "iconId": 20297,
+  "slug": "defeatingEnemiesFillsMoreOfTheArtGauge",
+  "name": "Defeating enemies fills more of the Art gauge",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7090100": {
+  "iconId": 20013,
+  "slug": "defeatingEnemiesRestoresHPForAlliesButNotForSelf",
+  "name": "Defeating enemies restores HP for allies but not for self",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7090300": {
+  "iconId": 20297,
+  "slug": "defeatingEnemiesNearTotemStelaRestoresHP",
+  "name": "Defeating enemies near Totem Stela restores HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7100100": {
+  "iconId": 20293,
+  "slug": "staminaRecoveryUponLandingAttacks",
+  "name": "Stamina Recovery upon Landing Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "7100110": {
+  "iconId": 20293,
+  "slug": "staminaRecoveryUponLandingAttacksPlus1",
+  "name": "Stamina Recovery upon Landing Attacks +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "7110000": {
+  "iconId": 20267,
+  "slug": "increasedRuneAcquisitionForSelfAndAllies",
+  "name": "Increased rune acquisition for self and allies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7120000": {
+  "iconId": 20206,
+  "slug": "startingArmamentDealsMagicDamage",
+  "name": "Starting armament deals magic damage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7120100": {
+  "iconId": 20206,
+  "slug": "startingArmamentDealsFireDamage",
+  "name": "Starting armament deals fire damage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7120200": {
+  "iconId": 20206,
+  "slug": "startingArmamentDealsLightningDamage",
+  "name": "Starting armament deals lightning damage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7120300": {
+  "iconId": 20206,
+  "slug": "startingArmamentDealsHolyDamage",
+  "name": "Starting armament deals holy damage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7120400": {
+  "iconId": 20206,
+  "slug": "startingArmamentInflictsFrost",
+  "name": "Starting armament inflicts frost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7120500": {
+  "iconId": 20206,
+  "slug": "startingArmamentInflictsPoison",
+  "name": "Starting armament inflicts poison",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7120600": {
+  "iconId": 20206,
+  "slug": "startingArmamentInflictsBloodLoss",
+  "name": "Starting armament inflicts blood loss",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7120900": {
+  "iconId": 20267,
+  "slug": "stoneswordKeyInPossessionAtStartOfExpedition",
+  "name": "Stonesword Key in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121000": {
+  "iconId": 20267,
+  "slug": "smallPouchInPossessionAtStartOfExpedition",
+  "name": "Small Pouch in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121001": {
+  "iconId": 20267,
+  "slug": "smallPouchInPossessionAtStartOfExpedition",
+  "name": "Small Pouch in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121100": {
+  "iconId": 20267,
+  "slug": "firePotsInPossessionAtStartOfExpedition",
+  "name": "Fire Pots in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121200": {
+  "iconId": 20267,
+  "slug": "magicPotsInPossessionAtStartOfExpedition",
+  "name": "Magic Pots in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121300": {
+  "iconId": 20267,
+  "slug": "lightningPotsInPossessionAtStartOfExpedition",
+  "name": "Lightning Pots in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121400": {
+  "iconId": 20267,
+  "slug": "holyWaterPotsInPossessionAtStartOfExpedition",
+  "name": "Holy Water Pots in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121500": {
+  "iconId": 20267,
+  "slug": "poisonboneDartsInPossessionAtStartOfExpedition",
+  "name": "Poisonbone Darts in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121600": {
+  "iconId": 20267,
+  "slug": "crystalDartsInPossessionAtStartOfExpedition",
+  "name": "Crystal Darts in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121700": {
+  "iconId": 20267,
+  "slug": "throwingDaggersInPossessionAtStartOfExpedition",
+  "name": "Throwing Daggers in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121800": {
+  "iconId": 20267,
+  "slug": "glintstoneScrapsInPossessionAtStartOfExpedition",
+  "name": "Glintstone Scraps in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7121900": {
+  "iconId": 20267,
+  "slug": "gravityStoneChunksInPossessionAtStartOfExpedition",
+  "name": "Gravity Stone Chunks in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7122000": {
+  "iconId": 20267,
+  "slug": "bewitchingBranchesInPossessionAtStartOfExpedition",
+  "name": "Bewitching Branches in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7122100": {
+  "iconId": 20267,
+  "slug": "wraithCallingBellInPossessionAtStartOfExpedition",
+  "name": "Wraith Calling Bell in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7122200": {
+  "iconId": 20267,
+  "slug": "fireGreaseInPossessionAtStartOfExpedition",
+  "name": "Fire Grease in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7122300": {
+  "iconId": 20267,
+  "slug": "magicGreaseInPossessionAtStartOfExpedition",
+  "name": "Magic Grease in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7122400": {
+  "iconId": 20267,
+  "slug": "lightningGreaseInPossessionAtStartOfExpedition",
+  "name": "Lightning Grease in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7122500": {
+  "iconId": 20267,
+  "slug": "holyGreaseInPossessionAtStartOfExpedition",
+  "name": "Holy Grease in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7122600": {
+  "iconId": 20267,
+  "slug": "shieldGreaseInPossessionAtStartOfExpedition",
+  "name": "Shield Grease in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7122700": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToGlintbladePhalanxAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Glintblade Phalanx at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7122800": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToGravitasAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Gravitas at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7122900": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToFlamingStrikeAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Flaming Strike at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123000": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToEruptionAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Eruption at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123100": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToThunderboltAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Thunderbolt at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123200": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToLightningSlashAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Lightning Slash at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123300": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToSacredBladeAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Sacred Blade at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123400": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToPrayerfulStrikeAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Prayerful Strike at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123500": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToPoisonousMistAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Poisonous Mist at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123600": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToPoisonMothFlightAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Poison Moth Flight at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123700": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToBloodBladeAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Blood Blade at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123800": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToSeppukuAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Seppuku at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7123900": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToChillingMistAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Chilling Mist at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7124000": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToHoarfrostStompAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Hoarfrost Stomp at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7124100": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToWhiteShadowsLureAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to White Shadow's Lure at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7124300": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToEndureAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Endure at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7124400": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToQuickstepAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Quickstep at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7124500": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToStormStompAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Storm Stomp at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7124600": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToDeterminationAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Determination at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7124700": {
+  "iconId": 20295,
+  "slug": "changesCompatibleArmamentsSkillToRainOfArrowsAtStartOfExpedition",
+  "name": "Changes compatible armament's skill to Rain of Arrows at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "7126000": {
+  "iconId": 20267,
+  "slug": "starlightShardsInPossessionAtStartOfExpedition",
+  "name": "Starlight Shards in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7126001": {
+  "iconId": 20267,
+  "slug": "starlightShardsInPossessionAtStartOfExpedition",
+  "name": "Starlight Shards in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7126002": {
+  "iconId": 20267,
+  "slug": "starlightShardsInPossessionAtStartOfExpedition",
+  "name": "Starlight Shards in possession at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7150000": {
+  "iconId": 20206,
+  "slug": "guardCounterIsGivenABoostBasedOnCurrentHP",
+  "name": "Guard counter is given a boost based on current HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7160000": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponThrustingCounterattack",
+  "name": "HP Restoration upon Thrusting Counterattack",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7170100": {
+  "iconId": 20206,
+  "slug": "attacksInflictRotWhenDamageIsTaken",
+  "name": "Attacks Inflict Rot when Damage is Taken",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7220000": {
+  "iconId": 20296,
+  "slug": "revenantPowerUpWhileFightingAlongsideFamily",
+  "name": "[Revenant] Power up while fighting alongside family",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7230000": {
+  "iconId": 20267,
+  "slug": "runeDiscountForShopPurchasesWhileOnExpedition",
+  "name": "Rune discount for shop purchases while on expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7230001": {
+  "iconId": 20267,
+  "slug": "hugeRuneDiscountForShopPurchasesWhileOnExpedition",
+  "name": "Huge rune discount for shop purchases while on expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "7240000": {
+  "iconId": 20208,
+  "slug": "improvedPoiseDamageNegationWhenKnockedBackByDamage",
+  "name": "Improved Poise & Damage Negation When Knocked Back by Damage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "7260000": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingPoisonAfflictedEnemy",
+  "name": "Attack power up when facing poison-afflicted enemy",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7260300": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingScarletRotAfflictedEnemy",
+  "name": "Attack power up when facing scarlet rot-afflicted enemy",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7260400": {
+  "iconId": 20206,
+  "slug": "attackPowerUpWhenFacingFrostbiteAfflictedEnemy",
+  "name": "Attack power up when facing frostbite-afflicted enemy",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7260700": {
+  "iconId": 20022,
+  "slug": "nearbyFrostbiteConcealsSelf",
+  "name": "Nearby Frostbite Conceals Self",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20022.png"
+ },
+ "7260800": {
+  "iconId": 20206,
+  "slug": "poisonAndRotInVicinityIncreasesAttackPower",
+  "name": "Poison & Rot in Vicinity Increases Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7260900": {
+  "iconId": 20291,
+  "slug": "rotInVicinityCausesContinuousHpRecovery",
+  "name": "Rot in Vicinity Causes Continuous HP Recovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "7270100": {
+  "iconId": 20296,
+  "slug": "ironeyeAdditionalCharacterSkillUse",
+  "name": "[Ironeye] +1 additional Character Skill use",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7280000": {
+  "iconId": 20296,
+  "slug": "ironeyeExtendsDurationOfWeakPoint",
+  "name": "[Ironeye] Extends duration of weak point",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7290000": {
+  "iconId": 20296,
+  "slug": "duchessImprovedCharacterSkillAttackPower",
+  "name": "[Duchess] Improved Character Skill Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20296.png"
+ },
+ "7310000": {
+  "iconId": 20297,
+  "slug": "raiderDurationOfUltimateArtExtended",
+  "name": "[Raider] Duration of Ultimate Art extended",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20297.png"
+ },
+ "7330000": {
+  "iconId": 20206,
+  "slug": "improvedDaggerAttackPower",
+  "name": "Improved Dagger Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330100": {
+  "iconId": 20206,
+  "slug": "improvedStraightSwordAttackPower",
+  "name": "Improved Straight Sword Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330200": {
+  "iconId": 20206,
+  "slug": "improvedGreatswordAttackPower",
+  "name": "Improved Greatsword Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330300": {
+  "iconId": 20206,
+  "slug": "improvedColossalSwordAttackPower",
+  "name": "Improved Colossal Sword Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330400": {
+  "iconId": 20206,
+  "slug": "improvedCurvedSwordAttackPower",
+  "name": "Improved Curved Sword Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330500": {
+  "iconId": 20206,
+  "slug": "improvedCurvedGreatswordAttackPower",
+  "name": "Improved Curved Greatsword Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330600": {
+  "iconId": 20206,
+  "slug": "improvedKatanaAttackPower",
+  "name": "Improved Katana Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330700": {
+  "iconId": 20206,
+  "slug": "improvedTwinbladeAttackPower",
+  "name": "Improved Twinblade Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330800": {
+  "iconId": 20206,
+  "slug": "improvedThrustingSwordAttackPower",
+  "name": "Improved Thrusting Sword Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7330900": {
+  "iconId": 20206,
+  "slug": "improvedHeavyThrustingSwordAttackPower",
+  "name": "Improved Heavy Thrusting Sword Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331000": {
+  "iconId": 20206,
+  "slug": "improvedAxeAttackPower",
+  "name": "Improved Axe Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331100": {
+  "iconId": 20206,
+  "slug": "improvedGreataxeAttackPower",
+  "name": "Improved Greataxe Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331200": {
+  "iconId": 20206,
+  "slug": "improvedHammerAttackPower",
+  "name": "Improved Hammer Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331300": {
+  "iconId": 20206,
+  "slug": "improvedGreatHammerAttackPower",
+  "name": "Improved Great Hammer Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331400": {
+  "iconId": 20206,
+  "slug": "improvedFlailAttackPower",
+  "name": "Improved Flail Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331500": {
+  "iconId": 20206,
+  "slug": "improvedSpearAttackPower",
+  "name": "Improved Spear Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331700": {
+  "iconId": 20206,
+  "slug": "improvedGreatSpearAttackPower",
+  "name": "Improved Great Spear Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331800": {
+  "iconId": 20206,
+  "slug": "improvedHalberdAttackPower",
+  "name": "Improved Halberd Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7331900": {
+  "iconId": 20206,
+  "slug": "improvedReaperAttackPower",
+  "name": "Improved Reaper Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7332000": {
+  "iconId": 20206,
+  "slug": "improvedFistAttackPower",
+  "name": "Improved Fist Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7332100": {
+  "iconId": 20206,
+  "slug": "improvedClawAttackPower",
+  "name": "Improved Claw Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7332200": {
+  "iconId": 20206,
+  "slug": "improvedWhipAttackPower",
+  "name": "Improved Whip Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7332300": {
+  "iconId": 20206,
+  "slug": "improvedColossalWeaponAttackPower",
+  "name": "Improved Colossal Weapon Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7332400": {
+  "iconId": 20206,
+  "slug": "improvedBowAttackPower",
+  "name": "Improved Bow Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "7340000": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponDaggerAttacks",
+  "name": "HP Restoration upon Dagger Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340100": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponStraightSwordAttacks",
+  "name": "HP Restoration upon Straight Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340200": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponGreatswordAttacks",
+  "name": "HP Restoration upon Greatsword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340300": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponColossalSwordAttacks",
+  "name": "HP Restoration upon Colossal Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340400": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponCurvedSwordAttacks",
+  "name": "HP Restoration upon Curved Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340500": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponCurvedGreatswordAttacks",
+  "name": "HP Restoration upon Curved Greatsword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340600": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponKatanaAttacks",
+  "name": "HP Restoration upon Katana Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340700": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponTwinbladeAttacks",
+  "name": "HP Restoration upon Twinblade Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340800": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponThrustingSwordAttacks",
+  "name": "HP Restoration upon Thrusting Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7340900": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponHeavyThrustingSwordAttacks",
+  "name": "HP Restoration upon Heavy Thrusting Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341000": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponAxeAttacks",
+  "name": "HP Restoration upon Axe Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341100": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponGreataxeAttacks",
+  "name": "HP Restoration upon Greataxe Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341200": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponHammerAttacks",
+  "name": "HP Restoration upon Hammer Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341300": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponGreatHammerAttacks",
+  "name": "HP Restoration upon Great Hammer Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341400": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponFlailAttacks",
+  "name": "HP Restoration upon Flail Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341500": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponSpearAttacks",
+  "name": "HP Restoration upon Spear Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341700": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponGreatSpearAttacks",
+  "name": "HP Restoration upon Great Spear Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341800": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponHalberdAttacks",
+  "name": "HP Restoration upon Halberd Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7341900": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponReaperAttacks",
+  "name": "HP Restoration upon Reaper Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7342000": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponFistAttacks",
+  "name": "HP Restoration upon Fist Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7342100": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponClawAttacks",
+  "name": "HP Restoration upon Claw Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7342200": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponWhipAttacks",
+  "name": "HP Restoration upon Whip Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7342300": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponColossalWeaponAttacks",
+  "name": "HP Restoration upon Colossal Weapon Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7342400": {
+  "iconId": 20013,
+  "slug": "hpRestorationUponBowAttacks",
+  "name": "HP Restoration upon Bow Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "7350000": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponDaggerAttacks",
+  "name": "FP Restoration upon Dagger Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350100": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponStraightSwordAttacks",
+  "name": "FP Restoration upon Straight Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350200": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponGreatswordAttacks",
+  "name": "FP Restoration upon Greatsword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350300": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponColossalSwordAttacks",
+  "name": "FP Restoration upon Colossal Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350400": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponCurvedSwordAttacks",
+  "name": "FP Restoration upon Curved Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350500": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponCurvedGreatswordAttacks",
+  "name": "FP Restoration upon Curved Greatsword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350600": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponKatanaAttacks",
+  "name": "FP Restoration upon Katana Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350700": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponTwinbladeAttacks",
+  "name": "FP Restoration upon Twinblade Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350800": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponThrustingSwordAttacks",
+  "name": "FP Restoration upon Thrusting Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7350900": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponHeavyThrustingSwordAttacks",
+  "name": "FP Restoration upon Heavy Thrusting Sword Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351000": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponAxeAttacks",
+  "name": "FP Restoration upon Axe Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351100": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponGreataxeAttacks",
+  "name": "FP Restoration upon Greataxe Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351200": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponHammerAttacks",
+  "name": "FP Restoration upon Hammer Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351300": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponGreatHammerAttacks",
+  "name": "FP Restoration upon Great Hammer Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351400": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponFlailAttacks",
+  "name": "FP Restoration upon Flail Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351500": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponSpearAttacks",
+  "name": "FP Restoration upon Spear Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351700": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponGreatSpearAttacks",
+  "name": "FP Restoration upon Great Spear Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351800": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponHalberdAttacks",
+  "name": "FP Restoration upon Halberd Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7351900": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponReaperAttacks",
+  "name": "FP Restoration upon Reaper Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7352000": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponFistAttacks",
+  "name": "FP Restoration upon Fist Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7352100": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponClawAttacks",
+  "name": "FP Restoration upon Claw Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7352200": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponWhipAttacks",
+  "name": "FP Restoration upon Whip Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7352300": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponColossalWeaponAttacks",
+  "name": "FP Restoration upon Colossal Weapon Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7352400": {
+  "iconId": 20014,
+  "slug": "fpRestorationUponBowAttacks",
+  "name": "FP Restoration upon Bow Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "7360600": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsSorceryToMagicGlintbladeAtStartOfExpedition",
+  "name": "Changes compatible armament's sorcery to Magic Glintblade at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7360900": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsSorceryToCarianGreatswordAtStartOfExpedition",
+  "name": "Changes compatible armament's sorcery to Carian Greatsword at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7361200": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsSorceryToNightShardAtStartOfExpedition",
+  "name": "Changes compatible armament's sorcery to Night Shard at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7361300": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsSorceryToMagmaShotAtStartOfExpedition",
+  "name": "Changes compatible armament's sorcery to Magma Shot at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7362100": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsSorceryToBriarsOfPunishmentAtStartOfExpedition",
+  "name": "Changes compatible armament's sorcery to Briars of Punishment at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7370300": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsIncantationToWrathOfGoldAtStartOfExpedition",
+  "name": "Changes compatible armament's incantation to Wrath of Gold at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7370400": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsIncantationToLightningSpearAtStartOfExpedition",
+  "name": "Changes compatible armament's incantation to Lightning Spear at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7370600": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsIncantationToOFlameAtStartOfExpedition",
+  "name": "Changes compatible armament's incantation to O, Flame! at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7370900": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsIncantationToBeastClawAtStartOfExpedition",
+  "name": "Changes compatible armament's incantation to Beast Claw at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "7371500": {
+  "iconId": 20207,
+  "slug": "changesCompatibleArmamentsIncantationToDragonfireAtStartOfExpedition",
+  "name": "Changes compatible armament's incantation to Dragonfire at start of expedition",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8000000": {
+  "iconId": 22291,
+  "slug": "increasedMaximumHP",
+  "name": "Increased Maximum HP",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8000001": {
+  "iconId": 22291,
+  "slug": "increasedMaximumHP",
+  "name": "Increased Maximum HP",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8010000": {
+  "iconId": 22292,
+  "slug": "increasedMaximumFP",
+  "name": "Increased Maximum FP",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8010001": {
+  "iconId": 22292,
+  "slug": "raisesMaximumFpPlus1",
+  "name": "Raises maximum FP +1",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8010100": {
+  "iconId": 22292,
+  "slug": "reducedFPConsumption",
+  "name": "Reduced FP Consumption",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8010101": {
+  "iconId": 22292,
+  "slug": "reducedFPConsumption",
+  "name": "Reduced FP Consumption",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8020000": {
+  "iconId": 22293,
+  "slug": "increasedMaximumStamina",
+  "name": "Increased Maximum Stamina",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8020001": {
+  "iconId": 22293,
+  "slug": "increasedMaximumStamina",
+  "name": "Increased Maximum Stamina",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8020200": {
+  "iconId": 22293,
+  "slug": "improvedStaminaRecovery",
+  "name": "Improved Stamina Recovery",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8020201": {
+  "iconId": 22293,
+  "slug": "improvedStaminaRecoveryPlus1",
+  "name": "Improved stamina recovery +1",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8100000": {
+  "iconId": 22206,
+  "slug": "improvedPhysicalAttackPower",
+  "name": "Improved Physical Attack Power",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8100001": {
+  "iconId": 22206,
+  "slug": "raisesPhysicalAttackPowerPlus1",
+  "name": "Raises physical attack power +1",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8100100": {
+  "iconId": 20206,
+  "slug": "improvedMagicAttackPower",
+  "name": "Improved Magic Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8100101": {
+  "iconId": 20206,
+  "slug": "improvedMagicAttackPower",
+  "name": "Improved Magic Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8100200": {
+  "iconId": 20206,
+  "slug": "improvedFireAttackPower",
+  "name": "Improved Fire Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8100201": {
+  "iconId": 20206,
+  "slug": "improvedFireAttackPower",
+  "name": "Improved Fire Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8100300": {
+  "iconId": 20206,
+  "slug": "improvedLightningAttackPower",
+  "name": "Improved Lightning Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8100301": {
+  "iconId": 20206,
+  "slug": "improvedLightningAttackPower",
+  "name": "Improved Lightning Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8100400": {
+  "iconId": 20206,
+  "slug": "improvedHolyAttackPower",
+  "name": "Improved Holy Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8100401": {
+  "iconId": 20206,
+  "slug": "improvedHolyAttackPower",
+  "name": "Improved Holy Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8110000": {
+  "iconId": 20980,
+  "slug": "attacksInflictPoison",
+  "name": "Attacks Inflict Poison",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20980.png"
+ },
+ "8110100": {
+  "iconId": 20982,
+  "slug": "attacksInflictBloodLoss",
+  "name": "Attacks Inflict Blood Loss",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20982.png"
+ },
+ "8110200": {
+  "iconId": 20984,
+  "slug": "attacksInflictSleep",
+  "name": "Attacks Inflict Sleep",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20984.png"
+ },
+ "8110400": {
+  "iconId": 20981,
+  "slug": "attacksInflictRot",
+  "name": "Attacks Inflict Rot",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20981.png"
+ },
+ "8110500": {
+  "iconId": 20983,
+  "slug": "attacksInflictFrost",
+  "name": "Attacks Inflict Frost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20983.png"
+ },
+ "8110700": {
+  "iconId": 20504,
+  "slug": "addFireToWeapon",
+  "name": "Add Fire to Weapon",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8110800": {
+  "iconId": 20505,
+  "slug": "addMagicToWeapon",
+  "name": "Add Magic to Weapon",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8110900": {
+  "iconId": 20506,
+  "slug": "addLightningToWeapon",
+  "name": "Add Lightning to Weapon",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8111000": {
+  "iconId": 20507,
+  "slug": "addHolyToWeapon",
+  "name": "Add Holy to Weapon",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8120000": {
+  "iconId": 22206,
+  "slug": "improvedStanceBreaking",
+  "name": "Improved Stance-Breaking",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8120001": {
+  "iconId": 22206,
+  "slug": "improvedStanceBreaking",
+  "name": "Improved Stance-Breaking",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8130000": {
+  "iconId": 20206,
+  "slug": "improvedCriticalHits",
+  "name": "Improved Critical Hits",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8130001": {
+  "iconId": 20206,
+  "slug": "improvedCriticalHits",
+  "name": "Improved Critical Hits",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8130002": {
+  "iconId": 20206,
+  "slug": "improvedCriticalHits",
+  "name": "Improved Critical Hits",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8140000": {
+  "iconId": 20206,
+  "slug": "improvedGuardBreaking",
+  "name": "Improved Guard Breaking",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8140001": {
+  "iconId": 20206,
+  "slug": "improvedGuardBreaking",
+  "name": "Improved Guard Breaking",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8140002": {
+  "iconId": 20206,
+  "slug": "improvedGuardBreaking",
+  "name": "Improved Guard Breaking",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8200000": {
+  "iconId": 22208,
+  "slug": "improvedPhysicalDamageNegation",
+  "name": "Improved Physical Damage Negation",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8200001": {
+  "iconId": 22208,
+  "slug": "raisesPhysicalDamageNegationPlus1",
+  "name": "Raises physical damage negation +1",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8200100": {
+  "iconId": 20208,
+  "slug": "improvedMagicDamageNegation",
+  "name": "Improved Magic Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200101": {
+  "iconId": 20208,
+  "slug": "improvedMagicDamageNegation",
+  "name": "Improved Magic Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200102": {
+  "iconId": 20208,
+  "slug": "improvedMagicDamageNegation",
+  "name": "Improved Magic Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200200": {
+  "iconId": 20208,
+  "slug": "improvedFireDamageNegation",
+  "name": "Improved Fire Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200201": {
+  "iconId": 20208,
+  "slug": "improvedFireDamageNegation",
+  "name": "Improved Fire Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200202": {
+  "iconId": 20208,
+  "slug": "improvedFireDamageNegation",
+  "name": "Improved Fire Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200300": {
+  "iconId": 20208,
+  "slug": "improvedLightningDamageNegation",
+  "name": "Improved Lightning Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200301": {
+  "iconId": 20208,
+  "slug": "improvedLightningDamageNegation",
+  "name": "Improved Lightning Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200302": {
+  "iconId": 20208,
+  "slug": "improvedLightningDamageNegation",
+  "name": "Improved Lightning Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200400": {
+  "iconId": 20208,
+  "slug": "improvedHolyDamageNegation",
+  "name": "Improved Holy Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200401": {
+  "iconId": 20208,
+  "slug": "improvedHolyDamageNegation",
+  "name": "Improved Holy Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200402": {
+  "iconId": 20208,
+  "slug": "improvedHolyDamageNegation",
+  "name": "Improved Holy Damage Negation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8200500": {
+  "iconId": 22208,
+  "slug": "improvedNonPhysicalDamageNegation",
+  "name": "Improved Non-Physical Damage Negation",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8200501": {
+  "iconId": 22208,
+  "slug": "raisesNonPhysicalDamageNegationPlus1",
+  "name": "Raises non-physical damage negation +1",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210000": {
+  "iconId": 20600,
+  "slug": "improvedPoisonResistance",
+  "name": "Improved Poison Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210001": {
+  "iconId": 20600,
+  "slug": "improvedPoisonResistance",
+  "name": "Improved Poison Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210002": {
+  "iconId": 20600,
+  "slug": "improvedPoisonResistance",
+  "name": "Improved Poison Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210100": {
+  "iconId": 20620,
+  "slug": "improvedBloodLossResistance",
+  "name": "Improved Blood Loss Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210101": {
+  "iconId": 20620,
+  "slug": "improvedBloodLossResistance",
+  "name": "Improved Blood Loss Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210102": {
+  "iconId": 20620,
+  "slug": "improvedBloodLossResistance",
+  "name": "Improved Blood Loss Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210200": {
+  "iconId": 20650,
+  "slug": "improvedSleepResistance",
+  "name": "Improved Sleep Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210201": {
+  "iconId": 20650,
+  "slug": "improvedSleepResistance",
+  "name": "Improved Sleep Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210202": {
+  "iconId": 20650,
+  "slug": "improvedSleepResistance",
+  "name": "Improved Sleep Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210300": {
+  "iconId": 20630,
+  "slug": "improvedDeathBlightResistance",
+  "name": "Improved Death Blight Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210301": {
+  "iconId": 20630,
+  "slug": "improvedDeathBlightResistance",
+  "name": "Improved Death Blight Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210302": {
+  "iconId": 20630,
+  "slug": "improvedDeathBlightResistance",
+  "name": "Improved Death Blight Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210400": {
+  "iconId": 20610,
+  "slug": "improvedRotResistance",
+  "name": "Improved Rot Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210401": {
+  "iconId": 20610,
+  "slug": "improvedRotResistance",
+  "name": "Improved Rot Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210402": {
+  "iconId": 20610,
+  "slug": "improvedRotResistance",
+  "name": "Improved Rot Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210500": {
+  "iconId": 20640,
+  "slug": "improvedFrostResistance",
+  "name": "Improved Frost Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210501": {
+  "iconId": 20640,
+  "slug": "improvedFrostResistance",
+  "name": "Improved Frost Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210502": {
+  "iconId": 20640,
+  "slug": "improvedFrostResistance",
+  "name": "Improved Frost Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210600": {
+  "iconId": 20660,
+  "slug": "improvedMadnessResistance",
+  "name": "Improved Madness Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210601": {
+  "iconId": 20660,
+  "slug": "improvedMadnessResistance",
+  "name": "Improved Madness Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210602": {
+  "iconId": 20660,
+  "slug": "improvedMadnessResistance",
+  "name": "Improved Madness Resistance",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210700": {
+  "iconId": 22208,
+  "slug": "raisesResistanceToAllAilments",
+  "name": "Raises resistance to all ailments",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8210701": {
+  "iconId": 22208,
+  "slug": "allResistanceUp",
+  "name": "All Resistance Up",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8220000": {
+  "iconId": 20208,
+  "slug": "improvedGuardingAbility",
+  "name": "Improved Guarding Ability",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8220001": {
+  "iconId": 20208,
+  "slug": "improvedGuardingAbilityPlus1",
+  "name": "Improved Guarding Ability +1",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8220002": {
+  "iconId": 20208,
+  "slug": "improvedGuardingAbilityPlus2",
+  "name": "Improved Guarding Ability +2",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8230000": {
+  "iconId": 22208,
+  "slug": "improvedPoise",
+  "name": "Improved Poise",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8230001": {
+  "iconId": 22208,
+  "slug": "improvedPoise",
+  "name": "Improved Poise",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8300000": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWhenTwoHanding",
+  "name": "Improved Attack Power when Two-Handing",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8300001": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWhenTwoHanding",
+  "name": "Improved Attack Power when Two-Handing",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8300002": {
+  "iconId": 20206,
+  "slug": "improvedAttackPowerWhenTwoHanding",
+  "name": "Improved Attack Power when Two-Handing",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8310000": {
+  "iconId": 20206,
+  "slug": "attackUpWhenWieldingTwoArmaments",
+  "name": "Attack Up when Wielding Two Armaments",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8310001": {
+  "iconId": 20206,
+  "slug": "attackUpWhenWieldingTwoArmaments",
+  "name": "Attack Up when Wielding Two Armaments",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8310002": {
+  "iconId": 20206,
+  "slug": "attackUpWhenWieldingTwoArmaments",
+  "name": "Attack Up when Wielding Two Armaments",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8320000": {
+  "iconId": 20006,
+  "slug": "improvedChainAttackFinishers",
+  "name": "Improved Chain Attack Finishers",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320001": {
+  "iconId": 20006,
+  "slug": "improvedChainAttackFinishers",
+  "name": "Improved Chain Attack Finishers",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320002": {
+  "iconId": 20006,
+  "slug": "improvedChainAttackFinishers",
+  "name": "Improved Chain Attack Finishers",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320100": {
+  "iconId": 20006,
+  "slug": "improvedChargeAttacks",
+  "name": "Improved Charge Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320101": {
+  "iconId": 20006,
+  "slug": "improvedChargeAttacks",
+  "name": "Improved Charge Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320102": {
+  "iconId": 20006,
+  "slug": "improvedChargeAttacks",
+  "name": "Improved Charge Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320300": {
+  "iconId": 20006,
+  "slug": "improvedJumpAttacks",
+  "name": "Improved Jump Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320301": {
+  "iconId": 20006,
+  "slug": "improvedJumpAttacks",
+  "name": "Improved Jump Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320302": {
+  "iconId": 20006,
+  "slug": "improvedJumpAttacks",
+  "name": "Improved Jump Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8320400": {
+  "iconId": 20008,
+  "slug": "dmgNegationUpWhileChargingAttacks",
+  "name": "Dmg Negation Up while Charging Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8330000": {
+  "iconId": 20207,
+  "slug": "improvedSorceries",
+  "name": "Improved Sorceries",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330100": {
+  "iconId": 20207,
+  "slug": "improvedIncantations",
+  "name": "Improved Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330104": {
+  "iconId": 22207,
+  "slug": "raisesSorceryIncantationPotency",
+  "name": "Raises sorcery/incantation potency",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8330200": {
+  "iconId": 20207,
+  "slug": "improvedChargedSorceries",
+  "name": "Improved Charged Sorceries",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330201": {
+  "iconId": 20207,
+  "slug": "improvedChargedSorceries",
+  "name": "Improved Charged Sorceries",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330202": {
+  "iconId": 20207,
+  "slug": "improvedChargedSorceries",
+  "name": "Improved Charged Sorceries",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330300": {
+  "iconId": 20207,
+  "slug": "improvedChargedIncantation",
+  "name": "Improved Charged Incantation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330301": {
+  "iconId": 20207,
+  "slug": "improvedChargedIncantation",
+  "name": "Improved Charged Incantation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330302": {
+  "iconId": 20207,
+  "slug": "improvedChargedIncantation",
+  "name": "Improved Charged Incantation",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330400": {
+  "iconId": 20207,
+  "slug": "improvedSpellCastingSpeed",
+  "name": "Improved Spell Casting Speed",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330401": {
+  "iconId": 20207,
+  "slug": "improvedSpellCastingSpeed",
+  "name": "Improved Spell Casting Speed",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330500": {
+  "iconId": 22207,
+  "slug": "extendedSpellDuration",
+  "name": "Extended Spell Duration",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8330600": {
+  "iconId": 20207,
+  "slug": "reducedSpellFpCost",
+  "name": "Reduced Spell FP Cost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330601": {
+  "iconId": 20207,
+  "slug": "reducedSpellFpCost",
+  "name": "Reduced Spell FP Cost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330602": {
+  "iconId": 20207,
+  "slug": "reducedSpellFpCost",
+  "name": "Reduced Spell FP Cost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8330700": {
+  "iconId": 22207,
+  "slug": "communionGrantsAntiDragonEffect",
+  "name": "Communion Grants Anti-Dragon Effect",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8330900": {
+  "iconId": 20008,
+  "slug": "dmgNegationUpWhileCastingSpells",
+  "name": "Dmg Negation Up While Casting Spells",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8340000": {
+  "iconId": 20278,
+  "slug": "improvedRangedWeaponAttacks",
+  "name": "Improved Ranged Weapon Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8340001": {
+  "iconId": 20278,
+  "slug": "improvedRangedWeaponAttacks",
+  "name": "Improved Ranged Weapon Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8340002": {
+  "iconId": 20278,
+  "slug": "improvedRangedWeaponAttacks",
+  "name": "Improved Ranged Weapon Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8340100": {
+  "iconId": 20278,
+  "slug": "projectileDamageDropOffReduced",
+  "name": "Projectile Damage Drop-Off Reduced",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8340101": {
+  "iconId": 20278,
+  "slug": "projectileDamageDropOffReduced",
+  "name": "Projectile Damage Drop-Off Reduced",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8340102": {
+  "iconId": 20278,
+  "slug": "projectileDamageDropOffReducedPlus1",
+  "name": "Projectile damage drop-off reduced +1",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8350000": {
+  "iconId": 20295,
+  "slug": "improvedSkillAttackPower",
+  "name": "Improved Skill Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "8350001": {
+  "iconId": 20295,
+  "slug": "improvedSkillAttackPower",
+  "name": "Improved Skill Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "8350002": {
+  "iconId": 20295,
+  "slug": "improvedSkillAttackPower",
+  "name": "Improved Skill Attack Power",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "8350200": {
+  "iconId": 20295,
+  "slug": "reducedSkillFpCost",
+  "name": "Reduced Skill FP Cost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "8350201": {
+  "iconId": 20295,
+  "slug": "reducedSkillFpCost",
+  "name": "Reduced Skill FP Cost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "8350202": {
+  "iconId": 20295,
+  "slug": "reducedSkillFpCost",
+  "name": "Reduced Skill FP Cost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20295.png"
+ },
+ "8350400": {
+  "iconId": 22295,
+  "slug": "parriesActivateGoldenRetaliation",
+  "name": "Parries Activate Golden Retaliation",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8360000": {
+  "iconId": 22206,
+  "slug": "ultimateArtGaugeChargeSpeedUp",
+  "name": "Ultimate Art Gauge Charge Speed Up",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8370000": {
+  "iconId": 22206,
+  "slug": "characterSkillCooldownReduction",
+  "name": "Character Skill Cooldown Reduction",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8410000": {
+  "iconId": 22222,
+  "slug": "improvedDodging",
+  "name": "Improved Dodging",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8410100": {
+  "iconId": 22222,
+  "slug": "lightningUponDodging",
+  "name": "Lightning upon Dodging",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8420000": {
+  "iconId": 20206,
+  "slug": "improvedGuardCounters",
+  "name": "Improved Guard Counters",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8420001": {
+  "iconId": 20206,
+  "slug": "improvedGuardCounters",
+  "name": "Improved Guard Counters",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8420002": {
+  "iconId": 20206,
+  "slug": "improvedGuardCounters",
+  "name": "Improved Guard Counters",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "8420100": {
+  "iconId": 22206,
+  "slug": "guardCountersActivateHolyAttacks",
+  "name": "Guard Counters Activate Holy Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8420200": {
+  "iconId": 22206,
+  "slug": "guardCountersLaunchSummoningAttack",
+  "name": "Guard Counters Launch Summoning Attack",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8430000": {
+  "iconId": 22206,
+  "slug": "improvedThrustingCounterattack",
+  "name": "Improved Thrusting Counterattack",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8440000": {
+  "iconId": 22291,
+  "slug": "improvedFlaskHPRestoration",
+  "name": "Improved Flask HP Restoration",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8440001": {
+  "iconId": 22291,
+  "slug": "improvedFlaskHPRestoration",
+  "name": "Improved Flask HP Restoration",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8440200": {
+  "iconId": 22291,
+  "slug": "gradualRestorationByFlask",
+  "name": "Gradual Restoration by Flask",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8450000": {
+  "iconId": 20022,
+  "slug": "magmaSurgeSprint",
+  "name": "Magma Surge Sprint",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20022.png"
+ },
+ "8450100": {
+  "iconId": 22222,
+  "slug": "iceStormSurgeSprint",
+  "name": "Ice Storm Surge Sprint",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8460100": {
+  "iconId": 20022,
+  "slug": "savageFlamesRoarWhileWalking",
+  "name": "Savage Flames Roar While Walking",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20022.png"
+ },
+ "8460200": {
+  "iconId": 22222,
+  "slug": "flameOfFrenzyWhileWalking",
+  "name": "Flame of Frenzy While Walking",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8460300": {
+  "iconId": 20022,
+  "slug": "wraithsWhileWalking",
+  "name": "Wraiths While Walking",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20022.png"
+ },
+ "8460400": {
+  "iconId": 22222,
+  "slug": "viciousStarRainPoursWhileWalking",
+  "name": "Vicious Star Rain Pours While Walking",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8460500": {
+  "iconId": 20022,
+  "slug": "stormOfRedLightningWhileWalking",
+  "name": "Storm of Red Lightning While Walking",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20022.png"
+ },
+ "8500000": {
+  "iconId": 22267,
+  "slug": "moreRunesFromDefeatedEnemies",
+  "name": "More Runes From Defeated Enemies",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8500100": {
+  "iconId": 20730,
+  "slug": "runeOfTheStrong",
+  "name": "Rune of the Strong",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8500101": {
+  "iconId": 20730,
+  "slug": "runeOfTheStrong",
+  "name": "Rune of the Strong",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8500102": {
+  "iconId": 20730,
+  "slug": "runes60kAtStart30kOnDeath",
+  "name": "[Runes] 60k at start, 30k on death",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8510000": {
+  "iconId": 20267,
+  "slug": "improvedItemDiscovery",
+  "name": "Improved Item Discovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "8510001": {
+  "iconId": 20267,
+  "slug": "improvedItemDiscovery",
+  "name": "Improved Item Discovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "8510002": {
+  "iconId": 20267,
+  "slug": "improvedItemDiscovery",
+  "name": "Improved Item Discovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20267.png"
+ },
+ "8520000": {
+  "iconId": 20229,
+  "slug": "lessLikelyToBeTargeted",
+  "name": "Less Likely to Be Targeted",
+  "debuff": true,
+  "hasImage": false,
+  "file": null
+ },
+ "8530000": {
+  "iconId": 20207,
+  "slug": "multiplePeriodicalGlintblades",
+  "name": "Multiple Periodical Glintblades",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8530100": {
+  "iconId": 20207,
+  "slug": "manyPeriodicalGlintblades",
+  "name": "Many Periodical Glintblades",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8530200": {
+  "iconId": 22207,
+  "slug": "periodicalGiantGlintblades",
+  "name": "Periodical Giant Glintblades",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8540000": {
+  "iconId": 20291,
+  "slug": "continuousHpRecovery",
+  "name": "Continuous HP Recovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "8600100": {
+  "iconId": 20291,
+  "slug": "hpRestorationUponAttacks",
+  "name": "HP Restoration upon Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "8600200": {
+  "iconId": 20292,
+  "slug": "fpRestorationUponAttacks",
+  "name": "FP Restoration upon Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "8600201": {
+  "iconId": 20292,
+  "slug": "fpRestorationUponAttacks",
+  "name": "FP Restoration upon Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "8600202": {
+  "iconId": 20292,
+  "slug": "fpRestorationUponAttacks",
+  "name": "FP Restoration upon Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "8600300": {
+  "iconId": 22206,
+  "slug": "suddenEnemyDeathUponAttacks",
+  "name": "Sudden Enemy Death upon Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8610000": {
+  "iconId": 22291,
+  "slug": "hpRestorationUponSuccessiveAttacks",
+  "name": "HP Restoration upon Successive Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8610100": {
+  "iconId": 22292,
+  "slug": "fpRestorationUponSuccessiveAttacks",
+  "name": "FP Restoration upon Successive Attacks",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8610300": {
+  "iconId": 20006,
+  "slug": "magicAttackFollowsChargeAttacks",
+  "name": "Magic Attack Follows Charge Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8610400": {
+  "iconId": 20006,
+  "slug": "fireAttackFollowsChargeAttacks",
+  "name": "Fire Attack Follows Charge Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8610500": {
+  "iconId": 20006,
+  "slug": "lightningFollowsChargeAttacks",
+  "name": "Lightning Follows Charge Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8610600": {
+  "iconId": 20006,
+  "slug": "holyAttackFollowsChargeAttacks",
+  "name": "Holy Attack Follows Charge Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8610700": {
+  "iconId": 20008,
+  "slug": "successiveAttacksNegateDamage",
+  "name": "Successive Attacks Negate Damage",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8620000": {
+  "iconId": 20014,
+  "slug": "takingDamageRestoresFp",
+  "name": "Taking Damage Restores FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "8620100": {
+  "iconId": 20008,
+  "slug": "takingDamageBoostsDamageNegation",
+  "name": "Taking Damage Boosts Damage Negation",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8630000": {
+  "iconId": 20013,
+  "slug": "defeatingEnemiesRestoresHP",
+  "name": "Defeating Enemies Restores HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "8630100": {
+  "iconId": 20014,
+  "slug": "defeatingEnemiesRestoresFP",
+  "name": "Defeating Enemies Restores FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "8630200": {
+  "iconId": 20006,
+  "slug": "defeatingGroupSummonsWraiths",
+  "name": "Defeating Group Summons Wraiths",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8630300": {
+  "iconId": 20006,
+  "slug": "defeatingGroupReleasesMistOfCharm",
+  "name": "Defeating Group Releases Mist of Charm",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8630400": {
+  "iconId": 20006,
+  "slug": "defeatingGroupCallsVengefulSpirits",
+  "name": "Defeating Group Calls Vengeful Spirits",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8630500": {
+  "iconId": 20006,
+  "slug": "magmaUponDefeatingMultipleEnemies",
+  "name": "Magma upon Defeating Multiple Enemies",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8630600": {
+  "iconId": 20006,
+  "slug": "defeatingGroupReleasesMistOfFrost",
+  "name": "Defeating Group Releases Mist of Frost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8630700": {
+  "iconId": 20006,
+  "slug": "defeatingGroupUnleashesLightning",
+  "name": "Defeating Group Unleashes Lightning",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8630800": {
+  "iconId": 20006,
+  "slug": "defeatingGroupFiresGoldenShockwave",
+  "name": "Defeating Group Fires Golden Shockwave",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8640000": {
+  "iconId": 22291,
+  "slug": "criticalHitHPRestoration",
+  "name": "Critical Hit HP Restoration",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8640100": {
+  "iconId": 22292,
+  "slug": "criticalHitFPRestoration",
+  "name": "Critical Hit FP Restoration",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8650000": {
+  "iconId": 22291,
+  "slug": "hpRecoveryFromSuccessfulGuardingPlus",
+  "name": "HP Recovery From Successful Guarding",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8650100": {
+  "iconId": 22292,
+  "slug": "fpRecoveryFromSuccessfulGuarding",
+  "name": "FP Recovery From Successful Guarding",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8652000": {
+  "iconId": 20008,
+  "slug": "successfulGuardingUpsPoise",
+  "name": "Successful Guarding Ups Poise",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8652100": {
+  "iconId": 20008,
+  "slug": "successfulGuardingUpsDmgNegation",
+  "name": "Successful Guarding Ups Dmg Negation",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8660000": {
+  "iconId": 20006,
+  "slug": "improvedAttackPowerAtLowHP",
+  "name": "Improved Attack Power at Low HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8660001": {
+  "iconId": 20006,
+  "slug": "improvedAttackPowerAtLowHP",
+  "name": "Improved Attack Power at Low HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8660002": {
+  "iconId": 20006,
+  "slug": "improvedAttackPowerAtLowHP",
+  "name": "Improved Attack Power at Low HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8660101": {
+  "iconId": 20008,
+  "slug": "improvedDamageNegationAtLowHP",
+  "name": "Improved Damage Negation at Low HP",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8660200": {
+  "iconId": 22206,
+  "slug": "criticalHitsInflictBloodLoss",
+  "name": "Critical Hits Inflict Blood Loss",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8660300": {
+  "iconId": 22208,
+  "slug": "createsHolyGroundAtLowHP",
+  "name": "Creates Holy Ground at Low HP",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8670000": {
+  "iconId": 20006,
+  "slug": "improvedAttackPowerAtFullHP",
+  "name": "Improved Attack Power at Full HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8670001": {
+  "iconId": 20006,
+  "slug": "improvedAttackPowerAtFullHP",
+  "name": "Improved Attack Power at Full HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8670002": {
+  "iconId": 20006,
+  "slug": "improvedAttackPowerAtFullHP",
+  "name": "Improved Attack Power at Full HP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8670101": {
+  "iconId": 20008,
+  "slug": "improvedDamageNegationAtFullHP",
+  "name": "Improved Damage Negation at Full HP",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8690000": {
+  "iconId": 20006,
+  "slug": "poisonProducesAMistOfPoison",
+  "name": "Poison Produces a Mist of Poison",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8690100": {
+  "iconId": 20006,
+  "slug": "madnessProducesAFlameOfFrenzy",
+  "name": "Madness Produces a Flame of Frenzy",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8690200": {
+  "iconId": 20006,
+  "slug": "rotProducesAMistOfScarletRot",
+  "name": "Rot Produces a Mist of Scarlet Rot",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8690300": {
+  "iconId": 20006,
+  "slug": "frostbiteProducesAMistOfFrost",
+  "name": "Frostbite Produces a Mist of Frost",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8690400": {
+  "iconId": 20006,
+  "slug": "sleepProducesAMistOfSleep",
+  "name": "Sleep Produces a Mist of Sleep",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8760000": {
+  "iconId": 20260,
+  "slug": "reducedMaximumHP",
+  "name": "Reduced Maximum HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20260.png"
+ },
+ "8760100": {
+  "iconId": 20258,
+  "slug": "reducedMaximumFP",
+  "name": "Reduced Maximum FP",
+  "debuff": true,
+  "hasImage": false,
+  "file": null
+ },
+ "8760200": {
+  "iconId": 20259,
+  "slug": "reducedMaximumStamina",
+  "name": "Reduced Maximum Stamina",
+  "debuff": true,
+  "hasImage": false,
+  "file": null
+ },
+ "8761000": {
+  "iconId": 20269,
+  "slug": "impairedPhysicalDamageNegation",
+  "name": "Impaired Physical Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "8761100": {
+  "iconId": 20269,
+  "slug": "impairedAffinityDamageNegation",
+  "name": "Impaired Affinity Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "8762000": {
+  "iconId": 20269,
+  "slug": "allResistancesDown",
+  "name": "All Resistances Down",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "8763000": {
+  "iconId": 20260,
+  "slug": "reducedFlaskHPRestoration",
+  "name": "Reduced Flask HP Restoration",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20260.png"
+ },
+ "8766000": {
+  "iconId": 20260,
+  "slug": "continuousHPLoss",
+  "name": "Continuous HP Loss",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20260.png"
+ },
+ "8770000": {
+  "iconId": 20269,
+  "slug": "nightsTideDamageIncreased",
+  "name": "Night's Tide Damage Increased",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "8771000": {
+  "iconId": 20269,
+  "slug": "damageIncreasedByNightsEncroachment",
+  "name": "Damage Increased by Night's Encroachment",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "8800100": {
+  "iconId": 20069,
+  "slug": "moreDamageTakenAfterEvasion",
+  "name": "More Damage Taken After Evasion",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20069.png"
+ },
+ "8800200": {
+  "iconId": 20069,
+  "slug": "repeatedEvasionsLowerDamageNegation",
+  "name": "Repeated Evasions Lower Damage Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20069.png"
+ },
+ "8801000": {
+  "iconId": 20069,
+  "slug": "reducedDamageNegationForFlaskUsages",
+  "name": "Reduced Damage Negation for Flask Usages",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20069.png"
+ },
+ "8810000": {
+  "iconId": 20068,
+  "slug": "lowerAttackWhenBelowMaxHP",
+  "name": "Lower Attack When Below Max HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20068.png"
+ },
+ "8810200": {
+  "iconId": 20115,
+  "slug": "slowerArtGaugeWhenBelowMaxHP",
+  "name": "Slower Art Gauge When Below Max HP",
+  "debuff": true,
+  "hasImage": false,
+  "file": null
+ },
+ "8810300": {
+  "iconId": 20980,
+  "slug": "poisonBuildupWhenBelowMaxHP",
+  "name": "Poison Buildup When Below Max HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20980.png"
+ },
+ "8810400": {
+  "iconId": 20981,
+  "slug": "rotBuildupWhenBelowMaxHP",
+  "name": "Rot Buildup When Below Max HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20981.png"
+ },
+ "8813100": {
+  "iconId": 20069,
+  "slug": "lowerStaminaImpairsDmgNegation",
+  "name": "Lower Stamina Impairs Dmg Negation",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20069.png"
+ },
+ "8821000": {
+  "iconId": 20068,
+  "slug": "attacksImpairedOnOccasion",
+  "name": "Attacks Impaired on Occasion",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20068.png"
+ },
+ "8830000": {
+  "iconId": 20269,
+  "slug": "ailmentsCauseIncreasedDamage",
+  "name": "Ailments Cause Increased Damage",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20269.png"
+ },
+ "8831000": {
+  "iconId": 20115,
+  "slug": "nearDeathReducesArtGauge",
+  "name": "Near Death Reduces Art Gauge",
+  "debuff": true,
+  "hasImage": false,
+  "file": null
+ },
+ "8831200": {
+  "iconId": 20060,
+  "slug": "nearDeathReducesMaxHP",
+  "name": "Near Death Reduces Max HP",
+  "debuff": true,
+  "hasImage": true,
+  "file": "icons/20060.png"
+ },
+ "8850300": {
+  "iconId": 20293,
+  "slug": "improvedStaminaRecovery",
+  "name": "Improved Stamina Recovery",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20293.png"
+ },
+ "8851000": {
+  "iconId": 20208,
+  "slug": "allResistancesUp",
+  "name": "All Resistances Up",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20208.png"
+ },
+ "8851200": {
+  "iconId": 20207,
+  "slug": "improvedSorceriesAndIncantations",
+  "name": "Improved Sorceries & Incantations",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8851300": {
+  "iconId": 20207,
+  "slug": "increasedSorceryAndIncantationDuration",
+  "name": "Increased Sorcery & Incantation Duration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20207.png"
+ },
+ "8851900": {
+  "iconId": 20291,
+  "slug": "improvedFlaskHPRestoration",
+  "name": "Improved Flask HP Restoration",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "8880000": {
+  "iconId": 20006,
+  "slug": "iceStormUponChargedSlash",
+  "name": "Ice Storm upon Charged Slash",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8880200": {
+  "iconId": 20006,
+  "slug": "blackFlamesUponChargedSlash",
+  "name": "Black Flames upon Charged Slash",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8880300": {
+  "iconId": 20006,
+  "slug": "phantomAttackUponChargedSlash",
+  "name": "Phantom Attack upon Charged Slash",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8881000": {
+  "iconId": 20006,
+  "slug": "holyShockwaveUponChargedStrike",
+  "name": "Holy Shockwave upon Charged Strike",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8881200": {
+  "iconId": 20006,
+  "slug": "luringEnemiesUponChargedStrike",
+  "name": "Luring Enemies upon Charged Strike",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8881500": {
+  "iconId": 20006,
+  "slug": "magmaUponChargedStrike",
+  "name": "Magma upon Charged Strike",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8882100": {
+  "iconId": 20006,
+  "slug": "lightningUponChargedThrust",
+  "name": "Lightning upon Charged Thrust",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8882500": {
+  "iconId": 20006,
+  "slug": "chargedThrustInvokesSleepMist",
+  "name": "Charged Thrust Invokes Sleep Mist",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8883000": {
+  "iconId": 20006,
+  "slug": "projectilesLaunchedUponAttacks",
+  "name": "Projectiles Launched upon Attacks",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8883100": {
+  "iconId": 20006,
+  "slug": "lightningUponPrecisionAiming",
+  "name": "Lightning upon Precision Aiming",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8883200": {
+  "iconId": 20006,
+  "slug": "poisonMistUponPrecisionAiming",
+  "name": "Poison Mist upon Precision Aiming",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8883300": {
+  "iconId": 20006,
+  "slug": "rotMistUponPrecisionAiming",
+  "name": "Rot Mist upon Precision Aiming",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8883400": {
+  "iconId": 20006,
+  "slug": "bloodfliesUponPrecisionAiming",
+  "name": "Bloodflies upon Precision Aiming",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "8884200": {
+  "iconId": 20008,
+  "slug": "shieldingCreatesHolyGround",
+  "name": "Shielding Creates Holy Ground",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8884300": {
+  "iconId": 20008,
+  "slug": "brokenStanceActivatesEndure",
+  "name": "Broken Stance Activates Endure",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "8885000": {
+  "iconId": 20292,
+  "slug": "flaskHealingAlsoRestoresFP",
+  "name": "Flask Healing Also Restores FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20292.png"
+ },
+ "8885100": {
+  "iconId": 20014,
+  "slug": "failingToCastSorceryRestoresFP",
+  "name": "Failing to Cast Sorcery Restores FP",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20014.png"
+ },
+ "8885200": {
+  "iconId": 20006,
+  "slug": "guardingUpsAttackAndCastingSpeeds",
+  "name": "Guarding Ups Attack & Casting Speeds",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9021400": {
+  "iconId": 20006,
+  "slug": "powerOfNightAndFlame",
+  "name": "Power of Night and Flame",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9030900": {
+  "iconId": 20069,
+  "slug": "powerOfDarkMoon",
+  "name": "Power of Dark Moon",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20069.png"
+ },
+ "9031000": {
+  "iconId": 20006,
+  "slug": "powerOfTheGreaterWill",
+  "name": "Power of the Greater Will",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9031400": {
+  "iconId": 20013,
+  "slug": "powerOfTheBlasphemous",
+  "name": "Power of the Blasphemous",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "9031500": {
+  "iconId": 20006,
+  "slug": "powerOfHouseMarais",
+  "name": "Power of House Marais",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9031700": {
+  "iconId": 20006,
+  "slug": "powerOfTheGoldenOrder",
+  "name": "Power of the Golden Order",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9040200": {
+  "iconId": 20206,
+  "slug": "powerOfDestinedDeath",
+  "name": "Power of Destined Death",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9040500": {
+  "iconId": 20006,
+  "slug": "powerOfTheStarscourge",
+  "name": "Power of the Starscourge",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9040800": {
+  "iconId": 20006,
+  "slug": "powerOfDestruction",
+  "name": "Power of Destruction",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9041000": {
+  "iconId": 20006,
+  "slug": "powerOfVengeance",
+  "name": "Power of Vengeance",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9060400": {
+  "iconId": 20006,
+  "slug": "powerOfTheDragonlord",
+  "name": "Power of the Dragonlord",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9071000": {
+  "iconId": 20006,
+  "slug": "powerOfDespair",
+  "name": "Power of Despair",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9081000": {
+  "iconId": 20006,
+  "slug": "powerOfTheOmenKing",
+  "name": "Power of the Omen King",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9090200": {
+  "iconId": 20291,
+  "slug": "powerOfTheUndefeated",
+  "name": "Power of the Undefeated",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "9111500": {
+  "iconId": 20006,
+  "slug": "powerOfTheQueen",
+  "name": "Power of the Queen",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9122000": {
+  "iconId": 20013,
+  "slug": "powerOfTheBlasphemous",
+  "name": "Power of the Blasphemous",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20013.png"
+ },
+ "9130300": {
+  "iconId": 20006,
+  "slug": "powerOfTheLightlessVoid",
+  "name": "Power of the Lightless Void",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9150400": {
+  "iconId": 20006,
+  "slug": "powerOfTheGoldenLineage",
+  "name": "Power of the Golden Lineage",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9151100": {
+  "iconId": 20006,
+  "slug": "powerOfTheAncestralSpirit",
+  "name": "Power of the Ancestral Spirit",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9160900": {
+  "iconId": 20006,
+  "slug": "powerOfTheGreatAncientDragon",
+  "name": "Power of the Great Ancient Dragon",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9170100": {
+  "iconId": 20006,
+  "slug": "powerOfTheBloodLord",
+  "name": "Power of the Blood Lord",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9200600": {
+  "iconId": 20006,
+  "slug": "powerOfTheGiant",
+  "name": "Power of the Giant",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9210600": {
+  "iconId": 20006,
+  "slug": "powerOfTheFlyingDragon",
+  "name": "Power of the Flying Dragon",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9230500": {
+  "iconId": 20006,
+  "slug": "powerOfTheFirstLord",
+  "name": "Power of the First Lord",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20006.png"
+ },
+ "9330900": {
+  "iconId": 20007,
+  "slug": "powerOfFullMoon",
+  "name": "Power of Full Moon",
+  "debuff": false,
+  "hasImage": false,
+  "file": null
+ },
+ "9420000": {
+  "iconId": 20206,
+  "slug": "powerOfTheGeneral",
+  "name": "Power of the General",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990100": {
+  "iconId": 20206,
+  "slug": "theWyldersGrief",
+  "name": "The Wylder's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990101": {
+  "iconId": 20206,
+  "slug": "theWyldersGrief",
+  "name": "The Wylder's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990102": {
+  "iconId": 20206,
+  "slug": "theWyldersGrief",
+  "name": "The Wylder's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990200": {
+  "iconId": 20291,
+  "slug": "theGuardiansGrief",
+  "name": "The Guardian's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "9990201": {
+  "iconId": 20291,
+  "slug": "theGuardiansGrief",
+  "name": "The Guardian's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "9990202": {
+  "iconId": 20291,
+  "slug": "theGuardiansGrief",
+  "name": "The Guardian's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20291.png"
+ },
+ "9990300": {
+  "iconId": 20206,
+  "slug": "theIroneyesGrief",
+  "name": "The Ironeye's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990301": {
+  "iconId": 20206,
+  "slug": "theIroneyesGrief",
+  "name": "The Ironeye's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990302": {
+  "iconId": 20206,
+  "slug": "theIroneyesGrief",
+  "name": "The Ironeye's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990400": {
+  "iconId": 20206,
+  "slug": "theDuchessGrief",
+  "name": "The Duchess' Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990500": {
+  "iconId": 20206,
+  "slug": "theRaidersGrief",
+  "name": "The Raider's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990501": {
+  "iconId": 20206,
+  "slug": "theRaidersGrief",
+  "name": "The Raider's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990502": {
+  "iconId": 20206,
+  "slug": "theRaidersGrief",
+  "name": "The Raider's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990600": {
+  "iconId": 20206,
+  "slug": "theRevenantsGrief",
+  "name": "The Revenant's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990601": {
+  "iconId": 20206,
+  "slug": "theRevenantsGrief",
+  "name": "The Revenant's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990602": {
+  "iconId": 20206,
+  "slug": "theRevenantsGrief",
+  "name": "The Revenant's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990700": {
+  "iconId": 20206,
+  "slug": "theReclusesGrief",
+  "name": "The Recluse's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990701": {
+  "iconId": 20206,
+  "slug": "theReclusesGrief",
+  "name": "The Recluse's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990702": {
+  "iconId": 20206,
+  "slug": "theReclusesGrief",
+  "name": "The Recluse's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990800": {
+  "iconId": 20206,
+  "slug": "theExecutorsGrief",
+  "name": "The Executor's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990801": {
+  "iconId": 20206,
+  "slug": "theExecutorsGrief",
+  "name": "The Executor's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ },
+ "9990802": {
+  "iconId": 20206,
+  "slug": "theExecutorsGrief",
+  "name": "The Executor's Grief",
+  "debuff": false,
+  "hasImage": true,
+  "file": "icons/20206.png"
+ }
+}
