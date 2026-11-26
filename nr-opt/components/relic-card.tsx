@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { RelicIcon } from "@/components/relic-icon"
 import { cn } from "@/lib/utils"
 import { useT } from "@/lib/i18n"
+import { needsTrio, type PartyMode } from "@/lib/optimizer"
 import type { Effect, RelicColor, RelicSize } from "@/lib/relics"
 
 const PLUS = /\s*(\+\d+)$/
@@ -27,10 +28,10 @@ export function StatusIcon({ id, className }: { id: number | null; className?: s
   )
 }
 
-function EffectRow({ effect, hero, weak }: { effect: Effect; hero?: string; weak?: boolean }) {
+function EffectRow({ effect, hero, weak, ignoredInSolo }: { effect: Effect; hero?: string; weak?: boolean; ignoredInSolo?: boolean }) {
   const t = useT()
   const inactive = !!(hero && effect.hero && effect.hero !== hero)
-  const dim = inactive || weak
+  const dim = inactive || weak || ignoredInSolo
   const [text, level] = splitLevel(t.effect(effect.name).replace(/^\[\w+\]\s*/, ""))
   const [curseText, curseLevel] = effect.curse ? splitLevel(t.effect(effect.curse)) : ["", null]
 
@@ -39,14 +40,14 @@ function EffectRow({ effect, hero, weak }: { effect: Effect; hero?: string; weak
       <div className={cn("flex items-start gap-2.5", dim && "opacity-40")}>
         <StatusIcon id={effect.icon} className="mt-px" />
         <div className="min-w-0 flex-1">
-          {(effect.hero || (weak && !inactive)) && (
+          {(effect.hero || weak || ignoredInSolo) && (
             <div className="mb-0.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
               {effect.hero && t.hero(effect.hero)}
               {inactive && <span className="font-normal normal-case tracking-normal">· {t.ui.otherHeroShort}</span>}
-              {weak && !inactive && (
+              {(weak || ignoredInSolo) && !inactive && (
                 <span className="font-normal normal-case tracking-normal">
                   {effect.hero ? "· " : ""}
-                  {t.ui.weakLine}
+                  {ignoredInSolo ? t.ui.ignoredInSolo : t.ui.weakLine}
                 </span>
               )}
             </div>
@@ -85,11 +86,11 @@ function EffectRow({ effect, hero, weak }: { effect: Effect; hero?: string; weak
   )
 }
 
-export function EffectList({ effects, hero, weak }: { effects: Effect[]; hero?: string; weak?: boolean[] }) {
+export function EffectList({ effects, hero, weak, partyMode }: { effects: Effect[]; hero?: string; weak?: boolean[]; partyMode?: PartyMode }) {
   return (
     <ul className="divide-y divide-border/60">
       {effects.map((e, i) => (
-        <EffectRow key={i} effect={e} hero={hero} weak={weak?.[i]} />
+        <EffectRow key={i} effect={e} hero={hero} weak={weak?.[i]} ignoredInSolo={partyMode === "solo" && needsTrio(e.key)} />
       ))}
     </ul>
   )
@@ -104,6 +105,7 @@ export function RelicCard({
   unique,
   effects,
   hero,
+  partyMode,
   weak,
   className,
 }: {
@@ -115,6 +117,7 @@ export function RelicCard({
   unique?: boolean
   effects: Effect[]
   hero?: string
+  partyMode?: PartyMode
   /** linhas que não ajudam nesta build (mostradas apagadas) */
   weak?: boolean[]
   className?: string
@@ -169,7 +172,7 @@ export function RelicCard({
 
       {/* efeitos */}
       <div className="px-3 py-2.5">
-        <EffectList effects={effects} hero={hero} weak={weak} />
+        <EffectList effects={effects} hero={hero} weak={weak} partyMode={partyMode} />
       </div>
     </div>
   )

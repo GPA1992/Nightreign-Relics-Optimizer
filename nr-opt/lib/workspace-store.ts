@@ -2,14 +2,16 @@
 
 import { useMemo, useSyncExternalStore } from "react"
 import { type Lang } from "@/lib/i18n"
-import { HEROES, type Mode, type Selection } from "@/lib/optimizer"
+import { HEROES, type Mode, type PartyMode, type Selection } from "@/lib/optimizer"
 import { type FocusId } from "@/lib/focus"
 import { validDraft, validFoci, validPreset, validSelection, type Draft, type Preset } from "@/lib/workspace"
 
 type Prefs = {
   hero: string
   mode: Mode
+  partyMode: PartyMode
   includeKillBonuses: boolean
+  ownedVesselsOnly: boolean
   showPresets: boolean
   lang: Lang
   sel: Record<string, Selection>
@@ -53,7 +55,9 @@ function parse(raw: string | null): Prefs {
   return {
     hero: HEROES.find((hero) => hero === s.hero) ?? HEROES[0],
     mode: s.mode === "deep" ? "deep" : "normal",
+    partyMode: s.partyMode === "solo" ? "solo" : "trio",
     includeKillBonuses: s.includeKillBonuses !== false,
+    ownedVesselsOnly: s.ownedVesselsOnly === true,
     showPresets: s.showPresets !== false,
     lang: s.lang === "en" ? "en" : "pt",
     sel,

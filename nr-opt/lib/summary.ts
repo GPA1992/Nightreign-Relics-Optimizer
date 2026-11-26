@@ -5,7 +5,7 @@
  *    (+10% e +10% = +21%; −10% de dano recebido duas vezes = −19%)
  * Efeitos condicionais (só ativos em certa situação) ficam numa linha separada.
  */
-import { activeEffects, dedupeStacking } from "@/lib/optimizer"
+import { activeEffects, dedupeStacking, type EffectOptions } from "@/lib/optimizer"
 import type { Relic, Stat } from "@/lib/relics"
 
 export const ATTRS = ["vigor", "mind", "endurance", "strength", "dexterity", "intelligence", "faith", "arcane"] as const
@@ -36,8 +36,8 @@ function add(map: Map<string, number>, [key, value]: Stat) {
   else map.set(key, cur + value)
 }
 
-export function summarize(relics: (Relic | null)[], nf: number, includeKillBonuses = true): Summary {
-  const list = dedupeStacking(activeEffects(relics.filter((r): r is Relic => !!r), nf, includeKillBonuses))
+export function summarize(relics: (Relic | null)[], nf: number, options?: EffectOptions): Summary {
+  const list = dedupeStacking(activeEffects(relics.filter((r): r is Relic => !!r), nf, options))
   const attrs = Object.fromEntries(ATTRS.map((a) => [a, 0])) as Record<Attr, number>
   const always = new Map<string, number>()
   const situational = new Map<string, number>()

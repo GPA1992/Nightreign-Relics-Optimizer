@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { useT } from "@/lib/i18n"
 import { FOCI, FOCUS_GROUPS, type FocusId } from "@/lib/focus"
-import { DEAD_LINE, HEROES, RATING_FOCI, buildById, buildsFor, heroId, makeReviewer, optimize, vesselsFor, type Mode, type Selection } from "@/lib/optimizer"
+import { DEAD_LINE, HEROES, RATING_FOCI, buildById, buildsFor, heroId, makeReviewer, optimize, vesselsFor, type Mode, type PartyMode, type Selection } from "@/lib/optimizer"
 import { SLOT_COLOR, type Relic, type RelicColor } from "@/lib/relics"
 import { summarize } from "@/lib/summary"
 import { moveToVessel, relicsFor, type Draft } from "@/lib/workspace"
@@ -21,9 +21,9 @@ import { useSave } from "@/lib/save-store"
 
 export type { Mode, Selection }
 
-export function defaultSelection(hero: string): Selection {
+export function defaultSelection(hero: string, mode: Mode): Selection {
   const { own, generic } = buildsFor(hero)
-  return { kind: "meta", buildId: (own[0] ?? generic[0]).id }
+  return { kind: "meta", buildId: (own.find((build) => build.modes.includes(mode)) ?? generic[0]).id }
 }
 
 function Card({ className, children }: { className?: string; children: React.ReactNode }) {
@@ -89,7 +89,8 @@ export function FocusPicker({ foci, onChange }: { foci: FocusId[]; onChange: (f:
   )
 }
 
-export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDraft, onSave, includeKillBonuses, onIncludeKillBonuses, creationControls }: {
+export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDraft, onSave, includeKillBonuses, onIncludeKillBonuses,
+  ownedVesselsOnly, onOwnedVesselsOnly, partyMode, onPartyMode, creationControls }: {
   hero: string
   onHero: (h: string) => void
   mode: Mode
@@ -100,6 +101,10 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
   onSave: (draft: Draft, copy: boolean) => boolean
   includeKillBonuses: boolean
   onIncludeKillBonuses: (value: boolean) => void
+  ownedVesselsOnly: boolean
+  onOwnedVesselsOnly: (value: boolean) => void
+  partyMode: PartyMode
+  onPartyMode: (value: PartyMode) => void
   creationControls: React.ReactNode
 }) {
   const t = useT()
@@ -109,10 +114,12 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
   const slotTrigger = useRef<HTMLButtonElement>(null)
   const [notice, setNotice] = useState<{ type: "saved" | "error" | "removed"; count?: number } | null>(null)
   const selKey = JSON.stringify(selection)
-  const searchKey = `${hero}|${mode}|${selKey}|${includeKillBonuses}`
+  const searchKey = `${hero}|${mode}|${selKey}|${includeKillBonuses}|${ownedVesselsOnly}|${partyMode}`
   const showingSuggestions = !draft
-  const scoring = useMemo(() => ({ includeKillBonuses, inventory }), [includeKillBonuses, inventory])
-  const results = useMemo(() => showingSuggestions ? optimize(hero, mode, JSON.parse(selKey) as Selection, 3, scoring) : [], [hero, mode, selKey, showingSuggestions, scoring])
+  const scoring = useMemo(() => ({ includeKillBonuses, inventory, partyMode }), [includeKillBonuses, inventory, partyMode])
+  const results = useMemo(() => showingSuggestions
+    ? optimize(hero, mode, JSON.parse(selKey) as Selection, 3, { ...scoring, ownedVesselsOnly }) : [],
+  [hero, mode, selKey, showingSuggestions, scoring, ownedVesselsOnly])
   const option = picked.key === searchKey ? picked.index : 0
   const suggestion = results[option] ?? results[0]
   const review = useMemo(() => makeReviewer(hero, mode, JSON.parse(selKey) as Selection, scoring), [hero, mode, selKey, scoring])
@@ -128,7 +135,7 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
   const activeRelics = relics.slice(0, mode === "deep" ? 6 : 3)
   const ratings = vessel ? rate?.(activeRelics).detail ?? [] : []
   const excluded = draft ? review?.(relics).excluded ?? [] : []
-  const summary = vessel ? summarize(activeRelics, heroId(hero), includeKillBonuses) : null
+  const summary = vessel ? summarize(activeRelics, heroId(hero), scoring) : null
   const showPicker = !!(editable && vessel && editing !== null)
   const number = new Intl.NumberFormat(t.lang === "pt" ? "pt-BR" : "en", { maximumFractionDigits: 2 })
 
@@ -186,10 +193,24 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
             </Tabs>
           </div>
           <HeroPicker hero={hero} onChange={onHero} />
-          <label className="flex w-fit cursor-pointer items-start gap-2 px-1 text-sm text-muted-foreground">
-            <input type="checkbox" checked={includeKillBonuses} onChange={(e) => onIncludeKillBonuses(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-sky-500" />
-            {t.ui.includeKillBonuses}
-          </label>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-1 text-sm text-muted-foreground">
+            <label className="flex items-center gap-2">
+              {t.ui.partyMode}
+              <select value={partyMode} onChange={(e) => onPartyMode(e.target.value === "solo" ? "solo" : "trio")}
+                className="rounded-lg border bg-background px-2.5 py-1 text-foreground">
+                <option value="solo">{t.ui.solo}</option>
+                <option value="trio">{t.ui.trio}</option>
+              </select>
+            </label>
+            <label className="flex cursor-pointer items-start gap-2">
+              <input type="checkbox" checked={includeKillBonuses} onChange={(e) => onIncludeKillBonuses(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-sky-500" />
+              {t.ui.includeKillBonuses}
+            </label>
+            <label className="flex cursor-pointer items-start gap-2">
+              <input type="checkbox" checked={ownedVesselsOnly} onChange={(e) => onOwnedVesselsOnly(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-sky-500" />
+              {t.ui.ownedVesselsOnly}
+            </label>
+          </div>
         </Card>
 
         {creationControls}
@@ -220,9 +241,13 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
           {build && !build.modes.includes(mode) && <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">{t.ui.modeMismatch(build.modes[0] === "deep" ? t.ui.deep : t.ui.normal)}</p>}
           {excluded.length > 0 && <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">{t.ui.excludedCombination}</p>}
           {selection.kind === "custom" && !selection.foci.length && <p className="text-sm text-muted-foreground">{t.ui.noFocus}</p>}
+          {showingSuggestions && ownedVesselsOnly && inventory.relics.length > 0 && !vessels.some((v) => v.owned) && (
+            <p role="status" className="text-sm text-muted-foreground">{t.ui.noOwnedVessels}</p>
+          )}
 
           {!editable && <div className="flex flex-wrap items-center gap-2">
             {(suggestion || draft) && <Button onClick={beginEditing}><PencilIcon />{t.ui.editBuild}</Button>}
+            {draft && ownedVesselsOnly && <Button variant="outline" onClick={() => onDraft()}>{t.ui.useSuggestion}</Button>}
             {results.length > 1 && <div className="flex flex-wrap gap-1 sm:ml-auto">
               {results.map((r, i) => <Pill key={i} on={i === option} onClick={() => setPicked({ key: searchKey, index: i })} className="text-xs">
                 {t.ui.option(i + 1)} <span className="ml-1 tabular-nums">{number.format(r.score)}</span>
@@ -234,10 +259,10 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
             {editable ? <label className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
               {t.ui.vessel}
               <select value={vessel.name} onChange={(e) => changeVessel(e.target.value)} className="min-w-0 max-w-[min(62vw,22rem)] rounded-lg border bg-background px-2.5 py-2 text-foreground">
-                {vessels.map((v) => <option key={v.name} value={v.name}>{t.vessel(v.name)}{v.owned ? "" : ` · ${t.ui.buyVessel}`}</option>)}
+                {vessels.map((v) => <option key={v.name} value={v.name}>{t.vessel(v.name)}{v.owned ? "" : ` · ${t.ui.undetectedVessel}`}</option>)}
               </select>
             </label> : <Badge variant="secondary">{t.ui.vessel} · {t.vessel(vessel.name)}</Badge>}
-            {!vessel.owned && <Badge variant="outline">{t.ui.buyVessel}</Badge>}
+            {!vessel.owned && <Badge variant="outline">{t.ui.undetectedVessel}</Badge>}
           </div>}
 
           {editable && draft && <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); save(false) }}>
@@ -249,39 +274,49 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
           {vessel && (
             <div className="space-y-4">
               <SlotGroup title={t.ui.normalSlots} relics={activeRelics.slice(0, 3)} colors={vessel.slots.slice(0, 3).map((c) => SLOT_COLOR[c])} hero={hero} start={0}
-                lineValues={feedback?.lineValues} editing={editable} activeSlot={showPicker ? editing : null} onEdit={editSlot} compact={showPicker} />
+                partyMode={partyMode} lineValues={feedback?.lineValues} editing={editable} activeSlot={showPicker ? editing : null} onEdit={editSlot} compact={showPicker} />
               {mode === "deep" && <SlotGroup title={t.ui.deepSlots} relics={activeRelics.slice(3, 6)} colors={vessel.slots.slice(3, 6).map((c) => SLOT_COLOR[c])} hero={hero} start={3}
-                lineValues={feedback?.lineValues} editing={editable} activeSlot={showPicker ? editing : null} onEdit={editSlot} compact={showPicker} />}
+                partyMode={partyMode} lineValues={feedback?.lineValues} editing={editable} activeSlot={showPicker ? editing : null} onEdit={editSlot} compact={showPicker} />}
               {mode === "normal" && <p className="text-xs text-muted-foreground">{t.ui.normalOnly}</p>}
             </div>
           )}
           {summary && <BuildSummary summary={summary} ratings={ratings} />}
         </Card>
 
-        {feedback && <Card>
+        {(feedback || build) && <Card>
           <details>
             <summary className="cursor-pointer font-medium">{selection.kind === "meta" ? t.ui.goals : t.ui.focusPoints}</summary>
             <ul className="mt-2 divide-y text-sm">
-              {feedback.detail.map((row) => <li key={row.label} className="flex items-center justify-between gap-3 py-2">
+              {feedback?.detail.map((row) => <li key={row.label} className="flex items-center justify-between gap-3 py-2">
                 <span>{selection.kind === "meta" ? t.effect(row.label) : t.focus(row.label)}</span>
                 <span className="shrink-0 tabular-nums text-muted-foreground">{row.points === undefined ? `${row.have}×` : number.format(row.points)}</span>
               </li>)}
             </ul>
-            {feedback.missing.length > 0 && <p className="text-sm text-curse">{t.ui.missing} {feedback.missing.map(t.effect).join(" · ")}</p>}
+            {feedback && feedback.missing.length > 0 && <p className="text-sm text-curse">{t.ui.missing} {feedback.missing.map(t.effect).join(" · ")}</p>}
             {buildText?.description && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{buildText.description}</p>}
+            {!!build?.keyRelics?.length && <p className="mt-2 text-sm text-muted-foreground">
+              <span className="font-medium">{t.ui.keyRelics}</span> · {build.keyRelics.map(t.relic).join(" · ")}
+            </p>}
             {build?.source && <p className="mt-2 text-xs text-muted-foreground">{t.ui.source} · {build.source}</p>}
+            {!!build?.sources?.length && <ul className="mt-1 space-y-1 text-xs text-muted-foreground">
+              {build.sources.map(({ title, url }) => <li key={title}>{url
+                ? <a href={url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">{title}</a>
+                : title}</li>)}
+            </ul>}
           </details>
         </Card>}
       </section>
       {showPicker && vessel && editing !== null && (
-        <RelicPicker key={`${vessel.name}:${editing}`} relics={relics} vessel={vessel} slot={editing} review={review} includeKillBonuses={includeKillBonuses} onChoose={choose} onClose={closePicker} />
+        <RelicPicker key={`${vessel.name}:${editing}`} relics={relics} vessel={vessel} slot={editing} review={review} includeKillBonuses={includeKillBonuses}
+          partyMode={partyMode} onChoose={choose} onClose={closePicker} />
       )}
     </div>
   )
 }
 
-function SlotGroup({ title, relics, colors, hero, start, lineValues, editing, activeSlot, onEdit, compact }: {
+function SlotGroup({ title, relics, colors, hero, start, partyMode, lineValues, editing, activeSlot, onEdit, compact }: {
   title: string; relics: (Relic | null)[]; colors: (RelicColor | "Any")[]; hero: string; start: number
+  partyMode: PartyMode
   lineValues?: Map<number, number[]>; editing: boolean; activeSlot: number | null; compact: boolean
   onEdit: (slot: number, trigger: HTMLButtonElement) => void
 }) {
@@ -296,7 +331,7 @@ function SlotGroup({ title, relics, colors, hero, start, lineValues, editing, ac
           const colorName = color === "Any" ? t.ui.anyColor : t.color(color)
           return <div key={i} className={cn("min-w-0 space-y-2 rounded-xl border bg-background/30 p-2", active && "border-sky-400/50 bg-sky-400/5")}>
             {r ? <RelicCard name={r.name} iconId={r.iconId} color={r.color} size={r.size} deep={r.deep} unique={r.kind === "UniqueRelic"}
-              effects={r.effects} hero={hero} weak={lineValues?.get(r.handle)?.map((v) => v < DEAD_LINE)} /> : (
+              effects={r.effects} hero={hero} partyMode={partyMode} weak={lineValues?.get(r.handle)?.map((v) => v < DEAD_LINE)} /> : (
               <div className="flex min-h-16 items-center gap-2 px-2 text-xs text-muted-foreground">
                 <RelicIcon color={color} size="large" deep={start === 3} className="size-9 opacity-50" />
                 {editing ? `${t.ui.emptyEditorSlot} · ${colorName}` : t.ui.emptySlot(colorName.toLowerCase())}

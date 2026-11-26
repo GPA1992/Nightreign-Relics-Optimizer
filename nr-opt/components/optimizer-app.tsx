@@ -21,7 +21,7 @@ export function OptimizerApp() {
   const [viewRevision, setViewRevision] = useState(0)
   const buildRef = useRef<HTMLDivElement>(null)
   const { hero, mode, saved, showPresets } = prefs
-  const selection = prefs.sel[hero] ?? defaultSelection(hero)
+  const selection = prefs.sel[hero] ?? defaultSelection(hero, mode)
   const draft = prefs.drafts[hero]
 
   const revealBuild = (keepCreatorOpen = false) => {
@@ -43,7 +43,7 @@ export function OptimizerApp() {
   const openPreset = (preset: Preset) => {
     updateWorkspace((current) => {
       const currentSelection = current.sel[preset.hero]
-      const selection = preset.selection ?? (currentSelection?.kind === "custom" && !currentSelection.foci.length ? defaultSelection(preset.hero) : currentSelection)
+      const selection = preset.selection ?? (currentSelection?.kind === "custom" && !currentSelection.foci.length ? defaultSelection(preset.hero, preset.mode) : currentSelection)
       return {
         ...current,
         hero: preset.hero,
@@ -134,13 +134,17 @@ export function OptimizerApp() {
       <div className={cn("grid items-start gap-5", showPresets && "xl:grid-cols-[minmax(0,1fr)_18.5rem]")}>
         <div ref={buildRef} className="min-w-0 scroll-mt-32 xl:scroll-mt-24">
           <BuildPanel key={`${hero}:${viewRevision}`} hero={hero} mode={mode} selection={selection} draft={draft}
+            partyMode={prefs.partyMode}
+            onPartyMode={(partyMode) => updateWorkspace((p) => ({ ...p, partyMode }))}
             includeKillBonuses={prefs.includeKillBonuses}
             onIncludeKillBonuses={(includeKillBonuses) => updateWorkspace((p) => ({ ...p, includeKillBonuses }))}
+            ownedVesselsOnly={prefs.ownedVesselsOnly}
+            onOwnedVesselsOnly={(ownedVesselsOnly) => updateWorkspace((p) => ({ ...p, ownedVesselsOnly }))}
             onHero={(hero) => updateWorkspace((p) => ({ ...p, hero }))}
             onMode={(mode) => updateWorkspace((p) => ({ ...p, mode }))}
             onDraft={setDraft} onSave={save} creationControls={creationControls} />
         </div>
-        {showPresets && <PresetLibrary hero={hero} saved={saved} includeKillBonuses={prefs.includeKillBonuses}
+        {showPresets && <PresetLibrary hero={hero} saved={saved} includeKillBonuses={prefs.includeKillBonuses} ownedVesselsOnly={prefs.ownedVesselsOnly} partyMode={prefs.partyMode}
           activePreset={draft?.savedId ?? draft?.sourceId}
           activeMeta={!draft?.savedId && !draft?.sourceId && selection.kind === "meta" ? selection.buildId : undefined}
           onPreset={openPreset} onMeta={openMeta} />}

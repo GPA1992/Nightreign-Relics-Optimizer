@@ -6,7 +6,6 @@
  *   base   : quanto ele vale para o personagem em geral (lib/value.ts), para que as linhas secundárias
  *            da relíquia também contem (ex.: no Wylder, +2 Força vale; +2 dano de raio quase nada)
  * menos:
- *   linhas mortas: efeito de outro personagem ou sem valor nenhum (queremos relíquias 100% aproveitadas)
  *   maldições    : custo pelo tier da comunidade + o que elas tiram em números (ex.: −3 Força)
  * Cópias de um efeito que não empilha não somam; cópias que empilham valem 60% a partir da 2ª.
  *
@@ -20,6 +19,8 @@ import { SLOT_COLOR, type Relic, type RelicColor, type ScoringInventory } from "
 import { baseValue, curseBaseValue, profileOf } from "@/lib/value"
 
 export type Mode = "normal" | "deep"
+export type PartyMode = "solo" | "trio"
+export type EffectOptions = { includeKillBonuses?: boolean; partyMode?: PartyMode }
 
 type EffMeta = { slug: string; name: string; nf: number | null; stacks: boolean; group?: string | null; level?: number | null }
 type Goal = { slug: string; min: number; max: number; priority: "high" | "normal" | "low"; alternatives?: string[]; note?: string }
@@ -31,6 +32,7 @@ export type MetaBuild = {
   description?: string | null
   nightfarers: number[]
   signature: boolean
+  researched?: boolean
   modes: Mode[]
   kind: string
   cursePenalty: "none" | "mild" | "strong"
@@ -39,6 +41,7 @@ export type MetaBuild = {
   keyRelics?: string[]
   curseExceptions?: string[]
   source?: string
+  sources?: { title: string; url: string | null }[]
 }
 
 export type Vessel = { name: string; slots: number[]; owned: boolean }
@@ -51,6 +54,7 @@ type OptimizerFile = {
   builds: MetaBuild[]
   weights: Record<string, Record<string, number>>
   weightMagnitudes?: Record<string, Record<string, number>>
+  characterCurseExceptions?: Record<string, string[]>
   deepOnly: string[]
 }
 
@@ -61,8 +65,27 @@ const KILL_BONUSES = new Set([
   SLUG.get("attackPowerUpAfterDefeatingANightInvader"),
   SLUG.get("attackPowerPermanentlyIncreasedForEachEvergaolPrisonerDefeated"),
 ])
+const TRIO_EFFECTS = new Set([
+  "guardianDamageNegationForAlliesImproved",
+  "guardianRestoresAlliesHPWhenCharacterSkillUsed",
+  "guardianSlowlyRestoresNearbyAlliesHP",
+  "guardianCharacterSkillBoostsDamageNegationOfNearbyAllies",
+  "revenantExpendOwnHPToFullyHealNearbyAllies",
+  "attackBoostFromNearbyAllies",
+  "defeatingEnemiesRestoresHPForAlliesButNotForSelf",
+  "flaskAlsoHealsAllies",
+  "itemsConferEffectToAllNearbyAllies",
+  "raisedStaminaRecoveryForNearbyAlliesButNotForSelf",
+  "scholarAlliesTargetedByCharacterSkillGainBoostedAttack",
+  "undertakerContactWithAlliesRestoresTheirHpWhileUltimateArtIsActivated",
+].map((slug) => SLUG.get(slug)))
 
 export const isKillBonus = (key: number) => KILL_BONUSES.has(key)
+export const needsTrio = (key: number) => TRIO_EFFECTS.has(key)
+
+function isEffectIgnored(key: number, { includeKillBonuses, partyMode }: EffectOptions) {
+  return (includeKillBonuses === false && isKillBonus(key)) || (partyMode === "solo" && needsTrio(key))
+}
 
 export const HEROES = D.heroes.map((h) => h.name)
 export const heroId = (name: string) => D.heroes.find((h) => h.name === name)!.id
@@ -77,7 +100,7 @@ export function buildsFor(hero: string): { own: MetaBuild[]; generic: MetaBuild[
   const id = heroId(hero)
   const own = D.builds.filter((b) => b.nightfarers.length === 1 && b.nightfarers[0] === id)
   const generic = D.builds.filter((b) => !own.includes(b) && (b.nightfarers.length === 0 || b.nightfarers.includes(id)))
-  own.sort((a, b) => Number(b.signature) - Number(a.signature))
+  own.sort((a, b) => Number(!!b.researched) - Number(!!a.researched) || Number(b.signature) - Number(a.signature))
   return { own, generic }
 }
 
@@ -99,23 +122,27 @@ const BASE_W_CUSTOM = 0.6
 const BASE_W_META = 0.35
 /** abaixo disto (em pontos) a linha conta como morta */
 export const DEAD_LINE = 0.12
-const DEAD_PENALTY = 0.5
 
 const curseTier = (key: number) => D.curseTiers[String(key)] ?? "unknown"
 const stripHero = (s: string) => s.replace(/^\[\w+\]\s*/, "")
+
+function curseExceptions(nf: number, buildExceptions: string[] = []) {
+  const slugs = [...(D.characterCurseExceptions?.[String(nf)] ?? []), ...buildExceptions]
+  return new Set(slugs.map((slug) => SLUG.get(slug)).filter((key): key is number => key != null))
+}
 
 /* ---------- efeitos ativos (usado também pelo resumo) ---------- */
 
 export type ActiveEffect = { relic: Relic; effect: Relic["effects"][number]; meta: EffMeta | undefined }
 
 /** Efeitos que valem para o personagem (efeitos de outro personagem não fazem nada). */
-export function activeEffects(relics: Relic[], nf: number, includeKillBonuses = true): ActiveEffect[] {
+export function activeEffects(relics: Relic[], nf: number, options: EffectOptions = {}): ActiveEffect[] {
   const out: ActiveEffect[] = []
   for (const relic of relics)
     for (const effect of relic.effects) {
       const meta = EFF.get(effect.key)
       if (meta?.nf != null && meta.nf !== nf) continue
-      if (!includeKillBonuses && isKillBonus(effect.key)) continue
+      if (isEffectIgnored(effect.key, options)) continue
       out.push({ relic, effect, meta })
     }
   return out
@@ -137,6 +164,7 @@ export function dedupeStacking(list: ActiveEffect[]): ActiveEffect[] {
 /** Uma linha de efeito já avaliada. */
 type Item = {
   id: string
+  line: number
   stacks: boolean
   value: number
   curse?: boolean
@@ -151,8 +179,7 @@ type Item = {
 type Prepared = {
   relic: Relic
   items: Item[]
-  curses: number[]
-  dead: number
+  curses: { key: number; line: number }[]
   /** Limite superior da contribuição isolada para a pontuação. */
   gain: number
   /** valor de cada linha, na ordem de relic.effects (null = linha morta / outro personagem) */
@@ -164,7 +191,7 @@ type ModelGoal = { label: string; w: number; min: number; max: number }
 type Model = {
   nf: number
   mode: Mode
-  includeKillBonuses: boolean
+  effectOptions: EffectOptions
   goals: ModelGoal[]
   partLabels: string[]
   curseMult: number
@@ -197,14 +224,13 @@ function prepareLines(
   baseW: number
 ): Prepared {
   const items: Item[] = []
-  const curses: number[] = []
+  const curses: Prepared["curses"] = []
   const lineValues: number[] = []
-  let dead = 0
   r.effects.forEach((e, i) => {
     const meta = EFF.get(e.key)
     const otherHero = meta?.nf != null && meta.nf !== m.nf
     const deepOnlyInNormal = m.mode === "normal" && !!meta && D.deepOnly.includes(meta.slug)
-    const ignored = !m.includeKillBonuses && isKillBonus(e.key)
+    const ignored = isEffectIgnored(e.key, m.effectOptions)
     let value = 0
     let useful = 0
     if (!ignored && !otherHero && !deepOnlyInNormal) {
@@ -216,22 +242,20 @@ function prepareLines(
       const factor = magnitude ? Math.abs(magnitude[1]) / (reference?.[magnitude[0]] ?? 1) : 1
       const researchValue = weight === undefined ? undefined : weight / 8 * factor
       value = x.value + baseW * baseValue(e.name, e.stats, e.conditional, hero, !!e.hero, m.situationalFoci, researchValue)
-      items.push({ id: meta?.slug ?? `k${e.key}`, stacks: !!meta?.stacks, value, parts: x.parts, goals: x.goals, alts: x.alts })
+      items.push({ id: meta?.slug ?? `k${e.key}`, line: i, stacks: !!meta?.stacks, value, parts: x.parts, goals: x.goals, alts: x.alts })
       // linha que cumpre um objetivo do build de meta é aproveitada, mesmo com valor base baixo
       useful = x.goals?.length ? 1 : x.alts?.length ? ALT_FACTOR : 0
     }
-    const lineValue = Math.max(value, useful)
-    if (!ignored && lineValue < DEAD_LINE) dead++
-    lineValues.push(lineValue)
+    lineValues.push(Math.max(value, useful))
     if (e.curseKey != null) {
-      curses.push(e.curseKey)
+      curses.push({ key: e.curseKey, line: i })
       // números da maldição (ex.: −3 Força) — nunca deduplica, cada maldição pesa
       const parts = foci.map((f) => focusPoints(FOCUS_BY_ID[f], e.curse ?? "", e.curseStats) * (normOf(m, f) ?? 0))
       const value = parts.reduce((sum, part) => sum + part, baseW * curseBaseValue(e.curseStats, hero))
-      if (value !== 0 || parts.some(Boolean)) items.push({ id: `curse${r.handle}:${i}`, stacks: true, value, parts, curse: true })
+      if (value !== 0 || parts.some(Boolean)) items.push({ id: `curse${r.handle}:${i}`, line: i, stacks: true, value, parts, curse: true })
     }
   })
-  const p: Prepared = { relic: r, items, curses, dead, gain: 0, lineValues }
+  const p: Prepared = { relic: r, items, curses, gain: 0, lineValues }
   p.gain = evaluate(m, [p], false).total
   return p
 }
@@ -244,7 +268,7 @@ function curseCost(m: Model, ps: Prepared[]): number {
   let cost = 0
   const seenOnce = new Set<number>()
   for (const p of ps)
-    for (const k of p.curses) {
+    for (const { key: k } of p.curses) {
       if (m.exceptions.has(k)) continue
       const tier = curseTier(k)
       if (tier === "once") {
@@ -264,7 +288,6 @@ function evaluate(m: Model, ps: Prepared[], penalties: boolean) {
   let total = 0
   // A ordem de encaixe nos slots não altera qual cópia do efeito recebe peso integral.
   for (const p of [...ps].sort((a, b) => a.relic.handle - b.relic.handle)) {
-    total -= p.dead * DEAD_PENALTY
     for (const it of p.items) {
       const n = counts.get(it.id) ?? 0
       counts.set(it.id, n + 1)
@@ -286,25 +309,25 @@ function evaluate(m: Model, ps: Prepared[], penalties: boolean) {
   return { total, hits, parts }
 }
 
-function metaModel(build: MetaBuild, hero: string, mode: Mode, pool: Relic[], includeKillBonuses: boolean): Model {
+function metaModel(build: MetaBuild, hero: string, mode: Mode, pool: Relic[], effectOptions: EffectOptions): Model {
   const nf = heroId(hero)
   const m: Model = {
     nf,
     mode,
-    includeKillBonuses,
+    effectOptions,
     goals: [],
     partLabels: [],
     curseMult: CURSE_MULT[build.cursePenalty] ?? 0.5,
-    exceptions: new Set((build.curseExceptions ?? []).map((s) => SLUG.get(s)).filter((k): k is number => k != null)),
+    exceptions: curseExceptions(nf, build.curseExceptions),
     situationalFoci: build.id === "raider-dregs-rot" ? ["rot", "poison"] : [],
     missing: [],
     prepare: () => null,
   }
   const withKey = (slug: string) => {
     const key = SLUG.get(slug)
-    return key == null || (!includeKillBonuses && isKillBonus(key)) ? null : { ...EFF.get(key)!, key }
+    return key == null || isEffectIgnored(key, effectOptions) ? null : { ...EFF.get(key)!, key }
   }
-  const owned = (g: EffMeta & { key: number }) => pool.some((r) => r.effects.some((e) => matches(g, e.key)))
+  const owned = (g: EffMeta & { key: number }) => pool.some((r) => r.effects.some((e) => !isEffectIgnored(e.key, effectOptions) && matches(g, e.key)))
   const resolved: { main: EffMeta & { key: number }; alts: (EffMeta & { key: number })[] }[] = []
   const bannedKeys = new Set<number>()
   for (const g of [...build.goals, ...(build.characterGoals[String(nf)] ?? [])]) {
@@ -346,17 +369,17 @@ function metaModel(build: MetaBuild, hero: string, mode: Mode, pool: Relic[], in
   return m
 }
 
-function focusModel(foci: FocusId[], hero: string, mode: Mode, pool: Relic[], includeKillBonuses: boolean): Model {
+function focusModel(foci: FocusId[], hero: string, mode: Mode, pool: Relic[], effectOptions: EffectOptions): Model {
   const nf = heroId(hero)
   const profile = profileOf(hero)
   const m: Model = {
     nf,
     mode,
-    includeKillBonuses,
+    effectOptions,
     goals: [],
     partLabels: [...foci],
     curseMult: 1,
-    exceptions: new Set(),
+    exceptions: curseExceptions(nf),
     situationalFoci: foci,
     missing: [],
     prepare: () => null,
@@ -367,7 +390,7 @@ function focusModel(foci: FocusId[], hero: string, mode: Mode, pool: Relic[], in
   // normaliza cada foco: o melhor efeito que você tem para ele vale FOCUS_SCALE
   // (senão um foco com números grandes, como dano, engoliria outro, como sangramento)
   const norm = new Map<FocusId, number>()
-  const effects = activeEffects(pool, nf, includeKillBonuses)
+  const effects = activeEffects(pool, nf, effectOptions)
   for (const f of foci) {
     let best = 0
     for (const a of effects) best = Math.max(best, raw(f, a.effect))
@@ -417,20 +440,20 @@ function scoringDetail(m: Model, ev: ReturnType<typeof evaluate>): DetailRow[] {
     : m.goals.map((g, i) => ({ label: g.label, have: Math.min(ev.hits[i], g.max), max: g.max }))
 }
 
-type ScoringOptions = { includeKillBonuses?: boolean; inventory?: ScoringInventory }
+export type ScoringOptions = EffectOptions & { inventory?: ScoringInventory; ownedVesselsOnly?: boolean }
 
 function relicPool(mode: Mode, inventory?: ScoringInventory) {
   const relics = inventory?.relics ?? []
   return mode === "deep" ? relics : relics.filter((r) => !r.deep)
 }
 
-function modelFor(hero: string, mode: Mode, sel: Selection, { includeKillBonuses = true, inventory }: ScoringOptions = {}): Model | null {
+function modelFor(hero: string, mode: Mode, sel: Selection, { inventory, ...effects }: ScoringOptions = {}): Model | null {
   const pool = relicPool(mode, inventory)
   if (sel.kind === "meta") {
     const b = buildById(sel.buildId)
-    return b ? metaModel(b, hero, mode, pool, includeKillBonuses) : null
+    return b ? metaModel(b, hero, mode, pool, effects) : null
   }
-  return sel.foci.length ? focusModel(sel.foci, hero, mode, pool, includeKillBonuses) : null
+  return sel.foci.length ? focusModel(sel.foci, hero, mode, pool, effects) : null
 }
 
 /** Régua do otimizador para pontuar combinações escolhidas à mão (null = relíquia proibida no build). */
@@ -452,13 +475,44 @@ export function scoreRelics(hero: string, mode: Mode, sel: Selection, relics: Re
   return makeScorer(hero, mode, sel, options)?.(relics) ?? null
 }
 
+const roundedScore = (score: number) => Math.round(score * 100) / 100
+
+/** Atribui a variação da nota aos efeitos e maldições, na ordem em que aparecem na relíquia. */
+function scoreSlot(m: Model, prepared: Prepared[], index: number, filledScore: number) {
+  const relic = prepared[index]
+  const emptyScore = roundedScore(evaluate(m, prepared.filter((_, i) => i !== index), true).total)
+  const partial: Prepared = { ...relic, items: [], curses: [] }
+  const combination = [...prepared]
+  combination[index] = partial
+  let previous = emptyScore
+  const difference = () => {
+    const next = roundedScore(evaluate(m, combination, true).total)
+    const points = roundedScore(next - previous)
+    previous = next
+    return points
+  }
+  const lines = relic.relic.effects.map((_, line) => {
+    const items = relic.items.filter((item) => item.line === line)
+    const effects = items.filter((item) => !item.curse)
+    partial.items.push(...effects)
+    const effect = effects.length ? difference() : 0
+    const curses = relic.curses.filter((entry) => entry.line === line)
+    if (!curses.length) return { effect }
+    partial.items.push(...items.filter((item) => item.curse))
+    partial.curses.push(...curses)
+    return { effect, curse: difference() }
+  })
+  return { points: roundedScore(filledScore - emptyScore), lines }
+}
+
 /** A bancada pontua também combinações fora das regras da busca e sinaliza as relíquias excluídas. */
 export function makeReviewer(hero: string, mode: Mode, sel: Selection, options?: ScoringOptions) {
   const m = modelFor(hero, mode, sel, options)
   if (!m) return null
   const cache = new Map<number, { prepared: Prepared; excluded: boolean }>()
-  return (relics: (Relic | null)[]) => {
-    const active = relics.slice(0, mode === "deep" ? 6 : 3).filter((r): r is Relic => r !== null)
+  return (relics: (Relic | null)[], explainSlot?: number) => {
+    const modeRelics = relics.slice(0, mode === "deep" ? 6 : 3)
+    const active = modeRelics.filter((r): r is Relic => r !== null)
     const entries = active.map((relic) => {
       const cached = cache.get(relic.handle)
       if (cached) return cached
@@ -469,8 +523,12 @@ export function makeReviewer(hero: string, mode: Mode, sel: Selection, options?:
     })
     const ps = entries.map((entry) => entry.prepared)
     const ev = evaluate(m, ps, true)
+    const score = roundedScore(ev.total)
+    const target = explainSlot === undefined ? null : modeRelics[explainSlot]
+    const index = target ? active.indexOf(target) : -1
     return {
-      score: Math.round(ev.total * 100) / 100,
+      score,
+      slotImpact: index < 0 ? undefined : scoreSlot(m, ps, index, score),
       detail: scoringDetail(m, ev),
       lineValues: new Map(ps.map((p) => [p.relic.handle, p.lineValues])),
       excluded: entries.filter((entry) => entry.excluded).map((entry) => entry.prepared.relic.handle),
@@ -489,11 +547,14 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
   if (top <= 0) return []
   const pool = relicPool(mode, options?.inventory)
   if (!pool.length) return []
+  const vessels = vesselsFor(hero, options?.inventory?.ownedVessels)
+    .filter((vessel) => !options?.ownedVesselsOnly || vessel.owned)
+  if (!vessels.length) return []
   const m = modelFor(hero, mode, sel, options)
   if (!m) return []
 
   const prepared = pool.map((r) => m.prepare(r)).filter((p): p is Prepared =>
-    !!p && (m.includeKillBonuses || p.items.length > 0 || p.curses.length > 0 || p.dead > 0))
+    !!p && ((m.effectOptions.includeKillBonuses !== false && m.effectOptions.partyMode !== "solo") || p.items.length > 0 || p.curses.length > 0))
   const n = mode === "normal" ? 3 : 6
   const required = m.goals.flatMap((g, i) => g.min === 1 ? [{ index: i, weight: g.w }] : []).slice(0, 31)
   const requiredHits = new Map(prepared.map((p) => [p, required.reduce((mask, goal, i) =>
@@ -516,8 +577,7 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
   const picked: Candidate[] = []
   const floor = () => picked.length < top ? -Infinity : picked[picked.length - 1].score
 
-  const vessels = vesselsFor(hero, options?.inventory?.ownedVessels)
-  for (const vessel of [...vessels].sort((a, b) => Number(b.owned) - Number(a.owned))) {
+  for (const vessel of vessels.sort((a, b) => Number(b.owned) - Number(a.owned))) {
     const colors = vessel.slots.slice(0, n)
     const order = colors.map((_, i) => i).sort((a, b) => Number(a >= 3) - Number(b >= 3) || colors[a] - colors[b])
     const options = order.map((i) => optionsFor(colors[i], i >= 3))
@@ -592,8 +652,8 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
   })
 }
 
-export function scoreMetaBuild(hero: string, buildId: string, includeKillBonuses: boolean, inventory: ScoringInventory): Record<Mode, number | null> {
+export function scoreMetaBuild(hero: string, buildId: string, options: ScoringOptions): Record<Mode, number | null> {
   const selection = { kind: "meta", buildId } as const
-  const score = (mode: Mode) => optimize(hero, mode, selection, 1, { includeKillBonuses, inventory })[0]?.score ?? null
+  const score = (mode: Mode) => optimize(hero, mode, selection, 1, options)[0]?.score ?? null
   return { normal: score("normal"), deep: score("deep") }
 }

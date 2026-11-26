@@ -9,13 +9,13 @@ import { filterRelics, RelicFilters, useRelicFilters } from "@/components/relic-
 import { useT } from "@/lib/i18n"
 import { SLOT_COLOR, type Relic, type Stat } from "@/lib/relics"
 import { useSave } from "@/lib/save-store"
-import { isKillBonus, type makeReviewer, type Vessel } from "@/lib/optimizer"
+import { isKillBonus, needsTrio, type makeReviewer, type PartyMode, type Vessel } from "@/lib/optimizer"
 import { fitsSlot } from "@/lib/workspace"
 import { cn } from "@/lib/utils"
 
-export function RelicPicker({ relics, vessel, slot, review, includeKillBonuses, onChoose, onClose }: {
+export function RelicPicker({ relics, vessel, slot, review, includeKillBonuses, partyMode, onChoose, onClose }: {
   relics: (Relic | null)[]; vessel: Vessel; slot: number
-  review: ReturnType<typeof makeReviewer>; includeKillBonuses: boolean; onChoose: (r: Relic | null) => void; onClose: () => void
+  review: ReturnType<typeof makeReviewer>; includeKillBonuses: boolean; partyMode: PartyMode; onChoose: (r: Relic | null) => void; onClose: () => void
 }) {
   const t = useT()
   const { inventory } = useSave()
@@ -34,8 +34,13 @@ export function RelicPicker({ relics, vessel, slot, review, includeKillBonuses, 
     return inventory.relics.filter((r) => fitsSlot(r, vessel, slot) && !equipped.has(r.handle)).map((r) => {
       const candidate = [...relics]
       candidate[slot] = r
-      const rating = review?.(candidate)
-      return { r, delta: rating ? Math.round((rating.score - baseline) * 100) / 100 : null, excluded: rating?.excluded.includes(r.handle) }
+      const rating = review?.(candidate, slot)
+      return {
+        r,
+        delta: rating ? Math.round((rating.score - baseline) * 100) / 100 : null,
+        slotImpact: rating?.slotImpact,
+        excluded: rating?.excluded.includes(r.handle),
+      }
     }).sort((a, b) => Number(!!a.excluded) - Number(!!b.excluded) || (b.delta ?? 0) - (a.delta ?? 0))
   }, [relics, review, slot, vessel, inventory])
   const available = useMemo(() => entries.map(({ r }) => r), [entries])
@@ -44,6 +49,9 @@ export function RelicPicker({ relics, vessel, slot, review, includeKillBonuses, 
   const color = SLOT_COLOR[vessel.slots[slot]]
   const current = relics[slot]
   const number = new Intl.NumberFormat(t.lang === "pt" ? "pt-BR" : "en", { maximumFractionDigits: 2, signDisplay: "exceptZero" })
+  const comparison = current ? t.ui.versusEquippedRelic : t.ui.versusEmptySlot
+  const effectPoints = (points: number | undefined) => points === undefined ? undefined
+    : <ScorePoints points={points} number={number} label={t.ui.effectScore} />
 
   return (
     <aside ref={panelRef} id="relic-picker" aria-labelledby="relic-picker-title" className="order-first min-w-0 scroll-mt-32 rounded-2xl border border-sky-400/20 bg-card/60 lg:sticky lg:top-20 lg:order-none lg:flex lg:max-h-[calc(100dvh-6rem)] lg:flex-col"
@@ -74,22 +82,36 @@ export function RelicPicker({ relics, vessel, slot, review, includeKillBonuses, 
         </div>
       </div>
       <ul ref={listRef} className="max-h-[55dvh] min-h-0 space-y-1 overflow-y-auto overscroll-contain p-3 lg:max-h-none">
-        {items.map(({ r, delta, excluded }) => (
+        {items.map(({ r, delta, slotImpact, excluded }) => (
           <li key={r.handle}>
             <button type="button" aria-pressed={r.handle === current?.handle} onClick={() => onChoose(r)}
               className="block w-full rounded-xl border bg-background/35 px-3 py-2.5 text-left hover:bg-muted aria-pressed:border-sky-400/30 aria-pressed:bg-sky-400/10">
               <span className="flex items-center gap-2.5">
                 <RelicIcon iconId={r.iconId} color={r.color} size={r.size} deep={r.deep} className="size-8 shrink-0" />
                 <span className="min-w-0 flex-1 text-sm font-medium">{t.relic(r.name)}</span>
-                {r.handle === current?.handle ? <CheckIcon className="size-4 shrink-0 text-sky-300" />
-                  : delta !== null && <span aria-label={`${t.ui.scoreDelta} ${number.format(delta)}`} className={cn("text-sm font-semibold tabular-nums", delta > 0 ? "text-emerald-300" : delta < 0 ? "text-curse" : "text-muted-foreground")}>{number.format(delta)}</span>}
+                {r.handle === current?.handle && <CheckIcon className="size-4 shrink-0 text-sky-300" />}
+                {delta !== null && r.handle !== current?.handle && (
+                  <span className="shrink-0 text-right">
+                    <ScorePoints points={delta} number={number} label={t.ui.scoreDelta} className="text-sm" />
+                    <span className="block text-[10px] text-muted-foreground">{comparison}</span>
+                  </span>
+                )}
               </span>
+              {current && slotImpact && (
+                <span className="mt-1 flex justify-end gap-1.5 text-[10px] text-muted-foreground">
+                  <ScorePoints points={slotImpact.points} number={number} label={t.ui.scoreDelta} />
+                  {t.ui.versusEmptySlot}
+                </span>
+              )}
               <span className="mt-2 block divide-y divide-border/60 border-t">
                 {r.effects.map((effect, i) => (
                   <span key={i} className="block py-1.5 last:pb-0">
-                    <PickerEffect name={effect.name} icon={effect.icon} stats={effect.stats} hero={effect.hero} ignored={!includeKillBonuses && isKillBonus(effect.key)} />
+                    <PickerEffect name={effect.name} icon={effect.icon} stats={effect.stats} hero={effect.hero}
+                      ignored={partyMode === "solo" && needsTrio(effect.key) ? t.ui.ignoredInSolo
+                        : !includeKillBonuses && isKillBonus(effect.key) ? t.ui.ignoredInScore : undefined}
+                      points={effectPoints(slotImpact?.lines[i]?.effect)} />
                     {effect.curse && <span className="mt-1.5 ml-6 block">
-                      <PickerEffect name={effect.curse} icon={effect.curseIcon} stats={effect.curseStats} curse />
+                      <PickerEffect name={effect.curse} icon={effect.curseIcon} stats={effect.curseStats} curse points={effectPoints(slotImpact?.lines[i]?.curse)} />
                     </span>}
                   </span>
                 ))}
@@ -104,7 +126,17 @@ export function RelicPicker({ relics, vessel, slot, review, includeKillBonuses, 
   )
 }
 
-function PickerEffect({ name, icon, stats, hero, curse, ignored }: { name: string; icon: number | null; stats: Stat[]; hero?: string | null; curse?: boolean; ignored?: boolean }) {
+function ScorePoints({ points, number, label, className }: {
+  points: number; number: Intl.NumberFormat; label: string; className?: string
+}) {
+  const value = number.format(points)
+  return <span aria-label={`${label} ${value}`} title={label} className={cn("min-w-10 shrink-0 text-right font-semibold tabular-nums",
+    points > 0 ? "text-emerald-300" : points < 0 ? "text-curse" : "text-muted-foreground", className)}>{value}</span>
+}
+
+function PickerEffect({ name, icon, stats, hero, curse, ignored, points }: {
+  name: string; icon: number | null; stats: Stat[]; hero?: string | null; curse?: boolean; ignored?: string; points?: React.ReactNode
+}) {
   const t = useT()
   const label = t.effect(name).replace(/^\[\w+\]\s*/, "")
   const values = [...new Set(stats.map(([key, value]) => t.statValue(key, value)))].filter((value) => !label.endsWith(` ${value}`))
@@ -114,9 +146,10 @@ function PickerEffect({ name, icon, stats, hero, curse, ignored }: { name: strin
       <span className="min-w-0 flex-1 pt-0.5">
         {hero && <span className="mr-1.5 text-[10px] font-medium text-muted-foreground">{t.hero(hero)}</span>}
         <span>{label}</span>
-        {ignored && <span className="ml-1.5 text-[10px] text-muted-foreground">· {t.ui.ignoredInScore}</span>}
+        {ignored && <span className="ml-1.5 text-[10px] text-muted-foreground">· {ignored}</span>}
       </span>
       {values.length > 0 && <span className={cn("max-w-[35%] pt-0.5 text-right tabular-nums", curse ? "text-curse/80" : "text-muted-foreground")}>{values.join(" · ")}</span>}
+      {points}
     </span>
   )
 }

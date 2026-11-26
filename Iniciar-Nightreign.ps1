@@ -6,6 +6,12 @@ param(
 $ErrorActionPreference = 'Stop'
 $appDir = Join-Path $PSScriptRoot 'nr-opt'
 
+foreach ($required in @('package.json', 'package-lock.json')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $appDir $required) -PathType Leaf)) {
+        throw "Nao encontrei nr-opt/$required. Extraia o ZIP inteiro e abra Iniciar-Nightreign.cmd na pasta extraida."
+    }
+}
+
 function Get-CompatibleNode {
     $command = Get-Command node.exe -ErrorAction SilentlyContinue
     if ($command) {
@@ -37,7 +43,7 @@ try {
     $next = 'node_modules/next/dist/bin/next'
     if (-not (Test-Path -LiteralPath $next) -or -not (Test-Path -LiteralPath $stamp) -or (Get-Content -LiteralPath $stamp) -ne $lockHash) {
         Write-Host 'Instalando as dependencias do app...'
-        & $npm ci --no-audit --no-fund
+        & $npm ci --include=dev --no-audit --no-fund
         if ($LASTEXITCODE -ne 0) { throw 'Falha ao instalar as dependencias com npm ci.' }
         Set-Content -LiteralPath $stamp -Value $lockHash -Encoding ASCII
     }

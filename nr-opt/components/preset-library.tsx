@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { BookmarkIcon, SearchIcon } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { useT } from "@/lib/i18n"
-import { buildsFor, scoreMetaBuild, type MetaBuild } from "@/lib/optimizer"
+import { buildsFor, scoreMetaBuild, type MetaBuild, type PartyMode } from "@/lib/optimizer"
 import { type MetaScoreRequest, type MetaScoreRow } from "@/lib/meta-scores.worker"
 import { type Preset } from "@/lib/workspace"
 import { useSave } from "@/lib/save-store"
@@ -14,13 +14,14 @@ import { cn } from "@/lib/utils"
 type Scores = Record<string, MetaScoreRow["scores"]>
 const META_COLUMNS = "grid grid-cols-[minmax(0,1fr)_3rem_0.625rem_3.75rem] items-center gap-x-1.5 px-2.5"
 
-function useMetaScores(hero: string, buildIds: string[], includeKillBonuses: boolean, inventory: ScoringInventory) {
-  const key = `${hero}:${includeKillBonuses}`
+function useMetaScores(hero: string, buildIds: string[], includeKillBonuses: boolean, inventory: ScoringInventory, ownedVesselsOnly: boolean, partyMode: PartyMode) {
+  const key = `${hero}:${includeKillBonuses}:${ownedVesselsOnly}:${partyMode}`
   const cache = useRef(new WeakMap<ScoringInventory, Map<string, Scores>>())
   const [latest, setLatest] = useState<{ key: string; inventory: ScoringInventory; scores: Scores }>()
 
   useEffect(() => {
     if (!inventory.relics.length) return
+    const scoring = { includeKillBonuses, inventory, ownedVesselsOnly, partyMode }
     let timer: number | undefined
     let worker: Worker | undefined
     let cancelled = false
@@ -38,7 +39,7 @@ function useMetaScores(hero: string, buildIds: string[], includeKillBonuses: boo
         if (cancelled) return
         const id = buildIds.find((id) => !scores[id])
         if (!id) return
-        accept({ id, scores: scoreMetaBuild(hero, id, includeKillBonuses, inventory) })
+        accept({ id, scores: scoreMetaBuild(hero, id, scoring) })
         fallback()
       }, 0)
     }
@@ -54,7 +55,7 @@ function useMetaScores(hero: string, buildIds: string[], includeKillBonuses: boo
           if (pending.every((id) => scores[id])) worker?.terminate()
         }
         worker.onerror = () => { worker?.terminate(); fallback() }
-        worker.postMessage({ hero, buildIds: pending, includeKillBonuses, inventory } satisfies MetaScoreRequest)
+        worker.postMessage({ hero, buildIds: pending, scoring } satisfies MetaScoreRequest)
       } catch {
         worker?.terminate()
         fallback()
@@ -66,13 +67,14 @@ function useMetaScores(hero: string, buildIds: string[], includeKillBonuses: boo
       window.clearTimeout(timer)
       worker?.terminate()
     }
-  }, [key, hero, buildIds, includeKillBonuses, inventory])
+  }, [key, hero, buildIds, includeKillBonuses, inventory, ownedVesselsOnly, partyMode])
 
   return latest?.key === key && latest.inventory === inventory ? latest.scores : undefined
 }
 
-export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKillBonuses, onPreset, onMeta }: {
-  hero: string; saved: Preset[]; activePreset?: string; activeMeta?: string; includeKillBonuses: boolean
+export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKillBonuses, ownedVesselsOnly, partyMode, onPreset, onMeta }: {
+  hero: string; saved: Preset[]; activePreset?: string; activeMeta?: string; includeKillBonuses: boolean; ownedVesselsOnly: boolean
+  partyMode: PartyMode
   onPreset: (preset: Preset) => void; onMeta: (build: MetaBuild) => void
 }) {
   const t = useT()
@@ -83,7 +85,7 @@ export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKi
     return [...own, ...generic]
   }, [hero])
   const buildIds = useMemo(() => builds.map(({ id }) => id), [builds])
-  const scores = useMetaScores(hero, buildIds, includeKillBonuses, inventory)
+  const scores = useMetaScores(hero, buildIds, includeKillBonuses, inventory, ownedVesselsOnly, partyMode)
   const number = new Intl.NumberFormat(t.lang === "pt" ? "pt-BR" : "en", { maximumFractionDigits: 2 })
   const format = (score?: number | null) => score != null ? number.format(score) : "—"
   const normalize = (value: string) => value.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
