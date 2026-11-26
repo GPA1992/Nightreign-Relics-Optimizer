@@ -1,6 +1,8 @@
 param(
     [ValidateRange(1024, 65515)] [int] $Port = 3000,
-    [switch] $NoBrowser
+    [switch] $NoBrowser,
+    # Modo desenvolvimento (recarrega ao editar o codigo, mas e bem mais lento).
+    [switch] $Dev
 )
 
 $ErrorActionPreference = 'Stop'
@@ -48,6 +50,27 @@ try {
         Set-Content -LiteralPath $stamp -Value $lockHash -Encoding ASCII
     }
 
+    if (-not $Dev) {
+        # Versao otimizada: compila uma vez e so recompila quando o codigo muda.
+        $sources = @('app', 'components', 'lib', 'public') |
+            Where-Object { Test-Path -LiteralPath $_ } |
+            ForEach-Object { Get-ChildItem -LiteralPath $_ -Recurse -File } |
+            Sort-Object FullName |
+            ForEach-Object { "$($_.FullName)|$($_.Length)|$($_.LastWriteTimeUtc.Ticks)" }
+        $sources += @('data/optimizer.json', 'next.config.ts', 'tsconfig.json', 'package-lock.json', 'postcss.config.mjs') |
+            Where-Object { Test-Path -LiteralPath $_ } |
+            ForEach-Object { (Get-FileHash -LiteralPath $_).Hash }
+        $sha = [Security.Cryptography.SHA256]::Create()
+        $buildHash = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($sources -join "`n")))).Replace('-', '')
+        $buildStamp = '.next/.nightreign-build'
+        if (-not (Test-Path -LiteralPath '.next/BUILD_ID') -or -not (Test-Path -LiteralPath $buildStamp) -or (Get-Content -LiteralPath $buildStamp) -ne $buildHash) {
+            Write-Host 'Compilando a versao otimizada do app (so na primeira vez ou depois de atualizar)...'
+            & $node.Source $next build
+            if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o app. Veja a mensagem acima ou rode com -Dev.' }
+            Set-Content -LiteralPath $buildStamp -Value $buildHash -Encoding ASCII
+        }
+    }
+
     $availablePort = $null
     for ($candidate = $Port; $candidate -lt $Port + 20; $candidate++) {
         $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $candidate)
@@ -84,7 +107,8 @@ try {
             }
         }
     }
-    & $node.Source $next dev --hostname 127.0.0.1 --port $availablePort
+    $command = if ($Dev) { 'dev' } else { 'start' }
+    & $node.Source $next $command --hostname 127.0.0.1 --port $availablePort
     if ($LASTEXITCODE -ne 0) { throw 'O servidor Next.js foi encerrado. Veja a mensagem acima.' }
 } finally {
     if ($browserJob) { Remove-Job -Job $browserJob -Force -ErrorAction SilentlyContinue }

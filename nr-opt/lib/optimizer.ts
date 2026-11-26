@@ -9,7 +9,7 @@
  *   maldições    : custo pelo tier da comunidade + o que elas tiram em números (ex.: −3 Força)
  * Cópias de um efeito que não empilha não somam; cópias que empilham valem 60% a partir da 2ª.
  *
- * BUSCA — exaustiva com poda (branch & bound):
+ * BUSCA — exaustiva com poda (branch & bound), roda num Web Worker (lib/optimizer-client.ts):
  *   percorre os slots de cada cálice, cortando ramos quando o teto da pontuação já está abaixo
  *   da última opção do ranking. O teto ignora mínimos e valores negativos de efeitos repetíveis.
  */
@@ -309,6 +309,226 @@ function evaluate(m: Model, ps: Prepared[], penalties: boolean) {
   return { total, hits, parts }
 }
 
+/**
+ * Versão compilada de `evaluate(m, ps, penalties).total` para a busca: mesma regra, mas com
+ * índices numéricos e buffers reaproveitados (sem Map, sort ou alocações por chamada).
+ * A cópia de menor handle de cada efeito vale integral; as demais valem EXTRA_STACK se empilham.
+ */
+function compileEvaluator(m: Model, prepared: Prepared[]) {
+  const ids = new Map<string, number>()
+  const stacks: boolean[] = []
+  type Compiled = { handle: number; idx: number[]; val: number[]; pos: number[]; goals: (number[] | undefined)[]; alts: (number[] | undefined)[]; cost: number; once: number[] }
+  const compiled = new Map<Prepared, Compiled>()
+  for (const p of prepared) {
+    const c: Compiled = { handle: p.relic.handle, idx: [], val: [], pos: [], goals: [], alts: [], cost: 0, once: [] }
+    for (const it of p.items) {
+      let k = ids.get(it.id)
+      if (k === undefined) {
+        k = ids.size
+        ids.set(it.id, k)
+        stacks[k] = it.stacks
+      }
+      c.idx.push(k)
+      c.val.push(it.value)
+      c.pos.push(it.curse ? it.value : Math.max(0, it.value))
+      c.goals.push(it.goals?.length ? it.goals : undefined)
+      c.alts.push(it.alts?.length ? it.alts : undefined)
+    }
+    for (const { key } of p.curses) {
+      if (m.exceptions.has(key)) continue
+      const tier = curseTier(key)
+      if (tier === "once") c.once.push(key)
+      else c.cost += CURSE_COST[tier] ?? CURSE_COST.unknown
+    }
+    compiled.set(p, c)
+  }
+  const size = ids.size
+  const count = new Int32Array(size)
+  const minHandle = new Float64Array(size)
+  const firstRelic = new Int32Array(size)
+  const firstLine = new Int32Array(size)
+  const firstValue = new Float64Array(size)
+  const others = new Float64Array(size)
+  const touched = new Int32Array(size)
+  const goalCount = m.goals.length
+  const hits = new Int32Array(goalCount)
+  const alt = new Uint8Array(goalCount)
+  const onceSeen: number[] = []
+  const list: Compiled[] = []
+
+  /**
+   * goals=false: só efeitos e maldições (sem objetivos).
+   * Depois da chamada, `hits`/`alt` guardam o estado dos objetivos de `ps` (usado pelo teto).
+   */
+  const core = (ps: Prepared[], penalties: boolean, goalsOn = true) => {
+    list.length = 0
+    for (const p of ps) list.push(compiled.get(p)!)
+    let used = 0
+    for (let r = 0; r < list.length; r++) {
+      const c = list[r]
+      const values = penalties ? c.val : c.pos
+      for (let j = 0; j < c.idx.length; j++) {
+        const k = c.idx[j]
+        const v = values[j]
+        if (count[k] === 0) {
+          touched[used++] = k
+          minHandle[k] = c.handle
+          firstRelic[k] = r
+          firstLine[k] = j
+          firstValue[k] = v
+          others[k] = 0
+        } else if (c.handle < minHandle[k]) {
+          others[k] += firstValue[k]
+          minHandle[k] = c.handle
+          firstRelic[k] = r
+          firstLine[k] = j
+          firstValue[k] = v
+        } else others[k] += v
+        count[k]++
+      }
+    }
+    let total = 0
+    for (let t = 0; t < used; t++) {
+      const k = touched[t]
+      total += firstValue[k] + (stacks[k] ? others[k] * EXTRA_STACK : 0)
+    }
+    if (goalCount && goalsOn) {
+      hits.fill(0)
+      alt.fill(0)
+      for (let r = 0; r < list.length; r++) {
+        const c = list[r]
+        for (let j = 0; j < c.idx.length; j++) {
+          const goals = c.goals[j]
+          const alts = c.alts[j]
+          if (!goals && !alts) continue
+          const k = c.idx[j]
+          if (!stacks[k] && (firstRelic[k] !== r || firstLine[k] !== j)) continue
+          if (goals) for (const g of goals) hits[g]++
+          if (alts) for (const g of alts) alt[g] = 1
+        }
+      }
+      for (let i = 0; i < goalCount; i++) {
+        const g = m.goals[i]
+        const n = Math.min(hits[i], g.max)
+        if (n) total += g.w * (1 + EXTRA_STACK * (n - 1))
+        else if (alt[i]) total += g.w * ALT_FACTOR
+        if (penalties && g.min && n < g.min) total -= g.w
+      }
+    }
+    for (let t = 0; t < used; t++) count[touched[t]] = 0
+    let cost = 0
+    onceSeen.length = 0
+    for (const c of list) {
+      cost += c.cost
+      for (const key of c.once) {
+        cost += onceSeen.includes(key) ? CURSE_COST.avoid : CURSE_COST.once
+        onceSeen.push(key)
+      }
+    }
+    return total - cost * m.curseMult
+  }
+
+  /*
+   * Teto justo para a poda, dependente do que já foi escolhido (S). Para T nos slots restantes:
+   *   efeitos(S∪T) ≤ efeitos(S) + Σ efeitos(t)        (cópias extras valem menos; valores ≥ 0)
+   *   maldições(S∪T) ≥ maldições(S) + Σ maldições(t)   (repetir "once" custa mais)
+   *   objetivos: o ganho de t sobre o estado de S só diminui conforme mais relíquias entram
+   *   (curva côncava com teto). No estado "só alternativa" a curva não é côncava (0,4·w e depois 0,6·w),
+   *   então ali cada acerto conta 0,6·w.
+   * Logo f(S∪T) ≤ f(S) + Σ_slots max_t ganho(t | S). Como ganho(t | S) ≤ gain(t) e as opções estão
+   * em ordem de gain, a varredura de cada slot para quando gain(t) não supera o melhor achado.
+   */
+  type GoalTouch = { hits: [number, number][]; alts: number[]; alone: number }
+  const touch = new Map<Prepared, GoalTouch>()
+  for (const p of prepared) {
+    const c = compiled.get(p)!
+    const counts = new Map<number, number>()
+    const alts = new Set<number>()
+    const seen = new Set<number>()
+    c.idx.forEach((k, j) => {
+      // mesma regra do evaluate: cópia repetida de efeito que não empilha não conta
+      if (!stacks[k] && seen.has(k)) return
+      seen.add(k)
+      c.goals[j]?.forEach((g) => counts.set(g, (counts.get(g) ?? 0) + 1))
+      c.alts[j]?.forEach((g) => alts.add(g))
+    })
+    touch.set(p, { hits: [...counts], alts: [...alts].filter((g) => !counts.has(g)), alone: core([p], false, false) })
+  }
+  const goalValue = (g: number, n: number, withAlt: boolean) => {
+    const goal = m.goals[g]
+    const capped = Math.min(n, goal.max)
+    return capped ? goal.w * (1 + EXTRA_STACK * (capped - 1)) : withAlt ? goal.w * ALT_FACTOR : 0
+  }
+  const sHits = new Int32Array(goalCount)
+  const sAlt = new Uint8Array(goalCount)
+  const gainGiven = (p: Prepared) => {
+    const t = touch.get(p)!
+    let value = t.alone
+    for (const [g, c] of t.hits) {
+      const h = sHits[g]
+      value += h === 0 && sAlt[g]
+        ? EXTRA_STACK * m.goals[g].w * c
+        : goalValue(g, h + c, true) - goalValue(g, h, !!sAlt[g])
+    }
+    for (const g of t.alts) if (sHits[g] === 0 && !sAlt[g]) value += m.goals[g].w * ALT_FACTOR
+    return value
+  }
+
+  /** Prepara o teto para uma ordem de slots (options[i] = opções do i-ésimo slot, em ordem de gain). */
+  const ceiling = (options: (Prepared | null)[][]) => {
+    const n = options.length
+    // acertos máximos possíveis por objetivo a partir de cada slot (para penalidades já certas)
+    const reach = Array.from({ length: n + 1 }, () => new Int32Array(goalCount))
+    for (let i = n - 1; i >= 0; i--) {
+      const slotMax = new Int32Array(goalCount)
+      for (const p of options[i]) if (p) for (const [g, c] of touch.get(p)!.hits) slotMax[g] = Math.max(slotMax[g], c)
+      for (let g = 0; g < goalCount; g++) reach[i][g] = reach[i + 1][g] + slotMax[g]
+    }
+    const required = m.goals.flatMap((goal, g) => goal.min === 1 ? [g] : [])
+    // por slot, as opções que acertam cada objetivo obrigatório (mantém a ordem de gain)
+    const hitters = options.map((list) => required.map((g) => list.filter((p): p is Prepared => !!p && touch.get(p)!.hits.some(([x]) => x === g))))
+    const best = new Float64Array(n)
+    const bestOf = (list: (Prepared | null)[]) => {
+      let top = 0
+      for (const p of list) {
+        if (!p) continue
+        if (p.gain <= top + 1e-9) break
+        const value = gainGiven(p)
+        if (value > top) top = value
+      }
+      return top
+    }
+    /** teto de qualquer combinação que complete `ps` usando os slots a partir de `from` */
+    return (ps: Prepared[], from: number) => {
+      let total = core(ps, false)
+      sHits.set(hits)
+      sAlt.set(alt)
+      for (let j = from; j < n; j++) {
+        best[j] = bestOf(options[j])
+        total += best[j]
+      }
+      // objetivo obrigatório ainda sem acerto: um slot troca seu melhor por quem acerta, ou paga a penalidade
+      let loss = 0
+      required.forEach((g, r) => {
+        if (sHits[g]) return
+        let cheapest = m.goals[g].w
+        for (let j = from; j < n && cheapest > 0; j++) {
+          if (hitters[j][r].length) cheapest = Math.min(cheapest, best[j] - bestOf(hitters[j][r]))
+        }
+        loss = Math.max(loss, cheapest)
+      })
+      total -= loss
+      for (let g = 0; g < goalCount; g++) {
+        const goal = m.goals[g]
+        if (goal.min > 1 && sHits[g] + reach[from][g] < goal.min) total -= goal.w
+      }
+      return total
+    }
+  }
+
+  return Object.assign((ps: Prepared[], penalties: boolean) => core(ps, penalties), { ceiling })
+}
+
 function metaModel(build: MetaBuild, hero: string, mode: Mode, pool: Relic[], effectOptions: EffectOptions): Model {
   const nf = heroId(hero)
   const m: Model = {
@@ -417,6 +637,61 @@ function focusModel(foci: FocusId[], hero: string, mode: Mode, pool: Relic[], ef
 }
 
 /* ---------- busca ---------- */
+
+/**
+ * Nota da k-ésima melhor combinação achada por guloso + trocas de um slot, em todos os cálices
+ * (menos uma folga). Serve de piso para a busca exata cortar ramos cedo.
+ */
+function seedFloor(vessels: (Prepared | null)[][][], score: (ps: Prepared[], penalties: boolean) => number, top: number) {
+  const found = new Map<string, number>()
+  const ps: Prepared[] = []
+  const evaluate = (slots: (Prepared | null)[]) => {
+    ps.length = 0
+    for (const p of slots) if (p) ps.push(p)
+    const value = score(ps, true)
+    const key = ps.map((p) => p.relic.handle).sort().join(",")
+    if (!found.has(key)) found.set(key, value)
+    return value
+  }
+  for (const options of vessels) {
+    const slots = options.map(() => null as Prepared | null)
+    let current = evaluate(slots)
+    // guloso: cada slot recebe a opção que mais sobe a nota
+    for (let i = 0; i < options.length; i++) {
+      let best = slots[i]
+      for (const p of options[i]) {
+        if (p && slots.includes(p)) continue
+        slots[i] = p
+        const value = evaluate(slots)
+        if (value > current + 1e-12) {
+          current = value
+          best = p
+        }
+      }
+      slots[i] = best
+    }
+    // trocas: repete enquanto alguma troca de um slot melhorar
+    for (let round = 0, improved = true; improved && round < 6; round++) {
+      improved = false
+      for (let i = 0; i < options.length; i++) {
+        let best = slots[i]
+        for (const p of options[i]) {
+          if (p === best || (p && slots.includes(p))) continue
+          slots[i] = p
+          const value = evaluate(slots)
+          if (value > current + 1e-12) {
+            current = value
+            best = p
+            improved = true
+          }
+        }
+        slots[i] = best
+      }
+    }
+  }
+  const scores = [...found.values()].sort((a, b) => b - a)
+  return scores.length >= top ? scores[top - 1] - 1e-6 : -Infinity
+}
 
 export type DetailRow = { label: string; have: number; max?: number; points?: number }
 
@@ -556,6 +831,7 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
   const prepared = pool.map((r) => m.prepare(r)).filter((p): p is Prepared =>
     !!p && ((m.effectOptions.includeKillBonuses !== false && m.effectOptions.partyMode !== "solo") || p.items.length > 0 || p.curses.length > 0))
   const n = mode === "normal" ? 3 : 6
+  const fast = compileEvaluator(m, prepared)
   const required = m.goals.flatMap((g, i) => g.min === 1 ? [{ index: i, weight: g.w }] : []).slice(0, 31)
   const requiredHits = new Map(prepared.map((p) => [p, required.reduce((mask, goal, i) =>
     p.items.some((it) => it.goals?.includes(goal.index)) ? mask | (1 << i) : mask, 0)]))
@@ -575,12 +851,17 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
 
   type Candidate = { score: number; vessel: Vessel; slots: (Prepared | null)[]; key: string }
   const picked: Candidate[] = []
-  const floor = () => picked.length < top ? -Infinity : picked[picked.length - 1].score
-
-  for (const vessel of vessels.sort((a, b) => Number(b.owned) - Number(a.owned))) {
+  const orders = vessels.sort((a, b) => Number(b.owned) - Number(a.owned)).map((vessel) => {
     const colors = vessel.slots.slice(0, n)
     const order = colors.map((_, i) => i).sort((a, b) => Number(a >= 3) - Number(b >= 3) || colors[a] - colors[b])
-    const options = order.map((i) => optionsFor(colors[i], i >= 3))
+    return { vessel, colors, order, options: order.map((i) => optionsFor(colors[i], i >= 3)) }
+  })
+  // Piso inicial por busca local: só acelera a poda. A busca exata ainda encontra essas mesmas
+  // combinações (o piso fica um pouco abaixo da k-ésima), então o resultado não muda.
+  const seed = seedFloor(orders.map((o) => o.options), fast, top)
+  const floor = () => Math.max(seed, picked.length < top ? -Infinity : picked[picked.length - 1].score)
+
+  for (const { vessel, order, options } of orders) {
     const remaining = new Array<number>(n + 1).fill(0)
     for (let i = n - 1; i >= 0; i--) remaining[i] = remaining[i + 1] + (options[i][0]?.gain ?? 0)
     // Um objetivo ainda pendente exige trocar pelo menos uma escolha ou pagar a penalidade.
@@ -594,6 +875,7 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
     })
     const slots = new Array<Prepared | null>(n).fill(null)
     const ps: Prepared[] = []
+    const ceiling = fast.ceiling(options)
 
     const search = (i: number, bound: number, first: number, hits: number) => {
       let loss = 0
@@ -602,7 +884,7 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
       }
       if (bound + remaining[i] - loss + 1e-9 < floor()) return
       if (i === n) {
-        const score = evaluate(m, ps, true).total
+        const score = fast(ps, true)
         if (score <= floor()) return
         const key = ps.map((p) => p.relic.handle).sort().join(",")
         if (picked.some((c) => c.key === key)) return
@@ -621,8 +903,13 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
         if (p && ps.includes(p)) continue
         slots[slot] = p
         if (p) ps.push(p)
+        // Teto justo (considera o que já foi escolhido) antes de descer; o último slot é avaliado direto.
+        if (i < n - 1 && ceiling(ps, i + 1) + 1e-9 < floor()) {
+          if (p) ps.pop()
+          continue
+        }
         // Recalcula o teto ao fechar o trio normal e antes do último slot profundo.
-        const partial = mode === "deep" && (i === 2 || i === 4) ? evaluate(m, ps, false).total : nextBound
+        const partial = mode === "deep" && (i === 2 || i === 4) ? fast(ps, false) : nextBound
         if (partial + remaining[i + 1] + 1e-9 >= floor()) {
           // Slots iguais só precisam de uma permutação das mesmas relíquias.
           search(i + 1, partial, sameNext ? j + Number(p !== null) : 0, hits | (p ? requiredHits.get(p)! : 0))
@@ -650,10 +937,4 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
       missing: m.missing,
     }
   })
-}
-
-export function scoreMetaBuild(hero: string, buildId: string, options: ScoringOptions): Record<Mode, number | null> {
-  const selection = { kind: "meta", buildId } as const
-  const score = (mode: Mode) => optimize(hero, mode, selection, 1, options)[0]?.score ?? null
-  return { normal: score("normal"), deep: score("deep") }
 }

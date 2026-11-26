@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useRef, useState } from "react"
-import { PencilIcon, PlusIcon, SaveIcon } from "lucide-react"
+import { Loader2Icon, PencilIcon, PlusIcon, SaveIcon } from "lucide-react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { RelicCard } from "@/components/relic-card"
@@ -13,13 +13,16 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { useT } from "@/lib/i18n"
 import { FOCI, FOCUS_GROUPS, type FocusId } from "@/lib/focus"
-import { DEAD_LINE, HEROES, RATING_FOCI, buildById, buildsFor, heroId, makeReviewer, optimize, vesselsFor, type Mode, type PartyMode, type Selection } from "@/lib/optimizer"
+import { DEAD_LINE, HEROES, RATING_FOCI, buildById, buildsFor, heroId, makeReviewer, vesselsFor, type Mode, type PartyMode, type Result, type Selection } from "@/lib/optimizer"
+import { useOptimize } from "@/lib/optimizer-client"
 import { SLOT_COLOR, type Relic, type RelicColor } from "@/lib/relics"
 import { summarize } from "@/lib/summary"
 import { moveToVessel, relicsFor, type Draft } from "@/lib/workspace"
 import { useSave } from "@/lib/save-store"
 
 export type { Mode, Selection }
+
+const NO_RESULTS: Result[] = []
 
 export function defaultSelection(hero: string, mode: Mode): Selection {
   const { own, generic } = buildsFor(hero)
@@ -110,16 +113,19 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
   const t = useT()
   const [picked, setPicked] = useState({ key: "", index: 0 })
   const [editing, setEditing] = useState<number | null>(null)
-  const { inventory, byHandle } = useSave()
+  const { inventory, byHandle, loading: loadingSave } = useSave()
   const slotTrigger = useRef<HTMLButtonElement>(null)
   const [notice, setNotice] = useState<{ type: "saved" | "error" | "removed"; count?: number } | null>(null)
   const selKey = JSON.stringify(selection)
   const searchKey = `${hero}|${mode}|${selKey}|${includeKillBonuses}|${ownedVesselsOnly}|${partyMode}`
   const showingSuggestions = !draft
   const scoring = useMemo(() => ({ includeKillBonuses, inventory, partyMode }), [includeKillBonuses, inventory, partyMode])
-  const results = useMemo(() => showingSuggestions
-    ? optimize(hero, mode, JSON.parse(selKey) as Selection, 3, { ...scoring, ownedVesselsOnly }) : [],
-  [hero, mode, selKey, showingSuggestions, scoring, ownedVesselsOnly])
+  const task = useMemo(() => showingSuggestions
+    ? { hero, mode, sel: JSON.parse(selKey) as Selection, top: 3, options: { includeKillBonuses, partyMode, ownedVesselsOnly } } : null,
+  [hero, mode, selKey, showingSuggestions, includeKillBonuses, partyMode, ownedVesselsOnly])
+  const { result, loading: searching } = useOptimize(task, inventory, byHandle)
+  const results = result ?? NO_RESULTS
+  const pending = loadingSave || searching
   const option = picked.key === searchKey ? picked.index : 0
   const suggestion = results[option] ?? results[0]
   const review = useMemo(() => makeReviewer(hero, mode, JSON.parse(selKey) as Selection, scoring), [hero, mode, selKey, scoring])
@@ -232,9 +238,10 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
                 </>
               )}
             </div>
-            {feedback && <div aria-live="polite" className="shrink-0 rounded-xl border border-sky-400/20 bg-sky-400/10 px-3 py-2 text-right sm:px-4">
+            {(feedback || (pending && !draft)) && <div aria-live="polite" aria-busy={pending && !feedback} className="shrink-0 rounded-xl border border-sky-400/20 bg-sky-400/10 px-3 py-2 text-right sm:px-4">
               <p className="text-xs text-sky-100/80">{t.ui.score}</p>
-              <p className="text-2xl font-semibold tracking-tight text-sky-200 tabular-nums">{number.format(feedback.score)}</p>
+              {feedback ? <p className="text-2xl font-semibold tracking-tight text-sky-200 tabular-nums">{number.format(feedback.score)}</p>
+                : <p className="flex h-8 items-center justify-end"><Loader2Icon className="size-5 animate-spin text-sky-200" aria-label={t.ui.calculating} /></p>}
             </div>}
           </div>
 
@@ -271,6 +278,10 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
             <Button type="button" variant="ghost" onClick={() => { setNotice(null); onDraft() }}>{t.ui.useSuggestion}</Button>
           </form>}
           {notice && editable && <p role="status" className="text-sm text-muted-foreground">{notice.type === "removed" ? t.ui.removedForVessel(notice.count ?? 0) : notice.type === "saved" ? t.ui.savedPreset : t.ui.saveFailed}</p>}
+          {!vessel && pending && !draft && <BuildSkeleton deep={mode === "deep"} label={loadingSave ? t.ui.loadingSave : t.ui.calculating} />}
+          {!vessel && !pending && showingSuggestions && inventory.relics.length > 0 && !results.length && !(ownedVesselsOnly && !vessels.some((v) => v.owned)) && (selection.kind === "meta" || selection.foci.length > 0) && (
+            <p role="status" className="text-sm text-muted-foreground">{t.ui.noResults}</p>
+          )}
           {vessel && (
             <div className="space-y-4">
               <SlotGroup title={t.ui.normalSlots} relics={activeRelics.slice(0, 3)} colors={vessel.slots.slice(0, 3).map((c) => SLOT_COLOR[c])} hero={hero} start={0}
@@ -310,6 +321,32 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
         <RelicPicker key={`${vessel.name}:${editing}`} relics={relics} vessel={vessel} slot={editing} review={review} includeKillBonuses={includeKillBonuses}
           partyMode={partyMode} onChoose={choose} onClose={closePicker} />
       )}
+    </div>
+  )
+}
+
+function BuildSkeleton({ deep, label }: { deep: boolean; label: string }) {
+  return (
+    <div role="status" aria-live="polite" className="space-y-4">
+      <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2Icon className="size-4 animate-spin text-sky-300" />{label}</p>
+      {[0, ...(deep ? [1] : [])].map((group) => (
+        <div key={group} className="space-y-2">
+          <div className="h-4 w-28 animate-pulse rounded bg-muted/70" />
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="space-y-2 rounded-xl border bg-background/30 p-3">
+                <div className="flex items-center gap-2">
+                  <div className="size-9 animate-pulse rounded-lg bg-muted/70" />
+                  <div className="h-4 flex-1 animate-pulse rounded bg-muted/70" />
+                </div>
+                <div className="h-3 w-11/12 animate-pulse rounded bg-muted/50" />
+                <div className="h-3 w-4/5 animate-pulse rounded bg-muted/50" />
+                <div className="h-3 w-2/3 animate-pulse rounded bg-muted/50" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   )
 }

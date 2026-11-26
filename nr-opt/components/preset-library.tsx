@@ -1,75 +1,32 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
-import { BookmarkIcon, SearchIcon } from "lucide-react"
+import { useMemo, useState } from "react"
+import { BookmarkIcon, Loader2Icon, SearchIcon } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { useT } from "@/lib/i18n"
-import { buildsFor, scoreMetaBuild, type MetaBuild, type PartyMode } from "@/lib/optimizer"
-import { type MetaScoreRequest, type MetaScoreRow } from "@/lib/meta-scores.worker"
+import { buildsFor, type MetaBuild, type Mode, type PartyMode } from "@/lib/optimizer"
+import { peekResult, useOptimizeMany, type OptimizeTask } from "@/lib/optimizer-client"
 import { type Preset } from "@/lib/workspace"
 import { useSave } from "@/lib/save-store"
 import { type ScoringInventory } from "@/lib/relics"
 import { cn } from "@/lib/utils"
 
-type Scores = Record<string, MetaScoreRow["scores"]>
 const META_COLUMNS = "grid grid-cols-[minmax(0,1fr)_3rem_0.625rem_3.75rem] items-center gap-x-1.5 px-2.5"
+const MODES: Mode[] = ["normal", "deep"]
 
-function useMetaScores(hero: string, buildIds: string[], includeKillBonuses: boolean, inventory: ScoringInventory, ownedVesselsOnly: boolean, partyMode: PartyMode) {
-  const key = `${hero}:${includeKillBonuses}:${ownedVesselsOnly}:${partyMode}`
-  const cache = useRef(new WeakMap<ScoringInventory, Map<string, Scores>>())
-  const [latest, setLatest] = useState<{ key: string; inventory: ScoringInventory; scores: Scores }>()
-
-  useEffect(() => {
-    if (!inventory.relics.length) return
-    const scoring = { includeKillBonuses, inventory, ownedVesselsOnly, partyMode }
-    let timer: number | undefined
-    let worker: Worker | undefined
-    let cancelled = false
-    const contextualScores = cache.current.get(inventory) ?? new Map<string, Scores>()
-    cache.current.set(inventory, contextualScores)
-    const scores = contextualScores.get(key) ?? {}
-    contextualScores.set(key, scores)
-    const publish = () => { if (!cancelled) setLatest({ key, inventory, scores: { ...scores } }) }
-    const accept = ({ id, scores: pair }: MetaScoreRow) => {
-      scores[id] = pair
-      publish()
-    }
-    const fallback = () => {
-      timer = window.setTimeout(() => {
-        if (cancelled) return
-        const id = buildIds.find((id) => !scores[id])
-        if (!id) return
-        accept({ id, scores: scoreMetaBuild(hero, id, scoring) })
-        fallback()
-      }, 0)
-    }
-
-    timer = window.setTimeout(() => {
-      publish()
-      const pending = buildIds.filter((id) => !scores[id])
-      if (!pending.length) return
-      try {
-        worker = new Worker(new URL("../lib/meta-scores.worker.ts", import.meta.url), { type: "module" })
-        worker.onmessage = ({ data }: MessageEvent<MetaScoreRow>) => {
-          accept(data)
-          if (pending.every((id) => scores[id])) worker?.terminate()
-        }
-        worker.onerror = () => { worker?.terminate(); fallback() }
-        worker.postMessage({ hero, buildIds: pending, scoring } satisfies MetaScoreRequest)
-      } catch {
-        worker?.terminate()
-        fallback()
-      }
-    }, 0)
-
-    return () => {
-      cancelled = true
-      window.clearTimeout(timer)
-      worker?.terminate()
-    }
-  }, [key, hero, buildIds, includeKillBonuses, inventory, ownedVesselsOnly, partyMode])
-
-  return latest?.key === key && latest.inventory === inventory ? latest.scores : undefined
+/** Nota de cada build de meta (normal e profundeza), calculada em segundo plano. */
+function useMetaScores(hero: string, buildIds: string[], options: OptimizeTask["options"], inventory: ScoringInventory) {
+  const { includeKillBonuses, partyMode, ownedVesselsOnly } = options
+  const tasks = useMemo(() => buildIds.flatMap((buildId) => MODES.map((mode): OptimizeTask => ({
+    hero, mode, sel: { kind: "meta", buildId }, top: 1, options: { includeKillBonuses, partyMode, ownedVesselsOnly },
+  }))), [hero, buildIds, includeKillBonuses, partyMode, ownedVesselsOnly])
+  const results = useOptimizeMany(tasks, inventory, "low")
+  return (buildId: string, mode: Mode): number | null | undefined => {
+    const i = buildIds.indexOf(buildId) * MODES.length + MODES.indexOf(mode)
+    // se o painel já calculou as 3 melhores desse build, a 1ª é a nota
+    const result = results[i] ?? (tasks[i] && peekResult({ ...tasks[i], top: 3 }, inventory))
+    return result ? result[0]?.score ?? null : undefined
+  }
 }
 
 export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKillBonuses, ownedVesselsOnly, partyMode, onPreset, onMeta }: {
@@ -78,14 +35,15 @@ export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKi
   onPreset: (preset: Preset) => void; onMeta: (build: MetaBuild) => void
 }) {
   const t = useT()
-  const { inventory, gamePresets } = useSave()
+  const { inventory, gamePresets, loading } = useSave()
   const [query, setQuery] = useState("")
   const builds = useMemo(() => {
     const { own, generic } = buildsFor(hero)
     return [...own, ...generic]
   }, [hero])
   const buildIds = useMemo(() => builds.map(({ id }) => id), [builds])
-  const scores = useMetaScores(hero, buildIds, includeKillBonuses, inventory, ownedVesselsOnly, partyMode)
+  const scoreOf = useMetaScores(hero, buildIds, { includeKillBonuses, partyMode, ownedVesselsOnly }, inventory)
+  const scoring = loading || inventory.relics.length > 0
   const number = new Intl.NumberFormat(t.lang === "pt" ? "pt-BR" : "en", { maximumFractionDigits: 2 })
   const format = (score?: number | null) => score != null ? number.format(score) : "—"
   const normalize = (value: string) => value.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
@@ -123,17 +81,19 @@ export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKi
           </div>
           <ul className="space-y-1.5">
             {matchingBuilds.map((build) => {
-              const normal = format(scores?.[build.id]?.normal)
-              const deep = format(scores?.[build.id]?.deep)
+              const normalScore = scoreOf(build.id, "normal")
+              const deepScore = scoreOf(build.id, "deep")
+              const normal = format(normalScore)
+              const deep = format(deepScore)
               const name = t.build(build).name.replace(/^[^·]+ · /, "")
               return <li key={build.id}>
                 <button type="button" aria-pressed={activeMeta === build.id} onClick={() => onMeta(build)}
                   className={cn(META_COLUMNS, "min-h-10 w-full rounded-lg border border-amber-300/10 bg-amber-300/5 py-2 text-left hover:bg-amber-300/10",
                     activeMeta === build.id && "border-amber-300/45 bg-amber-300/15")}>
                   <span className="break-words pr-0.5 text-xs font-medium leading-snug">{name}</span>
-                  <span aria-label={`${t.ui.normal} ${normal}`} className="rounded-md bg-background/60 py-1 text-center text-xs font-semibold text-amber-200 tabular-nums">{normal}</span>
+                  <span aria-label={`${t.ui.normal} ${normal}`} className="rounded-md bg-background/60 py-1 text-center text-xs font-semibold text-amber-200 tabular-nums">{scoring && normalScore === undefined ? <Pending /> : normal}</span>
                   <span aria-hidden="true" className="text-center text-[10px] text-muted-foreground/70">/</span>
-                  <span aria-label={`${t.ui.deep} ${deep}`} className="rounded-md bg-amber-300/10 py-1 text-center text-xs font-semibold text-amber-200 tabular-nums">{deep}</span>
+                  <span aria-label={`${t.ui.deep} ${deep}`} className="rounded-md bg-amber-300/10 py-1 text-center text-xs font-semibold text-amber-200 tabular-nums">{scoring && deepScore === undefined ? <Pending /> : deep}</span>
                 </button>
               </li>
             })}
@@ -150,4 +110,8 @@ export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKi
       </div>
     </aside>
   )
+}
+
+function Pending() {
+  return <Loader2Icon aria-hidden="true" className="mx-auto size-3.5 animate-spin text-amber-200/70" />
 }

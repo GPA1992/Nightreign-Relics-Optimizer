@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { readRelics, type SaveSnapshot } from "@/lib/relics"
 import { gamePresetsFor } from "@/lib/workspace"
 
-const SaveContext = createContext<ReturnType<typeof saveState> | null>(null)
+const SaveContext = createContext<(ReturnType<typeof saveState> & { loading: boolean }) | null>(null)
 
 function saveState(snapshot: SaveSnapshot | null, setSnapshot: (save: SaveSnapshot) => void) {
   const relics = readRelics(snapshot?.inventory ?? [])
@@ -19,15 +19,20 @@ function saveState(snapshot: SaveSnapshot | null, setSnapshot: (save: SaveSnapsh
 
 export function SaveProvider({ children }: { children: ReactNode }) {
   const [snapshot, setSnapshot] = useState<SaveSnapshot | null>(null)
+  const [loading, setLoading] = useState(true)
   useEffect(() => {
     const controller = new AbortController()
     void fetch("/api/save", { signal: controller.signal })
       .then((response) => response.ok ? response.json() as Promise<{ save: SaveSnapshot | null }> : null)
       .then((result) => { if (result?.save) setSnapshot((current) => current ?? result.save) })
       .catch(() => {})
+      .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [])
-  const state = useMemo(() => saveState(snapshot, setSnapshot), [snapshot])
+  // o inventário só muda de identidade quando o save muda (os cálculos em cache dependem disso)
+  const base = useMemo(() => saveState(snapshot, setSnapshot), [snapshot])
+  /** loading: true enquanto o save local ainda está sendo lido */
+  const state = useMemo(() => ({ ...base, loading: loading && !snapshot }), [base, loading, snapshot])
   return <SaveContext.Provider value={state}>{children}</SaveContext.Provider>
 }
 

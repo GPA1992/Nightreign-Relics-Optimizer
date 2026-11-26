@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
 export function OptimizerApp() {
   const t = useT()
   const prefs = useWorkspace()
-  const { snapshot, inventory } = useSave()
+  const { snapshot, inventory, loading } = useSave()
   const [creating, setCreating] = useState<FocusId[] | null>(null)
   const [viewRevision, setViewRevision] = useState(0)
   const buildRef = useRef<HTMLDivElement>(null)
@@ -123,7 +123,7 @@ export function OptimizerApp() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.ui.workspace}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{snapshot ? `${snapshot.character} · ${inventory.relics.length} ${t.ui.relics}` : t.ui.importSaveHint}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{snapshot ? `${snapshot.character} · ${inventory.relics.length} ${t.ui.relics}` : loading ? t.ui.loadingSave : t.ui.importSaveHint}</p>
         </div>
         <Button type="button" variant="outline" size="sm" aria-expanded={showPresets} aria-controls={showPresets ? "preset-library" : undefined}
           onClick={() => updateWorkspace((current) => ({ ...current, showPresets: !current.showPresets }))}>

@@ -5,10 +5,12 @@ Monte builds de **Elden Ring Nightreign** usando as relíquias do seu próprio s
 ## Instalação no Windows
 
 1. Baixe o ZIP do repositório no GitHub e extraia a pasta. Se já usa Git, também pode clonar o repositório.
-2. Dê dois cliques em **`Iniciar-Nightreign.cmd`**. O script instala o Node.js LTS pelo WinGet, se necessário, e baixa as dependências com `npm ci`.
+2. Dê dois cliques em **`Iniciar-Nightreign.cmd`**. O script instala o Node.js LTS pelo WinGet, se necessário, e baixa as dependências com `npm ci`. Na primeira execução (e depois de atualizar o código) ele compila a versão otimizada do app, o que leva cerca de um minuto; nas próximas, abre direto.
 3. O navegador abre quando o servidor estiver pronto. A porta padrão é `3000`. Se estiver ocupada, o script escolhe a próxima porta livre e mostra o endereço na janela.
 
 Mantenha a janela aberta enquanto usa o app. Pressione `Ctrl+C` para encerrá-lo. Se o Windows pedir autorização para instalar o Node.js, conclua a instalação antes de continuar. Sem WinGet, instale o [Node.js LTS](https://nodejs.org/en/download) e rode o script novamente. [Documentação do WinGet](https://learn.microsoft.com/windows/package-manager/winget/)
+
+Para editar o código com recarga automática, rode `.\Iniciar-Nightreign.cmd -Dev`. Esse modo é bem mais lento.
 
 Se a janela fechar antes de você conseguir ler o erro, abra o PowerShell na pasta extraída e rode `.\Iniciar-Nightreign.cmd`. A mensagem fica visível no terminal. Verifique se você extraiu o ZIP inteiro e se `Iniciar-Nightreign.cmd`, `Iniciar-Nightreign.ps1` e a pasta `nr-opt` estão no mesmo lugar.
 
