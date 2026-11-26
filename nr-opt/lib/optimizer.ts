@@ -21,9 +21,15 @@ import { baseValue, curseBaseValue, profileOf } from "@/lib/value"
 export type Mode = "normal" | "deep"
 export type PartyMode = "solo" | "trio"
 export type EffectOptions = { includeKillBonuses?: boolean; partyMode?: PartyMode }
+/**
+ * Ajustes pessoais (editados em /pesos), já resolvidos para o personagem:
+ *  notes: nota 0–10 por efeito (slug), no lugar da nota da pesquisa / do valor calculado
+ *  baseWeightMeta / baseWeightCustom: quanto o valor base pesa nas builds de meta / personalizadas
+ */
+export type Tuning = { notes?: Record<string, number>; baseWeightMeta?: number; baseWeightCustom?: number }
 
-type EffMeta = { slug: string; name: string; nf: number | null; stacks: boolean; group?: string | null; level?: number | null }
-type Goal = { slug: string; min: number; max: number; priority: "high" | "normal" | "low"; alternatives?: string[]; note?: string }
+export type EffMeta = { slug: string; name: string; nf: number | null; stacks: boolean; group?: string | null; level?: number | null }
+export type Goal = { slug: string; min: number; max: number; priority: "high" | "normal" | "low"; alternatives?: string[]; note?: string }
 
 export type MetaBuild = {
   id: string
@@ -47,7 +53,7 @@ export type MetaBuild = {
 export type Vessel = { name: string; slots: number[]; owned: boolean }
 type Hero = { id: number; name: string; vessels: Omit<Vessel, "owned">[] }
 
-type OptimizerFile = {
+export type OptimizerFile = {
   effects: Record<string, EffMeta>
   heroes: Hero[]
   curseTiers: Record<string, string>
@@ -113,6 +119,8 @@ const CURSE_MULT = { none: 0, mild: 0.5, strong: 1 }
 // "once": a primeira custa pouco, repetir custa caro. "never": proibida.
 const CURSE_COST: Record<string, number> = { free: 0.15, unknown: 0.6, painful: 1, once: 0.5, avoid: 2 }
 const EXTRA_STACK = 0.6
+/** teto do multiplicador que uma nota pessoal pode dar ao peso de um objetivo */
+const GOAL_NOTE_MAX = 1.5
 const ALT_FACTOR = 0.6
 const CONDITIONAL = 0.75
 /** o melhor efeito que você tem para um foco vale isto */
@@ -122,6 +130,17 @@ const BASE_W_CUSTOM = 0.6
 const BASE_W_META = 0.35
 /** abaixo disto (em pontos) a linha conta como morta */
 export const DEAD_LINE = 0.12
+
+/** Constantes da pontuação (mostradas em /pesos). */
+export const SCORING = {
+  PRIORITY_W, CURSE_MULT, CURSE_COST, EXTRA_STACK, ALT_FACTOR, CONDITIONAL, FOCUS_SCALE, BASE_W_CUSTOM, BASE_W_META, DEAD_LINE,
+  TRIO_EFFECTS: [...TRIO_EFFECTS].filter((key): key is number => key != null),
+  KILL_BONUSES: [...KILL_BONUSES].filter((key): key is number => key != null),
+}
+/** Dados brutos do otimizador (somente leitura). */
+export const OPTIMIZER_DATA: Readonly<OptimizerFile> = D
+export const effectByKey = (key: number) => EFF.get(key)
+export const effectBySlug = (slug: string) => { const key = SLUG.get(slug); return key == null ? undefined : { ...EFF.get(key)!, key } }
 
 const curseTier = (key: number) => D.curseTiers[String(key)] ?? "unknown"
 const stripHero = (s: string) => s.replace(/^\[\w+\]\s*/, "")
@@ -192,6 +211,7 @@ type Model = {
   nf: number
   mode: Mode
   effectOptions: EffectOptions
+  tuning: Tuning
   goals: ModelGoal[]
   partLabels: string[]
   curseMult: number
@@ -234,8 +254,11 @@ function prepareLines(
     let value = 0
     let useful = 0
     if (!ignored && !otherHero && !deepOnlyInNormal) {
-      const x = extra(e, meta)
-      const weight = meta && D.weights[String(m.nf)]?.[meta.slug]
+      const userNote = meta ? m.tuning.notes?.[meta.slug] : undefined
+      // nota 0 ou negativa (/pesos: anular / negativar): o efeito deixa de contar para focos e objetivos
+      const off = userNote !== undefined && userNote <= 0
+      const x = off ? { value: 0, parts: m.partLabels.map(() => 0) } : extra(e, meta)
+      const weight = meta && (userNote ?? D.weights[String(m.nf)]?.[meta.slug])
       const reference = meta && D.weightMagnitudes?.[meta.slug]
       const magnitude = e.stats.find(([key, amount]) => reference?.[key] && amount !== 0)
       // Um peso de pesquisa 8 equivale a um bom efeito na escala do valor base.
@@ -529,12 +552,13 @@ function compileEvaluator(m: Model, prepared: Prepared[]) {
   return Object.assign((ps: Prepared[], penalties: boolean) => core(ps, penalties), { ceiling })
 }
 
-function metaModel(build: MetaBuild, hero: string, mode: Mode, pool: Relic[], effectOptions: EffectOptions): Model {
+function metaModel(build: MetaBuild, hero: string, mode: Mode, pool: Relic[], { notes, baseWeightMeta, baseWeightCustom, ...effectOptions }: EffectOptions & Tuning): Model {
   const nf = heroId(hero)
   const m: Model = {
     nf,
     mode,
     effectOptions,
+    tuning: { notes, baseWeightMeta, baseWeightCustom },
     goals: [],
     partLabels: [],
     curseMult: CURSE_MULT[build.cursePenalty] ?? 0.5,
@@ -565,7 +589,10 @@ function metaModel(build: MetaBuild, hero: string, mode: Mode, pool: Relic[], ef
       continue
     }
     resolved.push({ main, alts })
-    m.goals.push({ label: main.name, w: PRIORITY_W[g.priority] ?? 1, min: g.min, max: g.max })
+    // nota pessoal (/pesos) no efeito do objetivo: nota 8 = peso normal, 4 = metade, 0 = desligado (até 1,5×)
+    const note = notes?.[main.slug]
+    const scale = note === undefined ? 1 : Math.min(GOAL_NOTE_MAX, Math.max(0, note) / 8)
+    m.goals.push({ label: main.name, w: (PRIORITY_W[g.priority] ?? 1) * scale, min: g.min, max: g.max })
   }
   if (build.id === "raider-dregs-rot") {
     const combinedResistance = SLUG.get("improvedPoisonRotResistance")
@@ -583,19 +610,20 @@ function metaModel(build: MetaBuild, hero: string, mode: Mode, pool: Relic[], ef
         goals: resolved.flatMap((g, i) => (matches(g.main, e.key) ? [i] : [])),
         alts: resolved.flatMap((g, i) => (g.alts.some((a) => matches(a, e.key)) ? [i] : [])),
       }),
-      BASE_W_META
+      m.tuning.baseWeightMeta ?? BASE_W_META
     )
   }
   return m
 }
 
-function focusModel(foci: FocusId[], hero: string, mode: Mode, pool: Relic[], effectOptions: EffectOptions): Model {
+function focusModel(foci: FocusId[], hero: string, mode: Mode, pool: Relic[], { notes, baseWeightMeta, baseWeightCustom, ...effectOptions }: EffectOptions & Tuning): Model {
   const nf = heroId(hero)
   const profile = profileOf(hero)
   const m: Model = {
     nf,
     mode,
     effectOptions,
+    tuning: { notes, baseWeightMeta, baseWeightCustom },
     goals: [],
     partLabels: [...foci],
     curseMult: 1,
@@ -630,7 +658,7 @@ function focusModel(foci: FocusId[], hero: string, mode: Mode, pool: Relic[], ef
         const parts = foci.map((f) => raw(f, e) * norm.get(f)!)
         return { value: parts.reduce((a, b) => a + b, 0), parts }
       },
-      BASE_W_CUSTOM
+      m.tuning.baseWeightCustom ?? BASE_W_CUSTOM
     )
   }
   return m
@@ -715,7 +743,7 @@ function scoringDetail(m: Model, ev: ReturnType<typeof evaluate>): DetailRow[] {
     : m.goals.map((g, i) => ({ label: g.label, have: Math.min(ev.hits[i], g.max), max: g.max }))
 }
 
-export type ScoringOptions = EffectOptions & { inventory?: ScoringInventory; ownedVesselsOnly?: boolean }
+export type ScoringOptions = EffectOptions & Tuning & { inventory?: ScoringInventory; ownedVesselsOnly?: boolean }
 
 function relicPool(mode: Mode, inventory?: ScoringInventory) {
   const relics = inventory?.relics ?? []

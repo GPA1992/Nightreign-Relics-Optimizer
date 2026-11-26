@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { PanelRightCloseIcon, PanelRightOpenIcon, PlusIcon } from "lucide-react"
 import { BuildPanel, defaultSelection, FocusPicker } from "@/components/build-panel"
 import { PresetLibrary } from "@/components/preset-library"
@@ -10,7 +10,7 @@ import { type FocusId } from "@/lib/focus"
 import { vesselsFor, type MetaBuild } from "@/lib/optimizer"
 import { useSave } from "@/lib/save-store"
 import { type Draft, type Preset } from "@/lib/workspace"
-import { updateWorkspace, useWorkspace } from "@/lib/workspace-store"
+import { tuningFor, tuningSize, updateWorkspace, useWorkspace } from "@/lib/workspace-store"
 import { cn } from "@/lib/utils"
 
 export function OptimizerApp() {
@@ -23,6 +23,10 @@ export function OptimizerApp() {
   const { hero, mode, saved, showPresets } = prefs
   const selection = prefs.sel[hero] ?? defaultSelection(hero, mode)
   const draft = prefs.drafts[hero]
+  // notas personalizadas de /pesos; a string mantém a mesma referência enquanto nada muda
+  const tuningKey = JSON.stringify(tuningFor(prefs.tuning, hero))
+  const tuning = useMemo(() => JSON.parse(tuningKey) as ReturnType<typeof tuningFor>, [tuningKey])
+  const customWeights = tuningSize(prefs.tuning, hero)
 
   const revealBuild = (keepCreatorOpen = false) => {
     setViewRevision((revision) => revision + 1)
@@ -123,6 +127,9 @@ export function OptimizerApp() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.ui.workspace}</h1>
+          {customWeights > 0 && <p className="mt-1 inline-flex rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-xs text-amber-200">
+            {t.lang === "pt" ? `Pesos personalizados ativos para ${t.hero(hero)} (${customWeights})` : `Custom weights active for ${t.hero(hero)} (${customWeights})`}
+          </p>}
           <p className="mt-1 text-sm text-muted-foreground">{snapshot ? `${snapshot.character} · ${inventory.relics.length} ${t.ui.relics}` : loading ? t.ui.loadingSave : t.ui.importSaveHint}</p>
         </div>
         <Button type="button" variant="outline" size="sm" aria-expanded={showPresets} aria-controls={showPresets ? "preset-library" : undefined}
@@ -142,9 +149,9 @@ export function OptimizerApp() {
             onOwnedVesselsOnly={(ownedVesselsOnly) => updateWorkspace((p) => ({ ...p, ownedVesselsOnly }))}
             onHero={(hero) => updateWorkspace((p) => ({ ...p, hero }))}
             onMode={(mode) => updateWorkspace((p) => ({ ...p, mode }))}
-            onDraft={setDraft} onSave={save} creationControls={creationControls} />
+            onDraft={setDraft} onSave={save} creationControls={creationControls} tuning={tuning} />
         </div>
-        {showPresets && <PresetLibrary hero={hero} saved={saved} includeKillBonuses={prefs.includeKillBonuses} ownedVesselsOnly={prefs.ownedVesselsOnly} partyMode={prefs.partyMode}
+        {showPresets && <PresetLibrary hero={hero} saved={saved} includeKillBonuses={prefs.includeKillBonuses} ownedVesselsOnly={prefs.ownedVesselsOnly} partyMode={prefs.partyMode} tuning={tuning}
           activePreset={draft?.savedId ?? draft?.sourceId}
           activeMeta={!draft?.savedId && !draft?.sourceId && selection.kind === "meta" ? selection.buildId : undefined}
           onPreset={openPreset} onMeta={openMeta} />}

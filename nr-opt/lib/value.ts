@@ -14,7 +14,7 @@ import { DEFAULT_PROFILE, PROFILES, attrWeight, isDefaultWeaponEffect, type Attr
 
 export const profileOf = (hero: string): HeroProfile => PROFILES[hero] ?? DEFAULT_PROFILE
 
-function statValue(key: string, v: number, p: HeroProfile): number {
+export function statValue(key: string, v: number, p: HeroProfile): number {
   const [kind, sub] = key.split(".")
   switch (kind) {
     case "attr":
@@ -66,7 +66,7 @@ function statValue(key: string, v: number, p: HeroProfile): number {
 }
 
 /** Valor de efeitos sem número (gatilhos e afins), pelo texto. */
-const TEXT_VALUE: [RegExp, number][] = [
+export const TEXT_VALUE: [RegExp, number][] = [
   [/Partial HP Restoration|Successive Attacks Negate|Damage Negation|Negate Damage/i, 0.7],
   [/Art gauge|Ultimate Art|Character Skill/i, 0.6],
   [/Critical|Guard Counter|Attack Power|attack power|Attack Up/i, 0.45],
@@ -77,17 +77,8 @@ const TEXT_VALUE: [RegExp, number][] = [
   [/Treasure marked|Rune|rune|Item Discovery/i, 0.1],
 ]
 
-export function baseValue(
-  name: string,
-  stats: Stat[],
-  conditional: boolean,
-  hero: string,
-  ownHeroEffect: boolean,
-  foci: FocusId[],
-  researchValue?: number
-): number {
-  const p = profileOf(hero)
-  const clean = name.replace(/^\[\w+\]\s*/, "")
+/** Valor calculado do efeito, antes do fator de nicho e do desconto de condicional. */
+function rawValue(clean: string, stats: Stat[], p: HeroProfile, ownHeroEffect: boolean): number {
   let v = 0
   for (const [k, x] of stats) v += statValue(k, x, p)
   // Quando o número é de um tipo que sei pesar (atributo, % de dano, dano recebido, taxas,
@@ -102,7 +93,26 @@ export function baseValue(
   }
   // efeitos exclusivos do próprio personagem costumam ser fortes
   if (ownHeroEffect) v = Math.max(v, 1.2)
-  return (researchValue ?? v) * situationalFactor(clean, foci, p) * (conditional ? 0.75 : 1)
+  return v
+}
+
+export function baseValue(
+  name: string,
+  stats: Stat[],
+  conditional: boolean,
+  hero: string,
+  ownHeroEffect: boolean,
+  foci: FocusId[],
+  researchValue?: number
+): number {
+  const p = profileOf(hero)
+  const clean = name.replace(/^\[\w+\]\s*/, "")
+  return (researchValue ?? rawValue(clean, stats, p, ownHeroEffect)) * situationalFactor(clean, foci, p) * (conditional ? 0.75 : 1)
+}
+
+/** Nota 0–10 equivalente ao valor calculado (nota 8 = 1 ponto), para efeitos sem nota da pesquisa. */
+export function calculatedNote(name: string, stats: Stat[], hero: string, ownHeroEffect: boolean): number {
+  return rawValue(name.replace(/^\[\w+\]\s*/, ""), stats, profileOf(hero), ownHeroEffect) * 8
 }
 
 /** Valor base de uma maldição (só a parte numérica: −3 Força no Corsário pesa; −3 Inteligência quase não). */

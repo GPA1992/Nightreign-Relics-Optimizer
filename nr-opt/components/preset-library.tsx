@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 import { BookmarkIcon, Loader2Icon, SearchIcon } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { useT } from "@/lib/i18n"
-import { buildsFor, type MetaBuild, type Mode, type PartyMode } from "@/lib/optimizer"
+import { buildsFor, type MetaBuild, type Mode, type PartyMode, type Tuning } from "@/lib/optimizer"
 import { peekResult, useOptimizeMany, type OptimizeTask } from "@/lib/optimizer-client"
 import { type Preset } from "@/lib/workspace"
 import { useSave } from "@/lib/save-store"
@@ -16,10 +16,10 @@ const MODES: Mode[] = ["normal", "deep"]
 
 /** Nota de cada build de meta (normal e profundeza), calculada em segundo plano. */
 function useMetaScores(hero: string, buildIds: string[], options: OptimizeTask["options"], inventory: ScoringInventory) {
-  const { includeKillBonuses, partyMode, ownedVesselsOnly } = options
+  const { includeKillBonuses, partyMode, ownedVesselsOnly, notes, baseWeightMeta, baseWeightCustom } = options
   const tasks = useMemo(() => buildIds.flatMap((buildId) => MODES.map((mode): OptimizeTask => ({
-    hero, mode, sel: { kind: "meta", buildId }, top: 1, options: { includeKillBonuses, partyMode, ownedVesselsOnly },
-  }))), [hero, buildIds, includeKillBonuses, partyMode, ownedVesselsOnly])
+    hero, mode, sel: { kind: "meta", buildId }, top: 1, options: { includeKillBonuses, partyMode, ownedVesselsOnly, notes, baseWeightMeta, baseWeightCustom },
+  }))), [hero, buildIds, includeKillBonuses, partyMode, ownedVesselsOnly, notes, baseWeightMeta, baseWeightCustom])
   const results = useOptimizeMany(tasks, inventory, "low")
   return (buildId: string, mode: Mode): number | null | undefined => {
     const i = buildIds.indexOf(buildId) * MODES.length + MODES.indexOf(mode)
@@ -29,9 +29,10 @@ function useMetaScores(hero: string, buildIds: string[], options: OptimizeTask["
   }
 }
 
-export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKillBonuses, ownedVesselsOnly, partyMode, onPreset, onMeta }: {
+export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKillBonuses, ownedVesselsOnly, partyMode, tuning, onPreset, onMeta }: {
   hero: string; saved: Preset[]; activePreset?: string; activeMeta?: string; includeKillBonuses: boolean; ownedVesselsOnly: boolean
   partyMode: PartyMode
+  tuning: Tuning
   onPreset: (preset: Preset) => void; onMeta: (build: MetaBuild) => void
 }) {
   const t = useT()
@@ -42,7 +43,7 @@ export function PresetLibrary({ hero, saved, activePreset, activeMeta, includeKi
     return [...own, ...generic]
   }, [hero])
   const buildIds = useMemo(() => builds.map(({ id }) => id), [builds])
-  const scoreOf = useMetaScores(hero, buildIds, { includeKillBonuses, partyMode, ownedVesselsOnly }, inventory)
+  const scoreOf = useMetaScores(hero, buildIds, { includeKillBonuses, partyMode, ownedVesselsOnly, ...tuning }, inventory)
   const scoring = loading || inventory.relics.length > 0
   const number = new Intl.NumberFormat(t.lang === "pt" ? "pt-BR" : "en", { maximumFractionDigits: 2 })
   const format = (score?: number | null) => score != null ? number.format(score) : "—"

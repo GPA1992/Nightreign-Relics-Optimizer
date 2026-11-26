@@ -48,8 +48,11 @@ function versionOf(inventory: ScoringInventory) {
 }
 
 export function taskKey(task: OptimizeTask, inventory: ScoringInventory) {
-  const { includeKillBonuses = true, partyMode = "trio", ownedVesselsOnly = false } = task.options
-  return [versionOf(inventory), task.hero, task.mode, JSON.stringify(task.sel), task.top, includeKillBonuses, partyMode, ownedVesselsOnly].join("|")
+  const { includeKillBonuses = true, partyMode = "trio", ownedVesselsOnly = false, notes, baseWeightMeta, baseWeightCustom } = task.options
+  // notas personalizadas (/pesos) mudam o resultado; a ordem das chaves não importa
+  const tuning = notes ? Object.keys(notes).sort().map((slug) => `${slug}=${notes[slug]}`).join(",") : ""
+  return [versionOf(inventory), task.hero, task.mode, JSON.stringify(task.sel), task.top, includeKillBonuses, partyMode, ownedVesselsOnly,
+    baseWeightMeta ?? "", baseWeightCustom ?? "", tuning].join("|")
 }
 
 function remember(key: string, result: Result[]) {

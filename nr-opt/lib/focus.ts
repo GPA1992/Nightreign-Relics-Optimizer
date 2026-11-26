@@ -186,7 +186,7 @@ export const FOCUS_GROUPS: Focus["group"][] = ["style", "ability", "attributes",
  * senão "HP com 3+ escudos grandes" ou "+20% com 3+ espadas curvas" dominariam qualquer build.
  * Os focos que pedem exatamente aquilo (ex.: Feitiços para escola de magia) descontam menos.
  */
-const SITUATIONAL: { re: RegExp; factor: number; unless?: FocusId[] }[] = [
+export const SITUATIONAL: { re: RegExp; factor: number; unless?: FocusId[] }[] = [
   { re: /with 3\+ .+ Equipped/i, factor: 0.1 },
   { re: /Dormant Power Helps Discover|Changes compatible armament's/i, factor: 0.15 },
   {

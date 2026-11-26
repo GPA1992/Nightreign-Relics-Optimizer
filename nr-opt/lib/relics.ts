@@ -91,6 +91,8 @@ const RULES: [Category, RegExp][] = [
   ["start", /start of expedition|in possession|starting armament/i],
 ]
 
+export const effectCategories = (effect: Effect) => categorize([effect])
+
 function categorize(effects: Effect[]): Category[] {
   const set = new Set<Category>()
   for (const e of effects) {

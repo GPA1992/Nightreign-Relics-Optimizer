@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { GemIcon, LayoutPanelTopIcon, LibraryBigIcon } from "lucide-react"
+import { GemIcon, LayoutPanelTopIcon, LibraryBigIcon, SlidersHorizontalIcon } from "lucide-react"
 import { LangProvider, makeT } from "@/lib/i18n"
 import { updateWorkspace, useWorkspace } from "@/lib/workspace-store"
 import { cn } from "@/lib/utils"
@@ -28,6 +28,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               {[
                 { href: "/", label: t.ui.workspace, Icon: LayoutPanelTopIcon },
                 { href: "/inventario", label: t.ui.inventory, Icon: LibraryBigIcon },
+                { href: "/pesos", label: t.ui.weights, Icon: SlidersHorizontalIcon },
               ].map(({ href, label, Icon }) => (
                 <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
                   className={cn("flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-muted", pathname === href ? "bg-muted text-foreground" : "text-muted-foreground")}>

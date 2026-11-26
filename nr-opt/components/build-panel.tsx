@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { useT } from "@/lib/i18n"
 import { FOCI, FOCUS_GROUPS, type FocusId } from "@/lib/focus"
-import { DEAD_LINE, HEROES, RATING_FOCI, buildById, buildsFor, heroId, makeReviewer, vesselsFor, type Mode, type PartyMode, type Result, type Selection } from "@/lib/optimizer"
+import { DEAD_LINE, HEROES, RATING_FOCI, buildById, buildsFor, heroId, makeReviewer, vesselsFor, type Mode, type PartyMode, type Result, type Selection, type Tuning } from "@/lib/optimizer"
 import { useOptimize } from "@/lib/optimizer-client"
 import { SLOT_COLOR, type Relic, type RelicColor } from "@/lib/relics"
 import { summarize } from "@/lib/summary"
@@ -93,7 +93,7 @@ export function FocusPicker({ foci, onChange }: { foci: FocusId[]; onChange: (f:
 }
 
 export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDraft, onSave, includeKillBonuses, onIncludeKillBonuses,
-  ownedVesselsOnly, onOwnedVesselsOnly, partyMode, onPartyMode, creationControls }: {
+  ownedVesselsOnly, onOwnedVesselsOnly, partyMode, onPartyMode, creationControls, tuning }: {
   hero: string
   onHero: (h: string) => void
   mode: Mode
@@ -109,6 +109,8 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
   partyMode: PartyMode
   onPartyMode: (value: PartyMode) => void
   creationControls: React.ReactNode
+  /** notas personalizadas de /pesos (já do personagem) */
+  tuning: Tuning
 }) {
   const t = useT()
   const [picked, setPicked] = useState({ key: "", index: 0 })
@@ -119,10 +121,10 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
   const selKey = JSON.stringify(selection)
   const searchKey = `${hero}|${mode}|${selKey}|${includeKillBonuses}|${ownedVesselsOnly}|${partyMode}`
   const showingSuggestions = !draft
-  const scoring = useMemo(() => ({ includeKillBonuses, inventory, partyMode }), [includeKillBonuses, inventory, partyMode])
+  const scoring = useMemo(() => ({ includeKillBonuses, inventory, partyMode, ...tuning }), [includeKillBonuses, inventory, partyMode, tuning])
   const task = useMemo(() => showingSuggestions
-    ? { hero, mode, sel: JSON.parse(selKey) as Selection, top: 3, options: { includeKillBonuses, partyMode, ownedVesselsOnly } } : null,
-  [hero, mode, selKey, showingSuggestions, includeKillBonuses, partyMode, ownedVesselsOnly])
+    ? { hero, mode, sel: JSON.parse(selKey) as Selection, top: 3, options: { includeKillBonuses, partyMode, ownedVesselsOnly, ...tuning } } : null,
+  [hero, mode, selKey, showingSuggestions, includeKillBonuses, partyMode, ownedVesselsOnly, tuning])
   const { result, loading: searching } = useOptimize(task, inventory, byHandle)
   const results = result ?? NO_RESULTS
   const pending = loadingSave || searching
@@ -164,6 +166,14 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
     const removed = draft.handles.filter(Boolean).length - next.handles.filter(Boolean).length
     setNotice(removed ? { type: "removed", count: removed } : null)
     onDraft(next)
+  }
+
+  /** Salva a sugestão que está na tela como preset, sem precisar entrar no modo de edição. */
+  const saveSuggestion = () => {
+    if (!suggestion || !vessel) return
+    const name = results.length > 1 ? `${reference} · ${t.ui.option(option + 1)}` : reference
+    const ok = onSave({ vessel: vessel.name, name, readOnly: true, handles: Array.from({ length: 6 }, (_, i) => relics[i]?.handle ?? null) }, true)
+    setNotice({ type: ok ? "saved" : "error" })
   }
 
   const save = (copy: boolean) => {
@@ -254,7 +264,8 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
 
           {!editable && <div className="flex flex-wrap items-center gap-2">
             {(suggestion || draft) && <Button onClick={beginEditing}><PencilIcon />{t.ui.editBuild}</Button>}
-            {draft && ownedVesselsOnly && <Button variant="outline" onClick={() => onDraft()}>{t.ui.useSuggestion}</Button>}
+            {!draft && suggestion && <Button variant="outline" onClick={saveSuggestion}><SaveIcon />{t.ui.savePreset}</Button>}
+            {draft && <Button variant="outline" onClick={() => { setNotice(null); onDraft() }}>{t.ui.useSuggestion}</Button>}
             {results.length > 1 && <div className="flex flex-wrap gap-1 sm:ml-auto">
               {results.map((r, i) => <Pill key={i} on={i === option} onClick={() => setPicked({ key: searchKey, index: i })} className="text-xs">
                 {t.ui.option(i + 1)} <span className="ml-1 tabular-nums">{number.format(r.score)}</span>
@@ -277,7 +288,7 @@ export function BuildPanel({ hero, onHero, mode, onMode, selection, draft, onDra
             {draft.savedId && <Button type="button" variant="outline" disabled={!draft.name.trim() || !relics.some(Boolean)} onClick={() => save(true)}>{t.ui.saveCopy}</Button>}
             <Button type="button" variant="ghost" onClick={() => { setNotice(null); onDraft() }}>{t.ui.useSuggestion}</Button>
           </form>}
-          {notice && editable && <p role="status" className="text-sm text-muted-foreground">{notice.type === "removed" ? t.ui.removedForVessel(notice.count ?? 0) : notice.type === "saved" ? t.ui.savedPreset : t.ui.saveFailed}</p>}
+          {notice && (editable || notice.type !== "removed") && <p role="status" className="text-sm text-muted-foreground">{notice.type === "removed" ? t.ui.removedForVessel(notice.count ?? 0) : notice.type === "saved" ? t.ui.savedPreset : t.ui.saveFailed}</p>}
           {!vessel && pending && !draft && <BuildSkeleton deep={mode === "deep"} label={loadingSave ? t.ui.loadingSave : t.ui.calculating} />}
           {!vessel && !pending && showingSuggestions && inventory.relics.length > 0 && !results.length && !(ownedVesselsOnly && !vessels.some((v) => v.owned)) && (selection.kind === "meta" || selection.foci.length > 0) && (
             <p role="status" className="text-sm text-muted-foreground">{t.ui.noResults}</p>
