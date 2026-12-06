@@ -141,7 +141,9 @@ maldições: custo do tier × multiplicador da build (penalidade de maldição)`
             [<Code key="0">BASE_W_META</Code>, <Num key="1">{S.BASE_W_META}</Num>, "peso do valor base nas builds de meta"],
             [<Code key="0">BASE_W_CUSTOM</Code>, <Num key="1">{S.BASE_W_CUSTOM}</Num>, "peso do valor base nas builds personalizadas"],
             [<Code key="0">FOCUS_SCALE</Code>, <Num key="1">{S.FOCUS_SCALE}</Num>, "o melhor efeito que você tem para um foco vale isto"],
+            [<Code key="0">GENERAL_DAMAGE_SUPPORT</Code>, <Num key="1">{S.GENERAL_DAMAGE_SUPPORT}</Num>, "peso do foco Dano quando combinado com um elemento ou status"],
             [<Code key="0">CONDITIONAL</Code>, <Num key="1">{S.CONDITIONAL}</Num>, "efeitos condicionais (foco) valem esta fração; no valor base é 0,75"],
+            [<Code key="0">UNSUPPORTED_STATUS</Code>, <Num key="1">{S.UNSUPPORTED_STATUS}</Num>, "fração do valor do efeito enquanto a combinação não tem uma fonte reconhecida do status exigido"],
             [<Code key="0">DEAD_LINE</Code>, <Num key="1">{S.DEAD_LINE}</Num>, "abaixo disto a linha aparece como fraca/morta"],
           ]} />
         </Section>
@@ -158,7 +160,7 @@ maldições: custo do tier × multiplicador da build (penalidade de maldição)`
         <Hint>
           Vale para o personagem independente da build (aba <b>Valor base</b>). Se o efeito tem <b>peso de pesquisa</b> para o personagem (aba <b>Pesos</b>),
           ele substitui o cálculo: <Code>peso / 8 × (magnitude / magnitude de referência)</Code>. Depois multiplica pelo fator situacional
-          (efeitos de nicho valem menos) e por 0,75 se for condicional. Efeito exclusivo do próprio personagem vale no mínimo 1,2.
+          (efeitos de nicho valem menos) e por 0,75 se for condicional. Força e Destreza também valorizam ataque físico nas builds de combate corpo a corpo.
         </Hint>
         <Hint>
           Linhas ignoradas: efeitos de outro personagem, efeitos só de Profundeza no modo normal ({D.deepOnly.length} efeitos),
@@ -422,9 +424,9 @@ function XRay({ hero, mode, onMode, partyMode, includeKillBonuses, tuning }: { h
       {result && !suggestion && <Hint>Nenhuma combinação encontrada.</Hint>}
       {suggestion && review && <>
         <Hint>
-          Nota <b className="text-foreground">{n(suggestion.score)}</b> · {t.vessel(suggestion.vessel)}. Por linha: <b>valor</b> é o valor base da linha
-          × {SCORING.BASE_W_META} (linha que cumpre objetivo mostra pelo menos 1, alternativa 0,6; abaixo de {SCORING.DEAD_LINE} é linha morta); <b>na combinação</b> é quanto a nota muda ao adicionar a linha às outras (já com cópias repetidas, objetivos
-          saturados e maldições).
+          Nota <b className="text-foreground">{n(suggestion.score)}</b> · {t.vessel(suggestion.vessel)}.
+          O <b>crédito na build</b> mostra os pontos atribuídos a cada efeito depois de considerar cópias repetidas, gatilhos e objetivos.
+          A <b>variação da nota</b> mostra o impacto de adicionar cada linha e sua maldição ao slot.
         </Hint>
         <div className="grid gap-3 xl:grid-cols-2">
           {suggestion.relics.map((relic, slot) => {
@@ -434,7 +436,7 @@ function XRay({ hero, mode, onMode, partyMode, includeKillBonuses, tuning }: { h
             return (
               <Section key={slot} title={`Slot ${slot + 1} · ${t.relic(relic.name)}`}>
                 <p className="text-sm">Contribuição da relíquia: <Num tone={(impact?.points ?? 0) >= 0 ? "good" : "bad"}>{n(impact?.points)}</Num></p>
-                <Table head={["Linha", "Valor", "Na combinação"]} rows={relic.effects.flatMap((e, i) => {
+                <Table head={["Linha", "Crédito na build", "Variação da nota"]} rows={relic.effects.flatMap((e, i) => {
                   const meta = effectByKey(e.key)
                   const rows: ReactNode[][] = [[
                     <div key="0" className="space-y-0.5"><div>{t.effect(e.name)}</div>{meta && <Code>{meta.slug}{meta.stacks ? " · empilha" : ""}</Code>}</div>,

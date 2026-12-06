@@ -14,7 +14,7 @@
  *   da última opção do ranking. O teto ignora mínimos e valores negativos de efeitos repetíveis.
  */
 import optimizerRaw from "@/data/optimizer.json"
-import { FOCUS_BY_ID, focusPoints, situationalFactor, type FocusId } from "@/lib/focus"
+import { appliedStatus, FOCUS_BY_ID, focusPoints, requiredStatus, situationalFactor, type FocusId } from "@/lib/focus"
 import { SLOT_COLOR, type Relic, type RelicColor, type ScoringInventory } from "@/lib/relics"
 import { baseValue, curseBaseValue, profileOf } from "@/lib/value"
 
@@ -123,17 +123,21 @@ const EXTRA_STACK = 0.6
 const GOAL_NOTE_MAX = 1.5
 const ALT_FACTOR = 0.6
 const CONDITIONAL = 0.75
+const UNSUPPORTED_STATUS = 0.2
+/** Um foco de dano genérico complementa dano elemental ou status quando escolhido junto. */
+const GENERAL_DAMAGE_SUPPORT = 0.5
 /** o melhor efeito que você tem para um foco vale isto */
 const FOCUS_SCALE = 3
 /** peso do valor base: build personalizada / build de meta */
-const BASE_W_CUSTOM = 0.6
+const BASE_W_CUSTOM = 0.9
 const BASE_W_META = 0.35
 /** abaixo disto (em pontos) a linha conta como morta */
 export const DEAD_LINE = 0.12
 
 /** Constantes da pontuação (mostradas em /pesos). */
 export const SCORING = {
-  PRIORITY_W, CURSE_MULT, CURSE_COST, EXTRA_STACK, ALT_FACTOR, CONDITIONAL, FOCUS_SCALE, BASE_W_CUSTOM, BASE_W_META, DEAD_LINE,
+  PRIORITY_W, CURSE_MULT, CURSE_COST, EXTRA_STACK, ALT_FACTOR, CONDITIONAL, UNSUPPORTED_STATUS, GENERAL_DAMAGE_SUPPORT,
+  FOCUS_SCALE, BASE_W_CUSTOM, BASE_W_META, DEAD_LINE,
   TRIO_EFFECTS: [...TRIO_EFFECTS].filter((key): key is number => key != null),
   KILL_BONUSES: [...KILL_BONUSES].filter((key): key is number => key != null),
 }
@@ -154,13 +158,18 @@ function curseExceptions(nf: number, buildExceptions: string[] = []) {
 
 export type ActiveEffect = { relic: Relic; effect: Relic["effects"][number]; meta: EffMeta | undefined }
 
+function isOtherHero(effect: Relic["effects"][number], meta: EffMeta | undefined, nf: number, hero?: string) {
+  return meta?.nf != null ? meta.nf !== nf : !!effect.hero && effect.hero !== hero
+}
+
 /** Efeitos que valem para o personagem (efeitos de outro personagem não fazem nada). */
 export function activeEffects(relics: Relic[], nf: number, options: EffectOptions = {}): ActiveEffect[] {
   const out: ActiveEffect[] = []
+  const hero = heroName(nf)
   for (const relic of relics)
     for (const effect of relic.effects) {
       const meta = EFF.get(effect.key)
-      if (meta?.nf != null && meta.nf !== nf) continue
+      if (isOtherHero(effect, meta, nf, hero)) continue
       if (isEffectIgnored(effect.key, options)) continue
       out.push({ relic, effect, meta })
     }
@@ -187,6 +196,8 @@ type Item = {
   stacks: boolean
   value: number
   curse?: boolean
+  requiresStatus?: number
+  appliesStatus?: number
   /** contribuição por foco (só build personalizada, para o detalhe) */
   parts?: number[]
   /** objetivos do build de meta que esta linha cumpre / cumpre como alternativa */
@@ -201,8 +212,6 @@ type Prepared = {
   curses: { key: number; line: number }[]
   /** Limite superior da contribuição isolada para a pontuação. */
   gain: number
-  /** valor de cada linha, na ordem de relic.effects (null = linha morta / outro personagem) */
-  lineValues: number[]
 }
 
 type ModelGoal = { label: string; w: number; min: number; max: number }
@@ -245,14 +254,11 @@ function prepareLines(
 ): Prepared {
   const items: Item[] = []
   const curses: Prepared["curses"] = []
-  const lineValues: number[] = []
   r.effects.forEach((e, i) => {
     const meta = EFF.get(e.key)
-    const otherHero = meta?.nf != null && meta.nf !== m.nf
+    const otherHero = isOtherHero(e, meta, m.nf, hero)
     const deepOnlyInNormal = m.mode === "normal" && !!meta && D.deepOnly.includes(meta.slug)
     const ignored = isEffectIgnored(e.key, m.effectOptions)
-    let value = 0
-    let useful = 0
     if (!ignored && !otherHero && !deepOnlyInNormal) {
       const userNote = meta ? m.tuning.notes?.[meta.slug] : undefined
       // nota 0 ou negativa (/pesos: anular / negativar): o efeito deixa de contar para focos e objetivos
@@ -264,12 +270,13 @@ function prepareLines(
       // Um peso de pesquisa 8 equivale a um bom efeito na escala do valor base.
       const factor = magnitude ? Math.abs(magnitude[1]) / (reference?.[magnitude[0]] ?? 1) : 1
       const researchValue = weight === undefined ? undefined : weight / 8 * factor
-      value = x.value + baseW * baseValue(e.name, e.stats, e.conditional, hero, !!e.hero, m.situationalFoci, researchValue)
-      items.push({ id: meta?.slug ?? `k${e.key}`, line: i, stacks: !!meta?.stacks, value, parts: x.parts, goals: x.goals, alts: x.alts })
-      // linha que cumpre um objetivo do build de meta é aproveitada, mesmo com valor base baixo
-      useful = x.goals?.length ? 1 : x.alts?.length ? ALT_FACTOR : 0
+      const value = x.value + baseW * baseValue(e.name, e.stats, e.conditional, hero, !!e.hero, m.situationalFoci, researchValue)
+      items.push({
+        id: meta?.slug ?? `k${e.key}`, line: i, stacks: !!meta?.stacks, value,
+        parts: x.parts, goals: x.goals, alts: x.alts,
+        requiresStatus: requiredStatus(e.name), appliesStatus: appliedStatus(e.name),
+      })
     }
-    lineValues.push(Math.max(value, useful))
     if (e.curseKey != null) {
       curses.push({ key: e.curseKey, line: i })
       // números da maldição (ex.: −3 Força) — nunca deduplica, cada maldição pesa
@@ -278,7 +285,7 @@ function prepareLines(
       if (value !== 0 || parts.some(Boolean)) items.push({ id: `curse${r.handle}:${i}`, line: i, stacks: true, value, parts, curse: true })
     }
   })
-  const p: Prepared = { relic: r, items, curses, gain: 0, lineValues }
+  const p: Prepared = { relic: r, items, curses, gain: 0 }
   p.gain = evaluate(m, [p], false).total
   return p
 }
@@ -302,34 +309,55 @@ function curseCost(m: Model, ps: Prepared[]): number {
   return cost * m.curseMult
 }
 
-/** Pontua uma combinação. Para o teto da poda, ignora mínimos e efeitos de valor negativo. */
-function evaluate(m: Model, ps: Prepared[], penalties: boolean) {
+/** Para o teto da poda, considera todos os gatilhos ativos e ignora mínimos e valores negativos de efeitos. */
+function evaluate(m: Model, ps: Prepared[], penalties: boolean, explainLines = false) {
   const counts = new Map<string, number>()
   const hits = new Array<number>(m.goals.length).fill(0)
   const alt = new Array<boolean>(m.goals.length).fill(false)
   const parts = new Array<number>(m.partLabels.length).fill(0)
+  const lineValues = new Map<number, number[]>()
+  const altLines: ({ values: number[]; line: number } | undefined)[] = []
+  let statuses = 0
+  if (penalties) for (const p of ps) for (const it of p.items) statuses |= it.appliesStatus ?? 0
   let total = 0
   // A ordem de encaixe nos slots não altera qual cópia do efeito recebe peso integral.
   for (const p of [...ps].sort((a, b) => a.relic.handle - b.relic.handle)) {
+    const values = explainLines ? new Array<number>(p.relic.effects.length).fill(0) : undefined
+    if (values) lineValues.set(p.relic.handle, values)
     for (const it of p.items) {
       const n = counts.get(it.id) ?? 0
       counts.set(it.id, n + 1)
       if (n > 0 && !it.stacks) continue
       const mult = n === 0 ? 1 : EXTRA_STACK
-      total += (penalties || it.curse ? it.value : Math.max(0, it.value)) * mult
-      if (it.parts) it.parts.forEach((v, i) => (parts[i] += v * mult))
-      if (it.goals) for (const g of it.goals) hits[g]++
-      if (it.alts) for (const g of it.alts) alt[g] = true
+      const unmet = penalties && !!it.requiresStatus && !(statuses & it.requiresStatus)
+      const value = penalties || it.curse ? it.value : Math.max(0, it.value)
+      const points = (unmet && value > 0 ? value * UNSUPPORTED_STATUS : value) * mult
+      total += points
+      if (it.parts) it.parts.forEach((v, i) => (parts[i] += v * mult * (unmet && v > 0 ? UNSUPPORTED_STATUS : 1)))
+      if (values && !it.curse) values[it.line] += points
+      if (it.goals) for (const g of it.goals) {
+        if (values && hits[g] < m.goals[g].max) values[it.line] += m.goals[g].w * (hits[g] ? EXTRA_STACK : 1)
+        hits[g]++
+      }
+      if (it.alts) for (const g of it.alts) {
+        if (values && !alt[g]) altLines[g] = { values, line: it.line }
+        alt[g] = true
+      }
     }
   }
   m.goals.forEach((g, i) => {
     const n = Math.min(hits[i], g.max)
     if (n) total += g.w * (1 + EXTRA_STACK * (n - 1))
-    else if (alt[i]) total += g.w * ALT_FACTOR
+    else if (alt[i]) {
+      const points = g.w * ALT_FACTOR
+      total += points
+      const entry = altLines[i]
+      if (entry) entry.values[entry.line] += points
+    }
     if (penalties && g.min && n < g.min) total -= g.w
   })
   total -= curseCost(m, ps)
-  return { total, hits, parts }
+  return { total, hits, parts, lineValues }
 }
 
 /**
@@ -340,10 +368,10 @@ function evaluate(m: Model, ps: Prepared[], penalties: boolean) {
 function compileEvaluator(m: Model, prepared: Prepared[]) {
   const ids = new Map<string, number>()
   const stacks: boolean[] = []
-  type Compiled = { handle: number; idx: number[]; val: number[]; pos: number[]; goals: (number[] | undefined)[]; alts: (number[] | undefined)[]; cost: number; once: number[] }
+  type Compiled = { handle: number; idx: number[]; val: number[]; pos: number[]; requirements: number[]; statuses: number; goals: (number[] | undefined)[]; alts: (number[] | undefined)[]; cost: number; once: number[] }
   const compiled = new Map<Prepared, Compiled>()
   for (const p of prepared) {
-    const c: Compiled = { handle: p.relic.handle, idx: [], val: [], pos: [], goals: [], alts: [], cost: 0, once: [] }
+    const c: Compiled = { handle: p.relic.handle, idx: [], val: [], pos: [], requirements: [], statuses: 0, goals: [], alts: [], cost: 0, once: [] }
     for (const it of p.items) {
       let k = ids.get(it.id)
       if (k === undefined) {
@@ -354,6 +382,8 @@ function compileEvaluator(m: Model, prepared: Prepared[]) {
       c.idx.push(k)
       c.val.push(it.value)
       c.pos.push(it.curse ? it.value : Math.max(0, it.value))
+      c.requirements.push(it.requiresStatus ?? 0)
+      c.statuses |= it.appliesStatus ?? 0
       c.goals.push(it.goals?.length ? it.goals : undefined)
       c.alts.push(it.alts?.length ? it.alts : undefined)
     }
@@ -385,14 +415,21 @@ function compileEvaluator(m: Model, prepared: Prepared[]) {
    */
   const core = (ps: Prepared[], penalties: boolean, goalsOn = true) => {
     list.length = 0
-    for (const p of ps) list.push(compiled.get(p)!)
+    let statuses = 0
+    for (const p of ps) {
+      const c = compiled.get(p)!
+      list.push(c)
+      statuses |= c.statuses
+    }
     let used = 0
     for (let r = 0; r < list.length; r++) {
       const c = list[r]
       const values = penalties ? c.val : c.pos
       for (let j = 0; j < c.idx.length; j++) {
         const k = c.idx[j]
-        const v = values[j]
+        const requirement = c.requirements[j]
+        const value = values[j]
+        const v = penalties && requirement && !(requirement & statuses) && value > 0 ? value * UNSUPPORTED_STATUS : value
         if (count[k] === 0) {
           touched[used++] = k
           minHandle[k] = c.handle
@@ -632,17 +669,20 @@ function focusModel(foci: FocusId[], hero: string, mode: Mode, pool: Relic[], { 
     missing: [],
     prepare: () => null,
   }
+  const mixedDamage = foci.some((f) => ["status", "element"].includes(FOCUS_BY_ID[f].group) && f !== "spells")
   const raw = (f: FocusId, e: Relic["effects"][number]) =>
     focusPoints(FOCUS_BY_ID[f], e.name, e.stats) * situationalFactor(stripHero(e.name), foci, profile) * (e.conditional ? CONDITIONAL : 1)
 
-  // normaliza cada foco: o melhor efeito que você tem para ele vale FOCUS_SCALE
+  // normaliza cada foco pelo melhor efeito ativo no inventário
   // (senão um foco com números grandes, como dano, engoliria outro, como sangramento)
   const norm = new Map<FocusId, number>()
-  const effects = activeEffects(pool, nf, effectOptions)
+  const effects = activeEffects(pool, nf, effectOptions).filter(({ meta }) =>
+    mode !== "normal" || !meta || !D.deepOnly.includes(meta.slug))
   for (const f of foci) {
     let best = 0
     for (const a of effects) best = Math.max(best, raw(f, a.effect))
-    norm.set(f, best > 0 ? FOCUS_SCALE / best : 0)
+    const scale = f === "damage" && mixedDamage ? FOCUS_SCALE * GENERAL_DAMAGE_SUPPORT : FOCUS_SCALE
+    norm.set(f, best > 0 ? scale / best : 0)
   }
   NORM.set(m, norm)
 
@@ -825,7 +865,7 @@ export function makeReviewer(hero: string, mode: Mode, sel: Selection, options?:
       return entry
     })
     const ps = entries.map((entry) => entry.prepared)
-    const ev = evaluate(m, ps, true)
+    const ev = evaluate(m, ps, true, true)
     const score = roundedScore(ev.total)
     const target = explainSlot === undefined ? null : modeRelics[explainSlot]
     const index = target ? active.indexOf(target) : -1
@@ -833,7 +873,7 @@ export function makeReviewer(hero: string, mode: Mode, sel: Selection, options?:
       score,
       slotImpact: index < 0 ? undefined : scoreSlot(m, ps, index, score),
       detail: scoringDetail(m, ev),
-      lineValues: new Map(ps.map((p) => [p.relic.handle, p.lineValues])),
+      lineValues: ev.lineValues,
       excluded: entries.filter((entry) => entry.excluded).map((entry) => entry.prepared.relic.handle),
       missing: m.missing,
     }
@@ -950,7 +990,7 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
 
   return picked.map((c) => {
     const ps = c.slots.filter((p): p is Prepared => p !== null)
-    const ev = evaluate(m, ps, true)
+    const ev = evaluate(m, ps, true, true)
     const colors = c.vessel.slots.slice(0, n)
     const relics = c.slots.map((p) => p?.relic ?? null)
     const detail = scoringDetail(m, ev)
@@ -960,7 +1000,7 @@ export function optimize(hero: string, mode: Mode, sel: Selection, top = 3, opti
       vesselOwned: c.vessel.owned,
       slotColors: colors.map((x) => SLOT_COLOR[x]),
       relics,
-      lineValues: new Map(ps.map((p) => [p.relic.handle, p.lineValues])),
+      lineValues: ev.lineValues,
       detail,
       missing: m.missing,
     }

@@ -67,11 +67,17 @@ const STATUS = (id: FocusId, re: RegExp, stat: string): Focus => ({
   exclude: /Resistance|Taking Damage Causes|Buildup When Below/i,
 })
 
+const WYLDER_FIRE: [RegExp, number] = [/fiery follow-ups when using Character Skill|Art activation spreads fire in area/i, 1.05]
+
 const ELEMENT = (id: FocusId, word: string, stat: string): Focus => ({
   id,
   group: "element",
   stats: { [`dmg.${stat}`]: 0.25 },
-  rules: [[new RegExp(`\\b${word}\\b.*(Attack|damage)|deals ${word.toLowerCase()} damage`, "i"), 2]],
+  rules: [
+    [new RegExp(`^Starting armament deals ${word} damage`, "i"), 0.55],
+    [new RegExp(`^${word} Attack Power Up`, "i"), 1.25],
+    ...(id === "fire" ? [WYLDER_FIRE] : []),
+  ],
   exclude: /Negation|Damage Taken/i,
 })
 
@@ -101,10 +107,10 @@ export const FOCI: Focus[] = [
     group: "style",
     stats: { "dmg.all": 0.25, "dmg.physical": 0.2, "dmg.addedAffinity": 0.04, "dmg.": 0.08, "attr.strength": 0.25, "attr.dexterity": 0.25, "rate.saAttackPowerRate": 0.05 },
     rules: [
-      [/Physical Attack Up|Attack Power|Attack Up|attack power|Critical|Melee|Damage Up/i, 1.5],
+      [/Physical Attack Up|Attack Power|Attack Up|Improved Critical Hits|Melee|Damage Up/i, 1.5],
       [/Stance-Breaking|Charge Attacks|Jump Attacks|Chain Attack/i, 0.8],
     ],
-    exclude: /Negation|Reduce Enemy Attack/i,
+    exclude: /Negation|Reduce Enemy Attack|Earn Runes/i,
   },
   {
     id: "skill",
@@ -196,6 +202,11 @@ export const SITUATIONAL: { re: RegExp; factor: number; unless?: FocusId[] }[] =
   { re: /(FP|HP) Restoration upon (?!Successive|Thrusting Counter|Post-Damage).+ Attacks/i, factor: 0.35 },
   { re: /Improved .+ (Sorcery|Sorceries|Incantations)$/i, factor: 0.3, unless: ["spells"] },
   { re: /Throwing Knife|Throwing Pot|Glintstone and Gravity Stone|Roar & Breath|Perfuming Arts/i, factor: 0.3 },
+  { re: /Art gauge charged from successful guarding/i, factor: 0.35, unless: ["tank"] },
+  { re: /Art gauge fills .*upon critical hit|Improved Critical Hits/i, factor: 0.5 },
+  { re: /Improved Guard Counters/i, factor: 0.4, unless: ["tank"] },
+  { re: /Taking attacks improves attack power/i, factor: 0.35, unless: ["tank"] },
+  { re: /Poise & Damage Negation When Knocked Back/i, factor: 0.25, unless: ["tank"] },
   { re: /facing .+-afflicted enemy|in Vicinity/i, factor: 0.5, unless: ["bleed", "poison", "rot", "frost", "sleep", "madness"] },
   { re: /Night Invader|evergaol|great enemy defeated|Sorcerer's Rise/i, factor: 0.6 },
 ]
@@ -209,6 +220,31 @@ export function situationalFactor(name: string, foci: FocusId[], profile?: HeroP
   }
   for (const s of SITUATIONAL) if (s.re.test(name)) return s.unless?.some((f) => foci.includes(f)) ? Math.max(s.factor, 0.7) : s.factor
   return 1
+}
+
+const STATUS_BITS: [RegExp, number][] = [
+  [/Blood Loss|bleed/i, 1 << 0],
+  [/\bpoison\b/i, 1 << 1],
+  [/\brot\b/i, 1 << 2],
+  [/frost|frostbite/i, 1 << 3],
+  [/\bsleep\b/i, 1 << 4],
+  [/\bmadness\b/i, 1 << 5],
+]
+
+function statusMask(name: string): number {
+  return STATUS_BITS.reduce((mask, [pattern, bit]) => pattern.test(name) ? mask | bit : mask, 0)
+}
+
+export function requiredStatus(name: string): number {
+  return /facing .+-afflicted enemy|in Vicinity (?:Increases|Improves) Attack Power/i.test(name) ? statusMask(name) : 0
+}
+
+export function appliedStatus(name: string): number {
+  // Fontes explícitas e independentes. Acúmulo no próprio jogador e bônus
+  // contra alvos já afetados não habilitam o gatilho.
+  return /(?:Starting armament|Character Skill|Ultimate Art) inflicts?\b/i.test(name) && !/\bon .*enemies\b/i.test(name)
+    ? statusMask(name)
+    : 0
 }
 
 /** Pontos de UM efeito (ou maldição) para UM foco. */

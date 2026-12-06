@@ -87,12 +87,11 @@ function rawValue(clean: string, stats: Stat[], p: HeroProfile, ownHeroEffect: b
   // da Arte, HP/FP por gatilho, acúmulo de status), o texto serve de piso.
   const trusted = stats.some(([k]) => /^(attr|dmg|taken|rate|res|skill)\./.test(k))
   if (!trusted) {
-    // efeito sem número e sem regra: não sei pesar, então fica neutro (não conta como linha morta)
-    const text = TEXT_VALUE.find(([re]) => re.test(clean))?.[1] ?? (stats.length ? 0 : 0.3)
+    const text = TEXT_VALUE.find(([re]) => re.test(clean))?.[1] ?? 0
     if (v >= 0) v = Math.max(v, text)
   }
   // efeitos exclusivos do próprio personagem costumam ser fortes
-  if (ownHeroEffect) v = Math.max(v, 1.2)
+  if (ownHeroEffect && v >= 0) v = Math.max(v, 1.2)
   return v
 }
 
@@ -107,7 +106,10 @@ export function baseValue(
 ): number {
   const p = profileOf(hero)
   const clean = name.replace(/^\[\w+\]\s*/, "")
-  return (researchValue ?? rawValue(clean, stats, p, ownHeroEffect)) * situationalFactor(clean, foci, p) * (conditional ? 0.75 : 1)
+  const physicalSupport = !p.caster && /^Physical Attack Up\b/i.test(clean)
+    && (foci.includes("strength") || foci.includes("dexterity"))
+  return (researchValue ?? rawValue(clean, stats, p, ownHeroEffect))
+    * (physicalSupport ? 2.5 : 1) * situationalFactor(clean, foci, p) * (conditional ? 0.75 : 1)
 }
 
 /** Nota 0–10 equivalente ao valor calculado (nota 8 = 1 ponto), para efeitos sem nota da pesquisa. */
